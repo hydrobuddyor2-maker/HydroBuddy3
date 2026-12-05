@@ -204,7 +204,7 @@
         <section class="rail-card rail-context" aria-labelledby="contextToolsTitle">
           <div class="rail-card-heading" id="contextToolsTitle" data-i18n="contextTools.title">Crop and environment</div>
           <div class="context-tool-grid" aria-describedby="contextToolsAvailability">
-            <button type="button" class="context-tool" id="openPlantTissue" data-i18n="contextTools.tissue">Plant tissue</button>
+            <button type="button" class="context-tool" id="openPlantTissue" data-shell-view="tissue" data-i18n="contextTools.tissue">Plant tissue</button>
             <button type="button" class="context-tool" id="openSoilTest" data-i18n="contextTools.soil">Soil test</button>
             <button type="button" class="context-tool" id="openClimate" aria-describedby="contextToolsClimate">
               <span data-i18n="contextTools.climate">Climate</span>
@@ -624,6 +624,11 @@
             <button id="solveBtn" class="btn btn--solver-primary" type="button" data-i18n="solver.solve">Run solver</button>
           </div>
           <p class="hint" data-i18n="solver.hint">Set target values, allow fertilizers, and check the result directly in the calculator.</p>
+          <section id="solverTissueContext" class="table-card" aria-labelledby="solverTissueContextTitle" hidden>
+            <h3 id="solverTissueContextTitle" data-i18n="contextTools.tissue">Plant tissue</h3>
+            <p class="hint" data-i18n="tissue.linkHint">Read-only scientific context. Does not change targets or fertilizer doses.</p>
+            <div id="solverTissueContextRows" aria-live="polite"></div>
+          </section>
           <section id="solverAcidSimulationReview" class="table-card" tabindex="-1" hidden></section>
           <div class="solver-model-bar">
             <label>
@@ -939,6 +944,55 @@
           <div class="table-wrap table-wrap--editor" id="fertilizerEditorTableWrap"></div>
         </section>
       </div>
+    <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">
+      <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>
+      <p data-i18n="tissue.scope">Reference composition and dry matter WUE; not a deficiency diagnosis.</p>
+      <label><span data-i18n="tissue.mode">Calculation mode</span>
+        <select id="tissueMode"><option value="tissue" data-i18n="contextTools.tissue">Plant tissue</option><option value="commercial" data-i18n="tissue.commercial">Commercial fertilizer</option><option value="diagnosis" data-i18n="tissue.diagnosis">Leaf diagnosis</option></select>
+      </label>
+      <div id="tissueProfilePanel">
+        <label><span data-i18n="tissue.profile">Profile</span> <select id="tissueProfile"></select></label>
+        <label><span data-i18n="tissue.name">Profile name</span> <input id="tissueName" maxlength="160" /></label>
+        <label><span data-i18n="tissue.wue">WUE (g dry matter/L)</span> <input id="tissueWue" inputmode="decimal" /></label>
+        <div>
+          <button type="button" id="tissueSave" data-i18n="tissue.save">Save new</button>
+          <button type="button" id="tissueUpdate" data-i18n="tissue.update" disabled>Update</button>
+          <button type="button" id="tissueDelete" data-i18n="tissue.delete" disabled>Delete</button>
+        </div>
+      </div>
+      <div id="tissueDiagnosisPanel" hidden>
+        <label><span data-i18n="tissue.reference">Crop / stage reference</span> <select id="tissueDiagnosisReference"></select></label>
+        <p id="tissueReferenceScope"></p>
+        <label><span data-i18n="tissue.cultivar">Cultivar</span> <input id="tissueCultivar" maxlength="160" /></label>
+        <p id="tissueContextDetails"></p>
+        <label><input id="tissueSampleMatch" type="checkbox" /> <span data-i18n="tissue.sampleMatch">Dry-matter sample matches the reference plant part and stage.</span></label>
+        <label><input id="tissueSprayed" type="checkbox" /> <span data-i18n="tissue.sprayed">Possible sample contamination</span></label>
+      </div>
+      <div id="tissueCommercialPanel" hidden>
+        <label><span data-i18n="tissue.dose">Dose</span> <input id="tissueDose" inputmode="decimal" /></label>
+        <label><span data-i18n="tissue.volume">Water volume</span> <input id="tissueVolume" inputmode="decimal" value="1" />
+          <select id="tissueVolumeUnit"><option value="1">L</option><option value="3.785411784">US gal</option></select></label>
+        <label><span data-i18n="tissue.doseUnit">Dose unit</span> <select id="tissueDoseUnit"><option value="g">g</option><option value="mL">mL</option></select></label>
+        <label><span data-i18n="tissue.basis">Assay basis</span> <select id="tissueBasis"><option value="w/w">w/w %</option><option value="w/v">w/v %</option></select></label>
+        <label><span data-i18n="tissue.density">Density (g/mL)</span> <input id="tissueDensity" inputmode="decimal" /></label>
+      </div>
+      <p data-i18n="tissue.unknown">Blank means unknown; enter zero only if documented. Assays must be elemental, not oxides.</p>
+      <table id="tissueTable"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="tissue.assay">Assay</th><th id="tissueResultHeading">mg/L</th></tr></thead><tbody></tbody></table>
+      <div>
+        <button type="button" id="tissueCalculate" data-i18n="tissue.calculate">Calculate</button>
+        <button type="button" id="tissueReset" data-i18n="tissue.reset">Reset</button>
+        <button type="button" id="tissueCompare" data-i18n="tissue.compare" disabled>Add comparison</button>
+        <button type="button" id="tissueClearCompare" data-i18n="tissue.clearCompare">Clear comparison</button>
+        <button type="button" id="tissueExport" data-i18n="tissue.export" disabled>Export CSV</button>
+      </div>
+      <p id="tissueStatus" role="status" aria-live="polite"></p>
+      <div id="tissueComparisons"></div>
+      <div id="tissueDiagnosisReport" aria-live="polite"></div>
+      <div class="water-flow">
+        <label><input id="tissueNutritionEnabled" type="checkbox" /> <span data-i18n="tissue.linkEnabled">Share tissue results with nutrition (optional)</span></label>
+        <p class="hint" data-i18n="tissue.linkHint">Read-only scientific context. Does not change targets or fertilizer doses.</p>
+      </div>
+    </section>
       </section>
     </main>
 
@@ -1100,52 +1154,7 @@
         <p data-i18n="science.targetGuide">Enter a documented target for the crop and growth stage. A single light reading cannot give a daily light total.</p>
       </details>
     </dialog>
-    <dialog id="plantTissueDialog" class="solver-history-dialog" aria-labelledby="plantTissueTitle">
-      <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>
-      <p data-i18n="tissue.scope">Reference composition and dry matter WUE; not a deficiency diagnosis.</p>
-      <label><span data-i18n="tissue.mode">Calculation mode</span>
-        <select id="tissueMode"><option value="tissue" data-i18n="contextTools.tissue">Plant tissue</option><option value="commercial" data-i18n="tissue.commercial">Commercial fertilizer</option><option value="diagnosis" data-i18n="tissue.diagnosis">Leaf diagnosis</option></select>
-      </label>
-      <div id="tissueProfilePanel">
-        <label><span data-i18n="tissue.profile">Profile</span> <select id="tissueProfile"></select></label>
-        <label><span data-i18n="tissue.name">Profile name</span> <input id="tissueName" maxlength="160" /></label>
-        <label><span data-i18n="tissue.wue">WUE (g dry matter/L)</span> <input id="tissueWue" inputmode="decimal" /></label>
-        <div>
-          <button type="button" id="tissueSave" data-i18n="tissue.save">Save new</button>
-          <button type="button" id="tissueUpdate" data-i18n="tissue.update" disabled>Update</button>
-          <button type="button" id="tissueDelete" data-i18n="tissue.delete" disabled>Delete</button>
-        </div>
-      </div>
-      <div id="tissueDiagnosisPanel" hidden>
-        <label><span data-i18n="tissue.reference">Crop / stage reference</span> <select id="tissueDiagnosisReference"></select></label>
-        <p id="tissueReferenceScope"></p>
-        <label><span data-i18n="tissue.cultivar">Cultivar</span> <input id="tissueCultivar" maxlength="160" /></label>
-        <p id="tissueContextDetails"></p>
-        <label><input id="tissueSampleMatch" type="checkbox" /> <span data-i18n="tissue.sampleMatch">Dry-matter sample matches the reference plant part and stage.</span></label>
-        <label><input id="tissueSprayed" type="checkbox" /> <span data-i18n="tissue.sprayed">Possible sample contamination</span></label>
-      </div>
-      <div id="tissueCommercialPanel" hidden>
-        <label><span data-i18n="tissue.dose">Dose</span> <input id="tissueDose" inputmode="decimal" /></label>
-        <label><span data-i18n="tissue.volume">Water volume</span> <input id="tissueVolume" inputmode="decimal" value="1" />
-          <select id="tissueVolumeUnit"><option value="1">L</option><option value="3.785411784">US gal</option></select></label>
-        <label><span data-i18n="tissue.doseUnit">Dose unit</span> <select id="tissueDoseUnit"><option value="g">g</option><option value="mL">mL</option></select></label>
-        <label><span data-i18n="tissue.basis">Assay basis</span> <select id="tissueBasis"><option value="w/w">w/w %</option><option value="w/v">w/v %</option></select></label>
-        <label><span data-i18n="tissue.density">Density (g/mL)</span> <input id="tissueDensity" inputmode="decimal" /></label>
-      </div>
-      <p data-i18n="tissue.unknown">Blank means unknown; enter zero only if documented. Assays must be elemental, not oxides.</p>
-      <table id="tissueTable"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="tissue.assay">Assay</th><th id="tissueResultHeading">mg/L</th></tr></thead><tbody></tbody></table>
-      <div>
-        <button type="button" id="tissueCalculate" data-i18n="tissue.calculate">Calculate</button>
-        <button type="button" id="tissueReset" data-i18n="tissue.reset">Reset</button>
-        <button type="button" id="tissueCompare" data-i18n="tissue.compare" disabled>Add comparison</button>
-        <button type="button" id="tissueClearCompare" data-i18n="tissue.clearCompare">Clear comparison</button>
-        <button type="button" id="tissueExport" data-i18n="tissue.export" disabled>Export CSV</button>
-      </div>
-      <p id="tissueStatus" role="status" aria-live="polite"></p>
-      <div id="tissueComparisons"></div>
-      <div id="tissueDiagnosisReport" aria-live="polite"></div>
-      <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
-    </dialog>
+
     <script src="vendor/geotiff.js"></script>
     <script src="vendor/proj4.js"></script>
     <script type="module" src="app/main.js?v=4"></script>

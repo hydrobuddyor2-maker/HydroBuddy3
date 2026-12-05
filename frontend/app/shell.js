@@ -6,6 +6,7 @@ const VIEW_CONFIG = {
   water: { mode: "water", anchor: "water" },
   solver: { mode: "solver", anchor: "profile" },
   editor: { mode: "editor", anchor: "editor" },
+  tissue: { mode: "tissue", anchor: "tissue" },
 };
 
 export function createShellController({ i18n, onViewChange }) {
@@ -15,6 +16,7 @@ export function createShellController({ i18n, onViewChange }) {
   const editorMode = qs("#fertilizerEditorMode");
   const waterSection = qs("#waterSection");
   const profileSection = qs("#profileSection");
+  const tissueSection = qs("#plantTissueDialog");
   const liveLastCalc = qs("#liveLastCalc");
   let currentView = "fertilizers";
   let lastCalculation = null;
@@ -24,7 +26,8 @@ export function createShellController({ i18n, onViewChange }) {
     solverMode.classList.toggle("is-hidden", mode !== "solver");
     editorMode.classList.toggle("is-hidden", mode !== "editor");
     waterSection.classList.toggle("is-hidden", mode !== "water");
-    profileSection.classList.toggle("is-hidden", mode === "editor" || mode === "water");
+    profileSection.classList.toggle("is-hidden", mode === "editor" || mode === "water" || mode === "tissue");
+    tissueSection.classList.toggle("is-hidden", mode !== "tissue");
   }
 
   function scrollToAnchor(anchor) {

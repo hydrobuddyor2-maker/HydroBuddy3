@@ -534,8 +534,8 @@ button:disabled:hover,
 }
 
 #plantTissueDialog {
-  overflow: auto;
-  overscroll-behavior: contain;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 #plantTissueDialog label {

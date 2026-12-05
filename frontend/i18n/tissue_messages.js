@@ -1,5 +1,7 @@
 export default {
   "en": {
+    "tissue.linkEnabled": "Share tissue results with nutrition (optional)",
+    "tissue.linkHint": "Read-only scientific context. Does not change targets or fertilizer doses.",
     "tissue.scope": "Reference composition and dry matter WUE; not a deficiency diagnosis.",
     "tissue.mode": "Calculation mode",
     "tissue.commercial": "Commercial fertilizer",
@@ -115,6 +117,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blueberry — UF/IFAS"
   },
   "fa": {
+    "tissue.linkEnabled": "اتصال اختیاری داده‌های بافت گیاهی به تغذیه",
+    "tissue.linkHint": "داده علمی فقط برای بررسی منتقل می‌شود؛ اهداف و دوز کود تغییر نمی‌کنند.",
     "tissue.scope": "ترکیب مرجع و کارایی مصرف آب بر پایه ماده خشک؛ تشخیص کمبود نیست.",
     "tissue.mode": "نوع محاسبه",
     "tissue.commercial": "کود تجاری",
@@ -230,6 +234,8 @@ export default {
     "tissue.uf_blueberry_highbush": "بلوبری های‌بوش — دانشگاه فلوریدا"
   },
   "de": {
+    "tissue.linkEnabled": "Gewebedaten optional mit Ernährung teilen",
+    "tissue.linkHint": "Nur wissenschaftlicher Lesekontext. Ändert keine Ziele oder Düngerdosen.",
     "tissue.scope": "Referenzzusammensetzung und Trockenmasse-WUE; keine Mangeldiagnose.",
     "tissue.mode": "Berechnungsart",
     "tissue.commercial": "Handelsdünger",
@@ -345,6 +351,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Kulturheidelbeere — UF/IFAS"
   },
   "es": {
+    "tissue.linkEnabled": "Compartir datos foliares con nutrición (opcional)",
+    "tissue.linkHint": "Contexto científico de solo lectura. No cambia objetivos ni dosis.",
     "tissue.scope": "Composición de referencia y WUE de materia seca; no diagnostica deficiencias.",
     "tissue.mode": "Modo de cálculo",
     "tissue.commercial": "Fertilizante comercial",
@@ -460,6 +468,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Arándano highbush — UF/IFAS"
   },
   "nl": {
+    "tissue.linkEnabled": "Weefselgegevens optioneel delen met voeding",
+    "tissue.linkHint": "Alleen wetenschappelijke context. Wijzigt geen doelen of meststofdoseringen.",
     "tissue.scope": "Referentiesamenstelling en WUE van droge stof; geen gebrekdiagnose.",
     "tissue.mode": "Berekeningsmodus",
     "tissue.commercial": "Commerciële meststof",
@@ -575,6 +585,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blauwe bes — UF/IFAS"
   },
   "zh": {
+    "tissue.linkEnabled": "与营养模块共享组织分析结果（可选）",
+    "tissue.linkHint": "仅供科学参考，不改变营养目标或肥料剂量。",
     "tissue.scope": "参考组织成分和干物质水分利用效率；不用于缺素诊断。",
     "tissue.mode": "计算模式",
     "tissue.commercial": "商品肥料",
