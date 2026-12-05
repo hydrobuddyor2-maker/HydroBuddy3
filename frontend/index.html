@@ -1053,17 +1053,52 @@
       <p id="soilStatus" role="status"></p><div id="soilResult"></div>
       <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
     </dialog>
-    <dialog id="climateDialog" class="solver-history-dialog science-dialog" aria-labelledby="climateTitle">
-      <h2 id="climateTitle" data-i18n="contextTools.climate">Climate</h2>
+    <dialog id="climateDialog" class="solver-history-dialog science-dialog climate-workspace" aria-labelledby="climateTitle">
+      <header class="climate-heading">
+        <h2 id="climateTitle" data-i18n="contextTools.climate">Climate</h2>
+        <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
+      </header>
       <p data-i18n="science.localNotice">Local calculation; no internet required.</p>
-      <label><span data-i18n="science.zone">Zone</span> <input id="climateZone" value="A" maxlength="80" /></label>
-      <label><span data-i18n="science.timestamp">Timestamp (local)</span> <input type="datetime-local" id="climateTimestamp" /></label>
-      <div id="climateFields"></div>
-      <button type="button" id="climateCalculate" data-i18n="tissue.calculate">Calculate</button>
-      <button type="button" id="climateReset" data-i18n="tissue.reset">Reset</button>
-      <button type="button" id="climateExport" disabled data-i18n="science.export">Export report (JSON)</button>
+      <fieldset class="climate-card">
+        <legend data-i18n="science.readingContext">Greenhouse and time</legend>
+        <div class="climate-grid">
+          <label><span data-i18n="science.zone">Zone</span><input id="climateZone" value="A" maxlength="80" /></label>
+          <label><span data-i18n="science.station">Station (optional)</span><input id="climateStation" maxlength="80" /></label>
+          <label><span data-i18n="science.timestamp">Timestamp (local)</span><input type="datetime-local" id="climateTimestamp" /></label>
+        </div>
+      </fieldset>
+      <fieldset class="climate-card">
+        <legend data-i18n="science.measurements">Measured conditions</legend>
+        <div id="climateFields" class="climate-grid"></div>
+        <details>
+          <summary data-i18n="science.additionalClimate">Outside air, light and root zone</summary>
+          <div id="climateExtraFields" class="climate-grid"></div>
+        </details>
+        <details>
+          <summary data-i18n="science.targetClimate">Leaf VPD target and source</summary>
+          <div id="climateTargetFields" class="climate-grid"></div>
+          <label><span data-i18n="science.targetSource">Target source</span><input id="climateTargetReference" maxlength="500" /></label>
+        </details>
+      </fieldset>
+      <div class="climate-actions">
+        <button type="button" id="climateCalculate" data-i18n="tissue.calculate">Calculate</button>
+        <button type="button" id="climateSave" data-i18n="science.saveReading">Save reading</button>
+        <button type="button" id="climateReset" data-i18n="tissue.reset">Reset</button>
+        <button type="button" id="climateExport" disabled data-i18n="science.export">Export report (JSON)</button>
+      </div>
       <p id="climateStatus" role="status"></p><div id="climateResult"></div>
-      <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
+      <details id="climateHistory" class="climate-card">
+        <summary data-i18n="science.climateJournal">Climate journal</summary>
+        <label><span data-i18n="science.journalDate">Reading date</span><input id="climateHistoryDate" type="date" /></label>
+        <button type="button" id="climateHistoryExport" disabled data-i18n="science.exportDay">Export day (JSON)</button>
+        <p id="climateHistoryStatus" role="status"></p>
+        <div id="climateHistoryResult"></div>
+      </details>
+      <details class="climate-card">
+        <summary data-i18n="science.climateGuide">How to read VPD</summary>
+        <p data-i18n="science.vpdGuide">Use measured leaf temperature to calculate leaf VPD. A low leaf temperature near the dew point increases condensation risk.</p>
+        <p data-i18n="science.targetGuide">Enter a documented target for the crop and growth stage. A single light reading cannot give a daily light total.</p>
+      </details>
     </dialog>
     <dialog id="plantTissueDialog" class="solver-history-dialog" aria-labelledby="plantTissueTitle">
       <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>

@@ -375,6 +375,12 @@ The shipped greenhouse catalogue contains selected production materials and pres
 
 In the fertilizer editor, **Create fertilizer from bag analysis** selects a chemical family and optionally copies a pure-reference or commercial template into an independently named product. Enter the actual bag percentages and source/lot; remove values not declared. Choose elemental or oxide basis per nutrient, and enter nitrate-N, ammonium-N and urea-N separately. Total N alone cannot define the forms. Liquid density must be supplied. Save the product and list to the existing user catalogue; it is available to the same calculator, solver and stock planner. A template is not evidence of the new product's ionic identity or solubility.
 
+### Greenhouse climate
+
+Open **Climate** and enter a zone, an optional station, the local reading time, air temperature and relative humidity. Enter measured leaf temperature to see leaf VPD and leaf condensation evidence. Open the additional measurements and target controls to enter outside conditions, light, root-zone readings or a documented VPD range.
+
+Use **Calculate** for a preview. **Save reading** stores the measured inputs in the local journal. Open **Climate journal** and select a date to view the readings and chart for the current zone and station. Export the entire selected day or the current calculation as JSON. Use a separate station name for separate measurement streams. On desktop, include the `user/` folder in your existing backup.
+
 ### Wired equipment connection test
 
 In the existing equipment-profile panel, validate and save a wired profile with the manufacturer's meter register mapping. Enter the explicit TCP address/port or RTU serial device, baud, parity and stop bits, plus unit and timeout. Set the independent maximum scan time (greater than zero, at most 60 seconds; default 15 seconds for the form). It limits the whole read-only scan, not the endpoint transaction timeout, and remains a session input rather than part of the equipment profile. Select **Test wired connection (read only)** in the desktop app. The successful endpoint is saved with that exact profile revision; editing the profile invalidates it. The report indicates readable registers and calibrated flow, not verified sensor quality or permission to operate pumps. Browser/mobile calculations remain available offline; wired OS diagnostics require desktop.

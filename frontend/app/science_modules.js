@@ -1,23 +1,14 @@
 import { parseAssayInput } from "./formatting.js";
 
-const climateFields = [
-  ["air_temp_c", "°C"], ["rh_percent", "%"], ["leaf_temp_c", "°C"],
-  ["ppfd_umol_m2_s", "µmol/m²/s"], ["illuminance_lux", "lux"], ["co2_ppm", "ppm"],
-  ["outside_temp_c", "°C"], ["outside_rh_percent", "%"],
-  ["outside_radiation_w_m2", "W/m²"], ["wind_m_s", "m/s"],
-  ["rootzone_temp_c", "°C"], ["rootzone_vwc_percent", "%"],
-];
+import { mountClimateWorkspace } from "./climate_workspace.js";
 
 export function mountScienceModules({ api, i18n }) {
   const q = (id) => document.getElementById(id);
   const t = (key) => i18n.t("science." + key);
   const soilRows = new Map();
-  const climateInputs = new Map();
   let soilSchema;
   let soilReport;
-  let climateReport;
   let soilRevision = 0;
-  let climateRevision = 0;
 
   function node(tag, value) {
     const el = document.createElement(tag);
@@ -34,17 +25,17 @@ export function mountScienceModules({ api, i18n }) {
     if (value !== null && !Number.isFinite(value)) throw new Error(t("invalid"));
     return value;
   }
-  function invalidate(kind) {
-    if (kind === "soil") { soilRevision++; soilReport = null; }
-    else { climateRevision++; climateReport = null; }
-    q(kind + "Result").replaceChildren();
-    q(kind + "Status").textContent = "";
-    q(kind + "Export").disabled = true;
+  function invalidate() {
+    soilRevision++;
+    soilReport = null;
+    q("soilResult").replaceChildren();
+    q("soilStatus").textContent = "";
+    q("soilExport").disabled = true;
   }
-  function makeInput(kind) {
+  function makeInput() {
     const input = document.createElement("input");
     input.inputMode = "decimal";
-    input.addEventListener("input", () => invalidate(kind));
+    input.addEventListener("input", invalidate);
     return input;
   }
   function drawSoil() {
@@ -55,13 +46,13 @@ export function mountScienceModules({ api, i18n }) {
       const row = table.insertRow();
       const label = row.insertCell();
       label.textContent = (i18n.getLocale() === "fa" ? spec.name_fa : spec.name_en) + " (" + spec.unit + ")";
-      const input = makeInput("soil");
+      const input = makeInput();
       input.setAttribute("aria-label", key);
       row.insertCell().append(input);
       const method = document.createElement("select");
       method.setAttribute("aria-label", key + " " + t("method"));
       method.append(...spec.methods.map((item) => option(item === "unknown" ? t("none") : item, item)));
-      method.addEventListener("change", () => invalidate("soil"));
+      method.addEventListener("change", () => invalidate());
       row.insertCell().append(method);
       soilRows.set(key, { input, method, spec, label });
     }
@@ -117,7 +108,7 @@ export function mountScienceModules({ api, i18n }) {
   function resetSoil() {
     for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).value = "";
     for (const { input, method } of soilRows.values()) { input.value = ""; method.value = "unknown"; }
-    invalidate("soil");
+    invalidate();
   }
   q("openSoilTest").addEventListener("click", async () => {
     q("soilTestDialog").showModal();
@@ -127,9 +118,9 @@ export function mountScienceModules({ api, i18n }) {
       drawSoil();
     } catch (error) { q("soilStatus").textContent = t("invalid") + ": " + error.message; }
   });
-  for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).addEventListener("input", () => invalidate("soil"));
+  for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).addEventListener("input", () => invalidate());
   q("soilCalculate").addEventListener("click", async () => {
-    invalidate("soil");
+    invalidate();
     const revision = soilRevision;
     try {
       const data = await api.postJson("/soil-test/diagnose", soilPayload(), t("invalid"));
@@ -142,61 +133,6 @@ export function mountScienceModules({ api, i18n }) {
   });
   q("soilReset").addEventListener("click", resetSoil);
 
-  function setNow() {
-    const now = new Date();
-    q("climateTimestamp").value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  }
-  for (const [key, unit] of climateFields) {
-    const label = document.createElement("label");
-    const title = node("span", t(key) + " (" + unit + ")");
-    const input = makeInput("climate");
-    input.setAttribute("aria-label", key);
-    label.append(title, input);
-    q("climateFields").append(label);
-    climateInputs.set(key, { input, title, unit });
-  }
-  setNow();
-  function climatePayload() {
-    const stamp = new Date(q("climateTimestamp").value);
-    if (!Number.isFinite(stamp.getTime())) throw new Error(t("invalid"));
-    const data = { timestamp: stamp.toISOString(), zone_id: q("climateZone").value.trim() };
-    for (const [key, { input }] of climateInputs) {
-      const value = number(input);
-      if (value !== null) data[key] = value;
-    }
-    return data;
-  }
-  function renderClimate(report) {
-    const root = q("climateResult");
-    root.replaceChildren(node("h3", t("findings")));
-    for (const [key, unit] of [["air_vpd_kpa", "kPa"], ["leaf_vpd_kpa", "kPa"], ["dewpoint_c", "°C"], ["leaf_dewpoint_margin_c", "°C"]]) {
-      const value = report.physics[key];
-      root.append(node("p", t(key) + ": " + (Number.isFinite(value) ? new Intl.NumberFormat(i18n.getLocale(), { maximumFractionDigits: 3 }).format(value) + " " + unit : "—")));
-    }
-    for (const advice of report.decision_support.advice || []) {
-      root.append(node("p", i18n.getLocale() === "fa" ? advice.message_fa : t(advice.code)));
-    }
-  }
-  q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
-  for (const id of ["climateZone", "climateTimestamp"]) q(id).addEventListener("input", () => invalidate("climate"));
-  q("climateCalculate").addEventListener("click", async () => {
-    invalidate("climate");
-    const revision = climateRevision;
-    try {
-      const data = await api.postJson("/climate/manual-reading", climatePayload(), t("invalid"));
-      if (revision !== climateRevision) return;
-      climateReport = data;
-      renderClimate(data);
-      q("climateExport").disabled = false;
-      q("climateStatus").textContent = t("done");
-    } catch (error) { if (revision === climateRevision) q("climateStatus").textContent = t("invalid") + ": " + error.message; }
-  });
-  q("climateReset").addEventListener("click", () => {
-    for (const { input } of climateInputs.values()) input.value = "";
-    q("climateZone").value = "A";
-    setNow();
-    invalidate("climate");
-  });
   function exportReport(report, filename) {
     if (!report) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
@@ -207,15 +143,13 @@ export function mountScienceModules({ api, i18n }) {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   q("soilExport").addEventListener("click", () => exportReport(soilReport, "horticalc-soil-report.json"));
-  q("climateExport").addEventListener("click", () => exportReport(climateReport, "horticalc-climate-report.json"));
+  mountClimateWorkspace({ api, i18n, exportReport });
   i18n.onLocaleChange(() => {
     for (const [key, { spec, label, method }] of soilRows) {
       label.textContent = (i18n.getLocale() === "fa" ? spec.name_fa : spec.name_en) + " (" + spec.unit + ")";
       method.options[0].textContent = t("none");
       method.setAttribute("aria-label", key + " " + t("method"));
     }
-    for (const [key, { title, unit }] of climateInputs) title.textContent = t(key) + " (" + unit + ")";
     if (soilReport) renderSoil(soilReport);
-    if (climateReport) renderClimate(climateReport);
   });
 }

@@ -1,10 +1,13 @@
 """Shared HTTP/WASM adapters for the original AGRINEST scientific engines."""
 
-from typing import Any
+from datetime import date
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict
 
+from horticalc.climate_journal import JournalConflict, load_day, save_reading
+from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
 from horticalc.science_reference.soil_interpreter import ELEMENTS, NAMES, PROPERTIES, diagnose_manual
@@ -63,6 +66,32 @@ def soil_test(payload: SciencePayload) -> dict:
 @router.post("/climate/manual-reading")
 def climate_manual(payload: ManualClimateReading) -> dict:
     return analyze_manual(payload)
+
+
+@router.post("/climate/journal")
+def climate_journal_save(payload: ManualClimateReading) -> dict:
+    try:
+        result = analyze_manual(payload)
+        inserted = save_reading(user_dir(), payload)
+    except JournalConflict as exc:
+        raise HTTPException(409, detail=str(exc)) from exc
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, detail="Climate journal storage unavailable") from exc
+    return {**result, "stored": True, "inserted": inserted}
+
+
+@router.get("/climate/journal")
+def climate_journal_day(
+    day: date,
+    zone: Annotated[str, Query(min_length=1, max_length=80)],
+    station: Annotated[str | None, Query(max_length=80)] = None,
+) -> dict:
+    if not zone.strip():
+        raise HTTPException(422, detail="Zone required")
+    try:
+        return {"day": day.isoformat(), "entries": load_day(user_dir(), day, zone, station)}
+    except (OSError, ValueError) as exc:
+        raise HTTPException(503, detail="Climate journal storage unavailable") from exc
 
 
 @router.post("/climate/analyze")

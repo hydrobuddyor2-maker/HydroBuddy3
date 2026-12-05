@@ -328,3 +328,121 @@
     box-shadow: none;
   }
 }
+
+.climate-workspace {
+  width: min(94vw, 780px);
+}
+
+.climate-heading,
+.climate-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.climate-heading h2 {
+  margin: 0;
+}
+
+.climate-card {
+  min-inline-size: 0;
+  margin: 0.8rem 0;
+  padding: 0.8rem;
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  border-radius: 0.9rem;
+}
+
+.climate-card :is(legend, summary) {
+  color: var(--app-heading-text);
+  font-weight: 650;
+}
+
+.climate-card details {
+  margin-block-start: 0.6rem;
+}
+
+.climate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.4rem 0.75rem;
+}
+
+.climate-grid label,
+.climate-card label {
+  display: grid;
+  min-inline-size: 0;
+  gap: 0.25rem;
+}
+
+.climate-actions #climateSave {
+  background: var(--app-green);
+  color: var(--app-primary-button-text, white);
+}
+
+.climate-actions #climateSave:disabled {
+  background: var(--app-disabled-bg);
+  color: var(--app-disabled-text);
+}
+
+.climate-reading-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  padding: 1rem;
+  background: var(--app-panel-soft);
+  border-radius: 1rem;
+}
+
+.climate-dial {
+  position: relative;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  flex: 0 0 7.5rem;
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+  border-radius: 50%;
+}
+
+.climate-dial canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.climate-dial-range {
+  font-size: 0.7rem;
+}
+
+.climate-dial strong {
+  font-size: 1.5rem;
+}
+
+.climate-dial meter {
+  position: absolute;
+  inset: auto;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+.climate-warning {
+  font-weight: 700;
+  color: var(--app-amber);
+}
+
+.climate-table-scroll {
+  overflow: auto;
+}
+
+#climateHistory canvas {
+  display: block;
+  width: min(100%, 610px);
+  height: auto;
+}

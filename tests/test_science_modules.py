@@ -99,3 +99,32 @@ def test_science_schema(api_client):
     assert response.status_code == 200
     assert response.json()["measurements"]["P"]["unit"] == "mg/kg_dry_soil"
     assert api_client.get("/climate/capabilities").status_code == 200
+
+
+def test_climate_journal_keeps_days_zones_and_stations_separate(api_client, isolated_app_root):
+    reading = {
+        "timestamp": "2026-12-06T00:15:00+03:30",
+        "zone_id": "سالن الف",
+        "station_id": "شرق",
+        "air_temp_c": 25,
+        "rh_percent": 50,
+        "leaf_temp_c": 23,
+    }
+    query = {"day": "2026-12-06", "zone": "سالن الف", "station": "شرق"}
+    path = "/climate/journal"
+    assert api_client.post("/climate/manual-reading", json=reading).json()["stored"] is False
+    assert api_client.get(path, params=query).json()["entries"] == []
+
+    for row in [reading, {**reading, "zone_id": "B"}, {**reading, "station_id": "غرب"}]:
+        response = api_client.post(path, json=row)
+        assert response.status_code == 200 and response.json()["inserted"] is True
+    assert (isolated_app_root / "user/climate_journal/2026-12-06.json").exists()
+    retry = api_client.post(path, json=reading)
+    assert retry.json()["stored"] is True and retry.json()["inserted"] is False
+    assert api_client.post(path, json={**reading, "rh_percent": 51}).status_code == 409
+    assert api_client.post(path, json={**reading, "rh_percent": 101}).status_code == 422
+
+    entries = api_client.get(path, params=query).json()["entries"]
+    assert len(entries) == 1 and entries[0]["reading"] == reading
+    assert entries[0]["physics"]["leaf_vpd_kpa"] == pytest.approx(1.2255487636)
+    assert api_client.get(path, params={**query, "day": "2026-12-05"}).json()["entries"] == []
