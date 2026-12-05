@@ -1,0 +1,20 @@
+{
+  "name": "Carnation | Organic substrate | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 77, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 182,
+    "N_NH4": 14,
+    "N_total": 196,
+    "P": 39,
+    "K": 244,
+    "Ca": 150,
+    "Mg": 24,
+    "S": 40,
+    "Fe": 1.4,
+    "Mn": 0.55,
+    "Zn": 0.262,
+    "B": 0.324,
+    "Cu": 0.048,
+    "Mo": 0.048
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Sweet pepper | Inert | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 51, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 224,
+    "N_NH4": 14,
+    "N_total": 238,
+    "P": 39,
+    "K": 264,
+    "Ca": 200,
+    "Mg": 36,
+    "S": 56,
+    "Fe": 0.84,
+    "Mn": 0.55,
+    "Zn": 0.327,
+    "B": 0.324,
+    "Cu": 0.064,
+    "Mo": 0.048
+  }
+}

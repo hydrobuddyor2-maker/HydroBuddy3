@@ -1,0 +1,2835 @@
+{
+  "base": "29288a33895d44dcb6888b4bbbfa1d79a4a8ea63",
+  "source_commits": {
+    "FlahaX": "a95cfa9ca3462cb0ea4190112dbcee1c3f02b436",
+    "NPKTools": "2f399bcb1d4c96630b50c6b2373bd96b1bf29e31"
+  },
+  "policy": "No unverified crop targets activated. Preserve named secondary records for review; compare full profiles and exact same chemistry. NPKTools bundles are salt combinations, not crop formula bank. No runtime algorithm changes.",
+  "flahax_formulas": [
+    {
+      "id": "agrinest-yara-2026-pepper-soil-p53",
+      "name": "Sweet pepper | Soil | Yara 2026",
+      "targets_mg_per_l": {
+        "N_NO3": 118,
+        "N_NH4": 13,
+        "P": 16,
+        "K": 156,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0,
+        "N_total": 131
+      },
+      "source_record": {
+        "id": "agrinest-yara-2026-pepper-soil-p53",
+        "name": "Sweet pepper | Soil | Yara 2026",
+        "displayName": "Sweet pepper — Soil — Yara 2026",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 118,
+          "N_NH4": 13,
+          "P": 16,
+          "K": 156,
+          "Ca": 80,
+          "Mg": 24,
+          "S": 32,
+          "Fe": 0.28,
+          "Mn": 0.11,
+          "Zn": 0.065,
+          "B": 0.108,
+          "Cu": 0.019,
+          "Mo": 0,
+          "N": 131
+        },
+        "saltNames": [],
+        "totalN": 131,
+        "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 53, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf"
+      },
+      "legacy_name_match": null,
+      "status": "already_active"
+    },
+    {
+      "id": "cmbpfud9f00eaq8z92ve3zic0",
+      "name": "Cucumber (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 140,
+        "N_NH4": 0,
+        "P": 50,
+        "K": 350,
+        "Ca": 200,
+        "Mg": 50,
+        "S": 150,
+        "Si": 0,
+        "Fe": 3,
+        "B": 0.3,
+        "Mn": 0.8,
+        "Zn": 0.1,
+        "Cu": 0.07,
+        "Mo": 0.03,
+        "N_total": 140
+      },
+      "source_record": {
+        "id": "cmbpfud9f00eaq8z92ve3zic0",
+        "name": "Cucumber (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 140,
+          "N_NH4": 0,
+          "P": 50,
+          "K": 350,
+          "Ca": 200,
+          "Mg": 50,
+          "S": 150,
+          "Si": 0,
+          "Fe": 3,
+          "B": 0.3,
+          "Mn": 0.8,
+          "Zn": 0.1,
+          "Cu": 0.07,
+          "Mo": 0.03
+        },
+        "saltNames": [],
+        "displayName": "Cucumber — Resh",
+        "totalN": 140
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Cucumber (Howard Resh)",
+          "N (NO3-)": "140.00000000",
+          "P": "50.00000000",
+          "K": "350.00000000",
+          "MG": "50.00000000",
+          "CA": "200.00000000",
+          "S": "150.00000000",
+          "B": "0.30000000",
+          "FE": "3.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.07000000",
+          "MO": "0.03000000",
+          "MN": "0.80000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:8"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:8"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfucun001uq8z9dgqeihsj",
+      "name": "Hoagland solution",
+      "targets_mg_per_l": {
+        "N_NO3": 210,
+        "N_NH4": 0,
+        "P": 31,
+        "K": 235,
+        "Ca": 200,
+        "Mg": 49,
+        "S": 64,
+        "Si": 0,
+        "Fe": 2.9,
+        "B": 0.5,
+        "Mn": 0.5,
+        "Zn": 0.05,
+        "Cu": 0.02,
+        "Mo": 0.05,
+        "N_total": 210
+      },
+      "source_record": {
+        "id": "cmbpfucun001uq8z9dgqeihsj",
+        "name": "Hoagland solution",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 210,
+          "N_NH4": 0,
+          "P": 31,
+          "K": 235,
+          "Ca": 200,
+          "Mg": 49,
+          "S": 64,
+          "Si": 0,
+          "Fe": 2.9,
+          "B": 0.5,
+          "Mn": 0.5,
+          "Zn": 0.05,
+          "Cu": 0.02,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Hoagland solution",
+        "totalN": 210
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Hoagland solution",
+          "N (NO3-)": "210.00000000",
+          "P": "31.00000000",
+          "K": "235.00000000",
+          "MG": "49.00000000",
+          "CA": "200.00000000",
+          "S": "64.00000000",
+          "B": "0.50000000",
+          "FE": "2.90000000",
+          "ZN": "0.05000000",
+          "CU": "0.02000000",
+          "MO": "0.05000000",
+          "MN": "0.50000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:28"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfud8k00dhq8z9yz59ziwb",
+      "name": "Lettuce 2 (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 165,
+        "N_NH4": 15,
+        "P": 50,
+        "K": 210,
+        "Ca": 190,
+        "Mg": 45,
+        "S": 113,
+        "Si": 0,
+        "Fe": 4,
+        "B": 0.5,
+        "Mn": 0.5,
+        "Zn": 0.1,
+        "Cu": 0.1,
+        "Mo": 0.05,
+        "N_total": 180
+      },
+      "source_record": {
+        "id": "cmbpfud8k00dhq8z9yz59ziwb",
+        "name": "Lettuce 2 (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 165,
+          "N_NH4": 15,
+          "P": 50,
+          "K": 210,
+          "Ca": 190,
+          "Mg": 45,
+          "S": 113,
+          "Si": 0,
+          "Fe": 4,
+          "B": 0.5,
+          "Mn": 0.5,
+          "Zn": 0.1,
+          "Cu": 0.1,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Lettuce 2 — Resh",
+        "totalN": 180
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Lettuce 2 (Howard Resh)",
+          "N (NO3-)": "165.00000000",
+          "P": "50.00000000",
+          "K": "210.00000000",
+          "MG": "45.00000000",
+          "CA": "190.00000000",
+          "S": "113.00000000",
+          "B": "0.50000000",
+          "FE": "4.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.10000000",
+          "MO": "0.05000000",
+          "MN": "0.50000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "15.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:9"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:9"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfuddo00i2q8z9nldrxm9w",
+      "name": "Lettuce General (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 165,
+        "N_NH4": 15,
+        "P": 50,
+        "K": 210,
+        "Ca": 190,
+        "Mg": 45,
+        "S": 65,
+        "Si": 0,
+        "Fe": 4,
+        "B": 0.5,
+        "Mn": 0.5,
+        "Zn": 0.1,
+        "Cu": 0.1,
+        "Mo": 0.05,
+        "N_total": 180
+      },
+      "source_record": {
+        "id": "cmbpfuddo00i2q8z9nldrxm9w",
+        "name": "Lettuce General (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 165,
+          "N_NH4": 15,
+          "P": 50,
+          "K": 210,
+          "Ca": 190,
+          "Mg": 45,
+          "S": 65,
+          "Si": 0,
+          "Fe": 4,
+          "B": 0.5,
+          "Mn": 0.5,
+          "Zn": 0.1,
+          "Cu": 0.1,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Lettuce General — Resh",
+        "totalN": 180
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Lettuce General (Howard Resh)",
+          "N (NO3-)": "165.00000000",
+          "P": "50.00000000",
+          "K": "210.00000000",
+          "MG": "45.00000000",
+          "CA": "190.00000000",
+          "S": "65.00000000",
+          "B": "0.50000000",
+          "FE": "4.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.10000000",
+          "MO": "0.05000000",
+          "MN": "0.50000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "15.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:3"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:3"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfud2n008cq8z99v63xpo5",
+      "name": "Melons (Douglas Peckenpaugh)",
+      "targets_mg_per_l": {
+        "N_NO3": 215,
+        "N_NH4": 0,
+        "P": 86,
+        "K": 343,
+        "Ca": 175,
+        "Mg": 85,
+        "S": 113,
+        "Si": 0,
+        "Fe": 6.8,
+        "B": 0.7,
+        "Mn": 1.97,
+        "Zn": 0.25,
+        "Cu": 0.07,
+        "Mo": 0.05,
+        "N_total": 215
+      },
+      "source_record": {
+        "id": "cmbpfud2n008cq8z99v63xpo5",
+        "name": "Melons (Douglas Peckenpaugh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 215,
+          "N_NH4": 0,
+          "P": 86,
+          "K": 343,
+          "Ca": 175,
+          "Mg": 85,
+          "S": 113,
+          "Si": 0,
+          "Fe": 6.8,
+          "B": 0.7,
+          "Mn": 1.97,
+          "Zn": 0.25,
+          "Cu": 0.07,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Melons — Peckenpaugh",
+        "totalN": 215
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Melons (Douglas Peckenpaugh)",
+          "N (NO3-)": "215.00000000",
+          "P": "86.00000000",
+          "K": "343.00000000",
+          "MG": "85.00000000",
+          "CA": "175.00000000",
+          "S": "113.00000000",
+          "B": "0.70000000",
+          "FE": "6.80000000",
+          "ZN": "0.25000000",
+          "CU": "0.07000000",
+          "MO": "0.05000000",
+          "MN": "1.97000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:16"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:16"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfudb100fqq8z9wcljgmyi",
+      "name": "Pepper (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 190,
+        "N_NH4": 18,
+        "P": 40,
+        "K": 340,
+        "Ca": 170,
+        "Mg": 50,
+        "S": 360,
+        "Si": 0,
+        "Fe": 5,
+        "B": 0.33,
+        "Mn": 0.55,
+        "Zn": 0.33,
+        "Cu": 0.05,
+        "Mo": 0.05,
+        "N_total": 208
+      },
+      "source_record": {
+        "id": "cmbpfudb100fqq8z9wcljgmyi",
+        "name": "Pepper (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 190,
+          "N_NH4": 18,
+          "P": 40,
+          "K": 340,
+          "Ca": 170,
+          "Mg": 50,
+          "S": 360,
+          "Si": 0,
+          "Fe": 5,
+          "B": 0.33,
+          "Mn": 0.55,
+          "Zn": 0.33,
+          "Cu": 0.05,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Pepper — Resh",
+        "totalN": 208
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Pepper (Howard Resh)",
+          "N (NO3-)": "190.00000000",
+          "P": "40.00000000",
+          "K": "340.00000000",
+          "MG": "50.00000000",
+          "CA": "170.00000000",
+          "S": "360.00000000",
+          "B": "0.33000000",
+          "FE": "5.00000000",
+          "ZN": "0.33000000",
+          "CU": "0.05000000",
+          "MO": "0.05000000",
+          "MN": "0.55000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "18.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:6"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:6"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfuctq0014q8z9li5oo75d",
+      "name": "Strawberry Drip Irrigation (schundler.com)",
+      "targets_mg_per_l": {
+        "N_NO3": 80,
+        "N_NH4": 0,
+        "P": 45,
+        "K": 100,
+        "Ca": 200,
+        "Mg": 50,
+        "S": 180,
+        "Si": 0,
+        "Fe": 3,
+        "B": 0.5,
+        "Mn": 0.5,
+        "Zn": 0.5,
+        "Cu": 0.05,
+        "Mo": 0.05,
+        "N_total": 80
+      },
+      "source_record": {
+        "id": "cmbpfuctq0014q8z9li5oo75d",
+        "name": "Strawberry Drip Irrigation (schundler.com)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 80,
+          "N_NH4": 0,
+          "P": 45,
+          "K": 100,
+          "Ca": 200,
+          "Mg": 50,
+          "S": 180,
+          "Si": 0,
+          "Fe": 3,
+          "B": 0.5,
+          "Mn": 0.5,
+          "Zn": 0.5,
+          "Cu": 0.05,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Strawberry Drip — Schundler",
+        "totalN": 80
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Strawberry Drip Irrigation (schundler.com)",
+          "N (NO3-)": "80.00000000",
+          "P": "45.00000000",
+          "K": "100.00000000",
+          "MG": "50.00000000",
+          "CA": "200.00000000",
+          "S": "180.00000000",
+          "B": "0.50000000",
+          "FE": "3.00000000",
+          "ZN": "0.50000000",
+          "CU": "0.05000000",
+          "MO": "0.05000000",
+          "MN": "0.50000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:32"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:1"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfudel00iuq8z9l2wiwsfy",
+      "name": "Strawberry Fruiting (growing edge)",
+      "targets_mg_per_l": {
+        "N_NO3": 128,
+        "N_NH4": 0,
+        "P": 58,
+        "K": 211,
+        "Ca": 104,
+        "Mg": 40,
+        "S": 54,
+        "Si": 0,
+        "Fe": 5,
+        "B": 0.7,
+        "Mn": 2,
+        "Zn": 0.25,
+        "Cu": 0.07,
+        "Mo": 0.05,
+        "N_total": 128
+      },
+      "source_record": {
+        "id": "cmbpfudel00iuq8z9l2wiwsfy",
+        "name": "Strawberry Fruiting (growing edge)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 128,
+          "N_NH4": 0,
+          "P": 58,
+          "K": 211,
+          "Ca": 104,
+          "Mg": 40,
+          "S": 54,
+          "Si": 0,
+          "Fe": 5,
+          "B": 0.7,
+          "Mn": 2,
+          "Zn": 0.25,
+          "Cu": 0.07,
+          "Mo": 0.05
+        },
+        "saltNames": [],
+        "displayName": "Strawberry Fruiting — Growing Edge",
+        "totalN": 128
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Strawberry Fruiting (growing edge)",
+          "N (NO3-)": "128.00000000",
+          "P": "58.00000000",
+          "K": "211.00000000",
+          "MG": "40.00000000",
+          "CA": "104.00000000",
+          "S": "54.00000000",
+          "B": "0.70000000",
+          "FE": "5.00000000",
+          "ZN": "0.25000000",
+          "CU": "0.07000000",
+          "MO": "0.05000000",
+          "MN": "2.00000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:2"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:2"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfuda900f0q8z9hi9hu2gu",
+      "name": "Tomato (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 140,
+        "N_NH4": 0,
+        "P": 50,
+        "K": 352,
+        "Ca": 180,
+        "Mg": 50,
+        "S": 168,
+        "Si": 0,
+        "Fe": 5,
+        "B": 0.3,
+        "Mn": 0.8,
+        "Zn": 0.1,
+        "Cu": 0.07,
+        "Mo": 0.03,
+        "N_total": 140
+      },
+      "source_record": {
+        "id": "cmbpfuda900f0q8z9hi9hu2gu",
+        "name": "Tomato (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 140,
+          "N_NH4": 0,
+          "P": 50,
+          "K": 352,
+          "Ca": 180,
+          "Mg": 50,
+          "S": 168,
+          "Si": 0,
+          "Fe": 5,
+          "B": 0.3,
+          "Mn": 0.8,
+          "Zn": 0.1,
+          "Cu": 0.07,
+          "Mo": 0.03
+        },
+        "saltNames": [],
+        "displayName": "Tomato — Resh",
+        "totalN": 140
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Tomato (Howard Resh)",
+          "N (NO3-)": "140.00000000",
+          "P": "50.00000000",
+          "K": "352.00000000",
+          "MG": "50.00000000",
+          "CA": "180.00000000",
+          "S": "168.00000000",
+          "B": "0.30000000",
+          "FE": "5.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.07000000",
+          "MO": "0.03000000",
+          "MN": "0.80000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:7"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:7"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfud6400bbq8z9gwrj4cw7",
+      "name": "Tomato Stage.1 - 10-14 days (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 100,
+        "N_NH4": 0,
+        "P": 40,
+        "K": 200,
+        "Ca": 100,
+        "Mg": 20,
+        "S": 53,
+        "Si": 0,
+        "Fe": 3,
+        "B": 0.3,
+        "Mn": 0.8,
+        "Zn": 0.1,
+        "Cu": 0.07,
+        "Mo": 0.03,
+        "N_total": 100
+      },
+      "source_record": {
+        "id": "cmbpfud6400bbq8z9gwrj4cw7",
+        "name": "Tomato Stage.1 - 10-14 days (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 100,
+          "N_NH4": 0,
+          "P": 40,
+          "K": 200,
+          "Ca": 100,
+          "Mg": 20,
+          "S": 53,
+          "Si": 0,
+          "Fe": 3,
+          "B": 0.3,
+          "Mn": 0.8,
+          "Zn": 0.1,
+          "Cu": 0.07,
+          "Mo": 0.03
+        },
+        "saltNames": [],
+        "displayName": "Tomato Stage 1, 10–14 days — Resh",
+        "totalN": 100
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Tomato Stage.1 - 10-14 days (Howard Resh)",
+          "N (NO3-)": "100.00000000",
+          "P": "40.00000000",
+          "K": "200.00000000",
+          "MG": "20.00000000",
+          "CA": "100.00000000",
+          "S": "53.00000000",
+          "B": "0.30000000",
+          "FE": "3.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.07000000",
+          "MO": "0.03000000",
+          "MN": "0.80000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:12"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:12"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfud5900alq8z907fk2r92",
+      "name": "Tomato Stage.2 - first cluster (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 130,
+        "N_NH4": 0,
+        "P": 55,
+        "K": 300,
+        "Ca": 150,
+        "Mg": 33,
+        "S": 109,
+        "Si": 0,
+        "Fe": 3,
+        "B": 0.3,
+        "Mn": 0.8,
+        "Zn": 0.1,
+        "Cu": 0.07,
+        "Mo": 0.03,
+        "N_total": 130
+      },
+      "source_record": {
+        "id": "cmbpfud5900alq8z907fk2r92",
+        "name": "Tomato Stage.2 - first cluster (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 130,
+          "N_NH4": 0,
+          "P": 55,
+          "K": 300,
+          "Ca": 150,
+          "Mg": 33,
+          "S": 109,
+          "Si": 0,
+          "Fe": 3,
+          "B": 0.3,
+          "Mn": 0.8,
+          "Zn": 0.1,
+          "Cu": 0.07,
+          "Mo": 0.03
+        },
+        "saltNames": [],
+        "displayName": "Tomato Stage 2, first cluster — Resh",
+        "totalN": 130
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Tomato Stage.2 - first cluster (Howard Resh)",
+          "N (NO3-)": "130.00000000",
+          "P": "55.00000000",
+          "K": "300.00000000",
+          "MG": "33.00000000",
+          "CA": "150.00000000",
+          "S": "109.00000000",
+          "B": "0.30000000",
+          "FE": "3.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.07000000",
+          "MO": "0.03000000",
+          "MN": "0.80000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:13"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:13"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    },
+    {
+      "id": "cmbpfud4a009vq8z953niqg47",
+      "name": "Tomato Stage.3 - to plant maturity (Howard Resh)",
+      "targets_mg_per_l": {
+        "N_NO3": 180,
+        "N_NH4": 0,
+        "P": 65,
+        "K": 400,
+        "Ca": 400,
+        "Mg": 45,
+        "S": 144,
+        "Si": 0,
+        "Fe": 3,
+        "B": 0.3,
+        "Mn": 0.8,
+        "Zn": 0.1,
+        "Cu": 0.07,
+        "Mo": 0.03,
+        "N_total": 180
+      },
+      "source_record": {
+        "id": "cmbpfud4a009vq8z953niqg47",
+        "name": "Tomato Stage.3 - to plant maturity (Howard Resh)",
+        "waterName": "Default Water Profile",
+        "water": {},
+        "targets": {
+          "N_NO3": 180,
+          "N_NH4": 0,
+          "P": 65,
+          "K": 400,
+          "Ca": 400,
+          "Mg": 45,
+          "S": 144,
+          "Si": 0,
+          "Fe": 3,
+          "B": 0.3,
+          "Mn": 0.8,
+          "Zn": 0.1,
+          "Cu": 0.07,
+          "Mo": 0.03
+        },
+        "saltNames": [],
+        "displayName": "Tomato Stage 3, maturity — Resh",
+        "totalN": 180
+      },
+      "legacy_name_match": {
+        "record": {
+          "NAME": "Tomato Stage.3 - to plant maturity (Howard Resh)",
+          "N (NO3-)": "180.00000000",
+          "P": "65.00000000",
+          "K": "400.00000000",
+          "MG": "45.00000000",
+          "CA": "400.00000000",
+          "S": "144.00000000",
+          "B": "0.30000000",
+          "FE": "3.00000000",
+          "ZN": "0.10000000",
+          "CU": "0.07000000",
+          "MO": "0.03000000",
+          "MN": "0.80000000",
+          "NA": "0.00000000",
+          "SI": "0.00000000",
+          "CL": "0.00000000",
+          "N (NH4+)": "0.00000000",
+          "UNITS": "ppm"
+        },
+        "origins": [
+          {
+            "source": "V4.2",
+            "id": "formulations_win.dbf:14"
+          },
+          {
+            "source": "V4.2",
+            "id": "formulations_unix.dbf:14"
+          }
+        ]
+      },
+      "status": "review_primary_source_and_scope"
+    }
+  ],
+  "flahax_default_duplicate": {
+    "id": "cmbpfucsg0002q8z9a5q0u7nu",
+    "name": "DEFAULT",
+    "waterName": "Default Water Profile",
+    "water": {},
+    "targets": {
+      "N_NO3": 210,
+      "N_NH4": 0,
+      "P": 31,
+      "K": 235,
+      "Ca": 200,
+      "Mg": 49,
+      "S": 64,
+      "Si": 0,
+      "Fe": 2.9,
+      "B": 0.5,
+      "Mn": 0.5,
+      "Zn": 0.05,
+      "Cu": 0.02,
+      "Mo": 0.05
+    },
+    "saltNames": [],
+    "displayName": "DEFAULT",
+    "totalN": 210
+  },
+  "flahax_salts": [
+    {
+      "id": "cmuh6f7s20002127gu7u773mx",
+      "name": "Urea",
+      "formula": "CO(NH2)2",
+      "elements": {
+        "N_UREA": 46.646
+      },
+      "identityId": "idn-urea",
+      "analysisBasis": "declared_catalogue",
+      "source": {
+        "supplier": "ChemicalBook",
+        "title": "Urea technical data sheet (CAS 57-13-6, AR/ACS, purity 99.0-100.5%)",
+        "issued": "2026-04-16",
+        "entered": "2026-10-20",
+        "url": null,
+        "sha256": "059b00b6a0ba735bc932221d0374d3599c5323f96c6d6b7f44af87df86a57290"
+      },
+      "notes": "Data sheet confirms identity and purity only (laboratory grade); the catalogue assay is kept unchanged.",
+      "displayName": "Urea",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 46.646
+    },
+    {
+      "id": "cmuh6f7s80005127gbyr2ip91",
+      "name": "Ammonium Nitrate",
+      "formula": "NH4NO3",
+      "elements": {
+        "N_NH4": 17.499,
+        "N_NO3": 17.499
+      },
+      "identityId": "idn-ammonium-nitrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Ammonium nitrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 34.998
+    },
+    {
+      "id": "cmbpfudkt00nfq8z9iiidqyz0",
+      "name": "Ammonium Sulfate",
+      "formula": "(NH4)2SO4",
+      "elements": {
+        "N_NH4": 21.203,
+        "S": 24.267
+      },
+      "identityId": "idn-ammonium-sulfate",
+      "analysisBasis": "declared_catalogue",
+      "source": {
+        "supplier": "ChemicalBook",
+        "title": "Ammonium sulfate technical data sheet (CAS 7783-20-2, Extrapure, purity min. 99.00%)",
+        "issued": "2026-04-16",
+        "entered": "2026-10-20",
+        "url": null,
+        "sha256": "84dea8f2a42d0254eb10cd4f9861d2f285d1de70dccdafc651e9a67b6fce84f4"
+      },
+      "notes": "Data sheet confirms identity and purity only (laboratory grade); the catalogue assay is kept unchanged.",
+      "displayName": "Ammonium sulfate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 21.203
+    },
+    {
+      "id": "cmbpfudif00lkq8z99slfmci3",
+      "name": "Calcium Nitrate (ag grade)",
+      "formula": "5Ca(NO3)2.NH4NO3.10H2O",
+      "elements": {
+        "N_NO3": 14.4,
+        "N_NH4": 1.1,
+        "Ca": 19
+      },
+      "identityId": "idn-ammonium-calcium-nitrate",
+      "analysisBasis": "grade_typical",
+      "source": {
+        "supplier": "Haifa Group",
+        "title": "Haifa Cal NG technical data sheet (updated October 2018)",
+        "issued": "2018-10-01",
+        "entered": "2026-10-18",
+        "url": "https://www.haifa-group.com/sites/default/files/2024-04/Haifa%2520Cal%2520NG%2520-%2520New%2520TDS.PDF",
+        "sha256": null
+      },
+      "notes": "Haifa Cal NG typical analysis, attributed reference grade (D3), not an endorsement. The data sheet states only the month (October 2018); issued is recorded as 2018-10-01.",
+      "displayName": "Calcium nitrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 15.5
+    },
+    {
+      "id": "cmbpfudmm00ouq8z91yim9eru",
+      "name": "Magnesium Sulfate (Heptahydrate)",
+      "formula": "MgSO4.7H2O",
+      "elements": {
+        "Mg": 9.86,
+        "S": 13.01
+      },
+      "identityId": "idn-magnesium-sulfate-heptahydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Magnesium sulfate heptahydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudhl00kyq8z9j8u2rr14",
+      "name": "Mg Nitrate",
+      "formula": "Mg(NO3)2.6H2O",
+      "elements": {
+        "N_NO3": 10.92564,
+        "Mg": 9.47931
+      },
+      "identityId": "idn-magnesium-nitrate-hexahydrate",
+      "analysisBasis": "identity_theoretical",
+      "source": null,
+      "notes": "D1 (2026-10-18): pure Mg(NO3)2.6H2O theoretical analysis; replaces formula Mg(NO3)2 with N_NO3 11 / Mg 9.65",
+      "displayName": "Magnesium nitrate hexahydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 10.92564
+    },
+    {
+      "id": "cmbpfudkn00naq8z9kd4qsr60",
+      "name": "Ammonium Monobasic Phosphate",
+      "formula": "(NH4)H2PO4",
+      "elements": {
+        "N_NH4": 12,
+        "P": 27
+      },
+      "identityId": "idn-monoammonium-phosphate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Monoammonium phosphate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 12,
+      "analysisHistory": [
+        {
+          "elements": {
+            "N_NH4": 12.18,
+            "P": 26.924
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+          }
+        }
+      ],
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 4.4,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 7.4,
+          "conductivityTemperatureC": null
+        },
+        "reportedPhStabilityRange": [
+          3,
+          10
+        ],
+        "waterSolubility": {
+          "value": 374,
+          "unit": "g/L",
+          "basis": "g product/L water",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 1100,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied.",
+          "Supplied footnote markers have no accompanying footnote text."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudl900nsq8z98470qom2",
+      "name": "Potassium Monobasic Phosphate",
+      "formula": "KH2PO4",
+      "elements": {
+        "P": 22.7,
+        "K": 28.7
+      },
+      "identityId": "idn-monopotassium-phosphate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Monopotassium phosphate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "analysisHistory": [
+        {
+          "elements": {
+            "P": 22.758,
+            "K": 28.732
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+          }
+        }
+      ],
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 4.5,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 7.4,
+          "conductivityTemperatureC": null
+        },
+        "reportedPhStabilityRange": [
+          3,
+          10
+        ],
+        "waterSolubility": {
+          "value": 226,
+          "unit": "g/L",
+          "basis": "g product/L water",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 1200,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied.",
+          "Supplied footnote markers have no accompanying footnote text."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudmt00ozq8z9gsnrs779",
+      "name": "Potassium Nitrate",
+      "formula": "KNO3",
+      "elements": {
+        "N_NO3": 13,
+        "K": 38.2
+      },
+      "identityId": "idn-potassium-nitrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Potassium nitrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 13,
+      "analysisHistory": [
+        {
+          "elements": {
+            "N_NO3": 13.856,
+            "K": 38.67
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+          }
+        }
+      ],
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 9.9,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 11.4,
+          "conductivityTemperatureC": null
+        },
+        "reportedPhStabilityRange": [
+          3,
+          10
+        ],
+        "waterSolubility": {
+          "value": 316,
+          "unit": "g/L",
+          "basis": "g product/L water",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 1000,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied.",
+          "Supplied footnote markers have no accompanying footnote text."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudi900lfq8z9o74v7q4e",
+      "name": "Potassium Sulfate",
+      "formula": "K2SO4",
+      "elements": {
+        "K": 44.873,
+        "S": 18.402
+      },
+      "identityId": "idn-potassium-sulfate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Potassium sulfate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmz1kohsol45q8z9phup00001",
+      "solventMassFraction": 0.55,
+      "physicalForm": "liquid",
+      "name": "Potassium Hydroxide (45% solution)",
+      "formula": "KOH",
+      "elements": {
+        "K": 31.359399513128388
+      },
+      "identityId": "idn-potassium-hydroxide",
+      "analysisBasis": "grade_typical",
+      "source": {
+        "supplier": "Sigma-Aldrich",
+        "title": "Potassium hydroxide solution, 45 wt. % in H2O (417661) product specification",
+        "issued": "2026-10-22",
+        "entered": "2026-10-22",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/417661",
+        "sha256": null
+      },
+      "role": "ph_reagent",
+      "massFraction": 0.45,
+      "densityKgPerL": 1.456,
+      "notes": "45 % w/w aqueous solution (43.0-47.0 % KOH by titration), 1.456 g/mL at 25 C; product-mass dosing. pH-up reagent only; never a nutrient salt in formulation.",
+      "displayName": "Potassium hydroxide, 45% solution",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "densityTemperatureC": 25,
+      "reportedPh": {
+        "operator": ">",
+        "value": 14,
+        "basis": "supplier_product_information",
+        "measurementConditions": "not supplied; not the diluted nutrient-solution pH"
+      },
+      "physicalPropertiesSource": {
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "basis": "supplier_supplied",
+        "date": "2026-10-29",
+        "concentrationBasis": "w/w",
+        "densityApproximate": false
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudim00lrq8z97u3qbfds",
+      "physicalForm": "liquid",
+      "name": "Phosphoric Acid (75%)",
+      "formula": "H3PO4",
+      "elements": {
+        "P": 23.706035
+      },
+      "identityId": "idn-phosphoric-acid",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "notes": "75 % w/w aqueous solution; product-mass dosing",
+      "displayName": "Phosphoric acid, 75% solution",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "massFraction": 0.75,
+      "densityKgPerL": 1.574,
+      "densityTemperatureC": 25,
+      "reportedPh": {
+        "operator": "<=",
+        "value": 1,
+        "basis": "supplier_product_information",
+        "measurementConditions": "not supplied; not the diluted nutrient-solution pH"
+      },
+      "physicalPropertiesSource": {
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "basis": "supplier_supplied",
+        "date": "2026-10-29",
+        "concentrationBasis": "w/w",
+        "densityApproximate": true
+      },
+      "role": "ph_reagent",
+      "totalN": 0
+    },
+    {
+      "id": "flaha-nitric-acid-65-v0",
+      "name": "Nitric Acid (65% solution)",
+      "formula": "HNO3",
+      "elements": {
+        "N_NO3": 14.448710506043815
+      },
+      "identityId": "idn-nitric-acid",
+      "analysisBasis": "declared_catalogue",
+      "source": {
+        "supplier": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "issued": "2026-10-29",
+        "entered": "2026-10-29",
+        "url": null,
+        "sha256": null
+      },
+      "role": "ph_reagent",
+      "massFraction": 0.65,
+      "notes": "65% w/w HNO3 solution. Elemental nitrate-N = 65 * 14.0067 / 63.01154 percent, not 65% N. Approximate density 1.39 kg/L at 20 C supplied by Flaha Agri Tech; no temperature correction model.",
+      "displayName": "Nitric acid, 65% solution",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "densityKgPerL": 1.39,
+      "densityTemperatureC": 20,
+      "reportedPh": {
+        "operator": "<",
+        "value": 1,
+        "basis": "supplier_product_information",
+        "measurementConditions": "not supplied; not the diluted nutrient-solution pH"
+      },
+      "physicalPropertiesSource": {
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "basis": "supplier_supplied",
+        "date": "2026-10-29",
+        "concentrationBasis": "w/w",
+        "densityApproximate": true
+      },
+      "totalN": 14.448710506043815
+    },
+    {
+      "id": "cmz1khco3q8z9phup00000002",
+      "solventMassFraction": 0,
+      "physicalForm": "solid",
+      "name": "Potassium Bicarbonate",
+      "formula": "KHCO3",
+      "elements": {
+        "K": 39.053724079335844
+      },
+      "identityId": "idn-potassium-bicarbonate",
+      "analysisBasis": "identity_theoretical",
+      "source": {
+        "supplier": "Sigma-Aldrich",
+        "title": "Potassium bicarbonate, ACS reagent 99.7% (237205) product specification",
+        "issued": "2026-10-22",
+        "entered": "2026-10-22",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/237205",
+        "sha256": null
+      },
+      "role": "ph_reagent",
+      "massFraction": 1,
+      "notes": "Pure KHCO3 theoretical analysis; ACS assay 99.7-100.5 %. pH-up reagent only; adds alkalinity (bicarbonate); never a nutrient salt in formulation.",
+      "displayName": "Potassium bicarbonate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudk400mwq8z9sdy98y00",
+      "solventMassFraction": 0,
+      "physicalForm": "solid",
+      "name": "Potassium Carbonate",
+      "formula": "K2CO3",
+      "elements": {
+        "K": 56.58031642940974
+      },
+      "identityId": "idn-potassium-carbonate",
+      "analysisBasis": "identity_theoretical",
+      "source": {
+        "supplier": "Sigma-Aldrich",
+        "title": "Potassium carbonate, ACS reagent >=99.0% (209619) product specification",
+        "issued": "2026-10-22",
+        "entered": "2026-10-22",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/209619",
+        "sha256": null
+      },
+      "role": "ph_reagent",
+      "notes": "Pure K2CO3 theoretical analysis (replaces the unsourced 56.581 %, #75 decision 2026-10-22). pH-up reagent only; never a nutrient salt in formulation.",
+      "displayName": "Potassium carbonate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudm400ohq8z9h4pbl5iz",
+      "name": "Iron II Sulfate (Hepahydrate)",
+      "displayName": "Iron(II) sulfate heptahydrate",
+      "formula": "FeSO4.7H2O",
+      "elements": {
+        "S": 11.53,
+        "Fe": 20.09
+      },
+      "identityId": "idn-iron-ii-sulfate-heptahydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudly00ocq8z9zrrcr9zt",
+      "name": "Zinc Sulfate (Monohydrate)",
+      "formula": "ZnSO4.H2O",
+      "elements": {
+        "S": 17.86,
+        "Zn": 36.44
+      },
+      "identityId": "idn-zinc-sulfate-monohydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Zinc sulfate monohydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudls00o7q8z929uh7kwl",
+      "name": "Copper Sulfate (pentahydrate)",
+      "formula": "CuSO4.5H2O",
+      "elements": {
+        "S": 12.84,
+        "Cu": 25.45
+      },
+      "identityId": "idn-copper-sulfate-pentahydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Copper sulfate pentahydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "name": "Micro Combi Mix 1",
+      "elements": {
+        "Fe": 7.2,
+        "Cu": 0.9,
+        "Mn": 3.6,
+        "Zn": 1.2,
+        "Mo": 0.6
+      },
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 5,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 4.5,
+          "conductivityTemperatureC": 20
+        },
+        "reportedPhStabilityRange": [
+          3,
+          6.5
+        ],
+        "waterSolubility": {
+          "value": 45,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": null,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 800,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      },
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "declaredForms": {
+        "Fe": "EDTA-chelated",
+        "Cu": "EDTA-chelated",
+        "Mn": "EDTA-chelated",
+        "Zn": "EDTA-chelated",
+        "Mo": "unspecified"
+      },
+      "undeclaredElements": [
+        "B"
+      ],
+      "totalN": 0,
+      "id": "flaha-micro-combi-mix-1-v0",
+      "displayName": "Micro Combi Mix 1",
+      "formula": "Blend",
+      "identityId": "idn-micro-combi-mix-1-declared-blend",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "chemistryCoverage": {
+        "status": "declared",
+        "reason": "Declared composition (2026-10-30): Fe, Cu, Mn and Zn as EDTA chelates; Mo as sodium molybdate; B as boric acid. Sodium counter-ions follow the catalogue's chelate products; not independently verified."
+      }
+    },
+    {
+      "name": "Micro Combi Mix 2",
+      "elements": {
+        "Fe": 3.7,
+        "Cu": 0.2,
+        "Mn": 2.4,
+        "Zn": 1.5,
+        "Mo": 0.2,
+        "B": 1.4
+      },
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 5,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 4.5,
+          "conductivityTemperatureC": null
+        },
+        "reportedPhStabilityRange": [
+          3,
+          9
+        ],
+        "waterSolubility": {
+          "value": 45,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": null,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 800,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      },
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "id": "flaha-micro-combi-mix-2-v0",
+      "displayName": "Micro Combi Mix 2",
+      "formula": "Blend",
+      "identityId": "idn-micro-combi-mix-2-declared-blend",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "chemistryCoverage": {
+        "status": "declared",
+        "reason": "Declared composition (2026-10-30): Fe, Cu, Mn and Zn as EDTA chelates; Mo as sodium molybdate; B as boric acid. Sodium counter-ions follow the catalogue's chelate products; not independently verified."
+      }
+    },
+    {
+      "id": "cmbpfudjv00mqq8z9m4ndatyl",
+      "name": "Iron DTPA",
+      "formula": "FeDTPA",
+      "elements": {
+        "Fe": 11
+      },
+      "identityId": "idn-disodium-iron-dtpa",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Iron DTPA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudjz00mtq8z9nrll8fnq",
+      "name": "Iron EDDHA",
+      "formula": "FeEDDHA",
+      "elements": {
+        "Fe": 6
+      },
+      "identityId": "idn-sodium-iron-oo-eddha",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Iron EDDHA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "gradeVariants": [
+        {
+          "name": "Iron EDDHA 6% Fe; 4.8% ortho-ortho Fe",
+          "elements": {
+            "Fe": 6
+          },
+          "orthoOrthoFePercent": 4.8,
+          "physicalProperties": {
+            "solutionTest": {
+              "concentrationPercent": 1,
+              "concentrationBasis": "unspecified",
+              "ph": 8,
+              "phTemperatureC": null,
+              "conductivityMsPerCm": null,
+              "conductivityTemperatureC": null
+            },
+            "reportedPhStabilityRange": [
+              3.5,
+              12
+            ],
+            "waterSolubility": {
+              "value": 30,
+              "unit": "g/L",
+              "basis": "g/L; volume basis unspecified",
+              "temperatureC": 20,
+              "approximate": true
+            },
+            "untappedBulkDensity": {
+              "value": 600,
+              "unit": "kg/m3",
+              "approximate": true
+            },
+            "source": {
+              "organization": "Flaha Agri Tech",
+              "title": "Flaha Agri Tech Analysis Ver 0.0",
+              "version": "0.0",
+              "date": "2026-10-29",
+              "basis": "supplier_analysis",
+              "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+              "approval": "Approved by explicit request on 2026-10-29"
+            },
+            "notes": [
+              "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+              "Reference pH and conductivity are not additive mixture properties.",
+              "No extrapolation to 25 C or mixed-stock compatibility is implied."
+            ]
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+            "approval": "Approved by explicit request on 2026-10-29"
+          }
+        },
+        {
+          "name": "Iron EDDHA 6% Fe; 5.2% ortho-ortho Fe",
+          "elements": {
+            "Fe": 6
+          },
+          "orthoOrthoFePercent": 5.2,
+          "physicalProperties": {
+            "solutionTest": {
+              "concentrationPercent": 1,
+              "concentrationBasis": "unspecified",
+              "ph": 8,
+              "phTemperatureC": null,
+              "conductivityMsPerCm": null,
+              "conductivityTemperatureC": null
+            },
+            "reportedPhStabilityRange": [
+              3.5,
+              12
+            ],
+            "waterSolubility": {
+              "value": 30,
+              "unit": "g/L",
+              "basis": "g/L; volume basis unspecified",
+              "temperatureC": 20,
+              "approximate": true
+            },
+            "untappedBulkDensity": {
+              "value": 650,
+              "unit": "kg/m3",
+              "approximate": true
+            },
+            "source": {
+              "organization": "Flaha Agri Tech",
+              "title": "Flaha Agri Tech Analysis Ver 0.0",
+              "version": "0.0",
+              "date": "2026-10-29",
+              "basis": "supplier_analysis",
+              "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+              "approval": "Approved by explicit request on 2026-10-29"
+            },
+            "notes": [
+              "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+              "Reference pH and conductivity are not additive mixture properties.",
+              "No extrapolation to 25 C or mixed-stock compatibility is implied."
+            ]
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+            "approval": "Approved by explicit request on 2026-10-29"
+          }
+        },
+        {
+          "name": "Iron EDDHA 6% Fe; 5.5% ortho-ortho Fe",
+          "elements": {
+            "Fe": 6
+          },
+          "orthoOrthoFePercent": 5.5,
+          "physicalProperties": {
+            "solutionTest": {
+              "concentrationPercent": 1,
+              "concentrationBasis": "unspecified",
+              "ph": 8,
+              "phTemperatureC": null,
+              "conductivityMsPerCm": null,
+              "conductivityTemperatureC": null
+            },
+            "reportedPhStabilityRange": [
+              3.5,
+              12
+            ],
+            "waterSolubility": {
+              "value": 30,
+              "unit": "g/L",
+              "basis": "g/L; volume basis unspecified",
+              "temperatureC": 20,
+              "approximate": true
+            },
+            "untappedBulkDensity": {
+              "value": 650,
+              "unit": "kg/m3",
+              "approximate": true
+            },
+            "source": {
+              "organization": "Flaha Agri Tech",
+              "title": "Flaha Agri Tech Analysis Ver 0.0",
+              "version": "0.0",
+              "date": "2026-10-29",
+              "basis": "supplier_analysis",
+              "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+              "approval": "Approved by explicit request on 2026-10-29"
+            },
+            "notes": [
+              "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+              "Reference pH and conductivity are not additive mixture properties.",
+              "No extrapolation to 25 C or mixed-stock compatibility is implied."
+            ]
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+            "approval": "Approved by explicit request on 2026-10-29"
+          }
+        }
+      ],
+      "gradeSelectionRequiredForPhysicalProperties": true
+    },
+    {
+      "id": "cmbpfudl400npq8z9esjvg92l",
+      "name": "Iron EDTA",
+      "formula": "Fe(EDTA)",
+      "elements": {
+        "Fe": 13
+      },
+      "identityId": "idn-sodium-iron-edta",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Iron EDTA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 5,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 3.2,
+          "conductivityTemperatureC": 20
+        },
+        "reportedPhStabilityRange": [
+          1.5,
+          6.5
+        ],
+        "waterSolubility": {
+          "value": 45,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 1000,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudhw00l6q8z9wj92mk5s",
+      "name": "Mn EDTA",
+      "formula": "MnEDTA",
+      "elements": {
+        "Mn": 13
+      },
+      "identityId": "idn-disodium-manganese-edta",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Manganese EDTA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 6,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 3.2,
+          "conductivityTemperatureC": 20
+        },
+        "reportedPhStabilityRange": [
+          4,
+          9
+        ],
+        "waterSolubility": {
+          "value": 400,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 750,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudi100l9q8z9xit3ujoz",
+      "name": "Copper EDTA",
+      "formula": "CuEDTA",
+      "elements": {
+        "Cu": 15
+      },
+      "identityId": "idn-disodium-copper-edta",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Copper EDTA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "analysisHistory": [
+        {
+          "elements": {
+            "Cu": 14
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+          }
+        }
+      ],
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 6,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 3.4,
+          "conductivityTemperatureC": 20
+        },
+        "reportedPhStabilityRange": [
+          4,
+          9
+        ],
+        "waterSolubility": {
+          "value": 400,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 850,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudhr00l3q8z9qrth913z",
+      "name": "Zn EDTA",
+      "formula": "ZnEDTA",
+      "elements": {
+        "Zn": 15
+      },
+      "identityId": "idn-disodium-zinc-edta",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Zinc EDTA",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+        "approval": "Approved by explicit request on 2026-10-29"
+      },
+      "totalN": 0,
+      "analysisHistory": [
+        {
+          "elements": {
+            "Zn": 14
+          },
+          "analysisReview": {
+            "organization": "Flaha Agri Tech",
+            "title": "Flaha Agri Tech Analysis Ver 0.0",
+            "version": "0.0",
+            "date": "2026-10-29",
+            "basis": "supplier_analysis",
+            "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+          }
+        }
+      ],
+      "physicalProperties": {
+        "solutionTest": {
+          "concentrationPercent": 1,
+          "concentrationBasis": "unspecified",
+          "ph": 6,
+          "phTemperatureC": null,
+          "conductivityMsPerCm": 3.3,
+          "conductivityTemperatureC": 20
+        },
+        "reportedPhStabilityRange": [
+          4,
+          9
+        ],
+        "waterSolubility": {
+          "value": 450,
+          "unit": "g/L",
+          "basis": "g/L; volume basis unspecified",
+          "temperatureC": 20,
+          "approximate": true
+        },
+        "untappedBulkDensity": {
+          "value": 850,
+          "unit": "kg/m3",
+          "approximate": true
+        },
+        "source": {
+          "organization": "Flaha Agri Tech",
+          "title": "Flaha Agri Tech Analysis Ver 0.0",
+          "version": "0.0",
+          "date": "2026-10-29",
+          "basis": "supplier_analysis",
+          "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification.",
+          "approval": "Approved by explicit request on 2026-10-29"
+        },
+        "notes": [
+          "Reference data supplied by Flaha Agri Tech; manufacturer and original document not supplied.",
+          "Reference pH and conductivity are not additive mixture properties.",
+          "No extrapolation to 25 C or mixed-stock compatibility is implied."
+        ]
+      }
+    },
+    {
+      "id": "cmbpfudja00m9q8z9so56ge40",
+      "name": "Sodium Borate (Decahydrate) (borax)",
+      "formula": "Na2B4O7.10H2O",
+      "elements": {
+        "B": 11.34,
+        "Na": 12.06
+      },
+      "identityId": "idn-borax-decahydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Borax decahydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudmb00omq8z9a5nu1i5b",
+      "name": "Boric Acid",
+      "formula": "H3BO3",
+      "elements": {
+        "B": 17.482
+      },
+      "identityId": "idn-boric-acid",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Boric acid",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    },
+    {
+      "id": "cmbpfudlf00nxq8z9wx4ryy2b",
+      "name": "Sodium Molybdate (Dihydrate)",
+      "formula": "Na2MoO4.2H2O",
+      "elements": {
+        "Mo": 39.65,
+        "Na": 19
+      },
+      "identityId": "idn-sodium-molybdate-dihydrate",
+      "analysisBasis": "declared_catalogue",
+      "source": null,
+      "displayName": "Sodium molybdate dihydrate",
+      "analysisReview": {
+        "organization": "Flaha Agri Tech",
+        "title": "Flaha Agri Tech Analysis Ver 0.0",
+        "version": "0.0",
+        "date": "2026-10-29",
+        "basis": "supplier_analysis",
+        "verification": "Catalogue review declared by Flaha Agri Tech; not independent laboratory or lot verification."
+      },
+      "totalN": 0
+    }
+  ],
+  "npktools_salts": [
+    {
+      "method": "CalciumNitrate",
+      "name": "Calcium Nitrate Tetrahydrate",
+      "formula": "Ca(NO₃)2*4H₂O",
+      "assay": {
+        "CaNonChelated": 16.972,
+        "No3": 11.863
+      }
+    },
+    {
+      "method": "K",
+      "name": "Potassium Nitrate",
+      "formula": "KNO₃",
+      "assay": {
+        "No3": 13.854,
+        "K": 38.672
+      }
+    },
+    {
+      "method": "Mgs",
+      "name": "Magnesium Sulfate Heptahydrate (MGS)",
+      "formula": "MgSO₄*7H₂O",
+      "assay": {
+        "MgNonChelated": 9.861,
+        "S": 13.008
+      }
+    },
+    {
+      "method": "Mkp",
+      "name": "Potassium Dihydrogen Phosphate (MKP)",
+      "formula": "KH₂PO₄",
+      "assay": {
+        "P": 22.761,
+        "K": 28.731
+      }
+    },
+    {
+      "method": "Calc",
+      "name": "Calcium Chloride Hexahydrate (CALC)",
+      "formula": "CaCl₂*6H₂O",
+      "assay": {
+        "CaNonChelated": 18.295,
+        "Cl": 32.364
+      }
+    },
+    {
+      "method": "Sop",
+      "name": "Potassium Sulfate (SOP)",
+      "formula": "K₂SO₄",
+      "assay": {
+        "K": 44.875,
+        "S": 18.399
+      }
+    },
+    {
+      "method": "Dkp",
+      "name": "Potassium Dibasic Phosphate",
+      "formula": "K₂HPO₄",
+      "assay": {
+        "P": 17.783,
+        "K": 44.896
+      }
+    },
+    {
+      "method": "Mag",
+      "name": "Magnesium Nitrate Hexahydrate (MAG)",
+      "formula": "Mg(NO₃)2*6H₂O",
+      "assay": {
+        "MgNonChelated": 9.479,
+        "No3": 10.926
+      }
+    },
+    {
+      "method": "AmmoniumNitrate",
+      "name": "Ammonium Nitrate",
+      "formula": "NH₄NO₃",
+      "assay": {
+        "Nh4": 17.499,
+        "No3": 17.499
+      }
+    },
+    {
+      "method": "Urea",
+      "name": "Urea",
+      "formula": "CO(NH₂)2",
+      "assay": {
+        "Nh2": 46.646
+      }
+    },
+    {
+      "method": "UreaPhosphate",
+      "name": "Urea Phosphate (UP)",
+      "formula": "CO(NH₂)2*H₃PO₄",
+      "assay": {
+        "Nh2": 17.725,
+        "P": 19.597
+      }
+    },
+    {
+      "method": "Map",
+      "name": "Monoammonium Phosphate",
+      "formula": "NH₄H₂PO₄",
+      "assay": {
+        "Nh4": 12.177,
+        "P": 26.928
+      }
+    },
+    {
+      "method": "Mop",
+      "name": "Potassium Chloride",
+      "formula": "KCl",
+      "assay": {
+        "K": 52.447,
+        "Cl": 47.553
+      }
+    },
+    {
+      "method": "AmmoniumChloride",
+      "name": "Ammonium Chloride",
+      "formula": "NH₄Cl",
+      "assay": {
+        "Nh4": 26.187,
+        "Cl": 66.275
+      }
+    },
+    {
+      "method": "AmmoniumSulfate",
+      "name": "Ammonium Sulfate",
+      "formula": "(NH₄)2SO₄",
+      "assay": {
+        "Nh4": 21.201,
+        "S": 24.263
+      }
+    },
+    {
+      "method": "PhosphoricAcid",
+      "name": "Phosphoric Acid",
+      "formula": "H₃PO₄",
+      "assay": {
+        "P": 31.608
+      }
+    },
+    {
+      "method": "CalciumMonobasicPhosphate",
+      "name": "Calcium Monobasic Phosphate",
+      "formula": "Ca(H₂PO₄)2*H₂O",
+      "assay": {
+        "CaNonChelated": 15.9,
+        "P": 24.576
+      }
+    },
+    {
+      "method": "BoricAcid",
+      "name": "Boric Acid",
+      "formula": "H₃BO₃",
+      "assay": {
+        "B": 17.483
+      }
+    },
+    {
+      "method": "SodiumBorate",
+      "name": "Sodium Borate Decahydrate",
+      "formula": "Na₂B₄O₇*10H₂O",
+      "assay": {
+        "B": 11.338,
+        "Na": 12.057
+      }
+    },
+    {
+      "method": "SodiumMolybdate",
+      "name": "Sodium Molybdate Dihydrate",
+      "formula": "Na₂MoO₄*2H₂O",
+      "assay": {
+        "Mo": 39.656,
+        "Na": 19.003
+      }
+    },
+    {
+      "method": "SodiumSilicate",
+      "name": "Sodium Silicate",
+      "formula": "Na₂SiO₃",
+      "assay": {
+        "Si": 23.009,
+        "Na": 37.669
+      }
+    },
+    {
+      "method": "SodiumSelenate",
+      "name": "Sodium Selenate",
+      "formula": "Na2SeO4",
+      "assay": {
+        "Se": 41.795,
+        "Na": 24.335
+      }
+    },
+    {
+      "method": "IronSulfate",
+      "name": "Iron(II) Sulfate Heptahydrate",
+      "formula": "FeSO₄*7H₂O",
+      "assay": {
+        "FeNonChelated": 20.088,
+        "S": 11.532
+      }
+    },
+    {
+      "method": "CopperSulfate",
+      "name": "Copper Sulfate Pentahydrate",
+      "formula": "CuSO₄*5H₂O",
+      "assay": {
+        "CuNonChelated": 25.451,
+        "S": 12.841
+      }
+    },
+    {
+      "method": "ManganeseSulfate",
+      "name": "Manganese Sulfate Monohydrate",
+      "formula": "MnSO₄*H₂O",
+      "assay": {
+        "MnNonChelated": 32.506,
+        "S": 18.969
+      }
+    },
+    {
+      "method": "ZincSulfate",
+      "name": "Zinc Sulfate Monohydrate",
+      "formula": "ZnSO₄*H₂O",
+      "assay": {
+        "ZnNonChelated": 36.433,
+        "S": 17.866
+      }
+    },
+    {
+      "method": "CopperNitrate",
+      "name": "Copper Nitrate Hexahydrate",
+      "formula": "Cu(NO₃)2*6H₂O",
+      "assay": {
+        "CuNonChelated": 21.494,
+        "No3": 9.476
+      }
+    },
+    {
+      "method": "ZincNitrate",
+      "name": "Zinc Nitrate Hexahydrate",
+      "formula": "Zn(NO₃)2*6H₂O",
+      "assay": {
+        "ZnNonChelated": 21.978,
+        "No3": 9.417
+      }
+    },
+    {
+      "method": "IronNitrate",
+      "name": "Iron(III) Nitrate Nonahydrate",
+      "formula": "Fe(NO₃)3*9H₂O",
+      "assay": {
+        "FeNonChelated": 13.823,
+        "No3": 10.401
+      }
+    },
+    {
+      "method": "ManganeseNitrate",
+      "name": "Manganese Nitrate",
+      "formula": "Mn(NO₃)2",
+      "assay": {
+        "MnNonChelated": 30.701,
+        "No3": 15.655
+      }
+    },
+    {
+      "method": "CopperEdta",
+      "name": "EDTA Cu15%",
+      "formula": "C₁₀H₁₂CuN₂Na₂O₈*2H₂O",
+      "assay": {
+        "CuEdta": 14.65
+      }
+    },
+    {
+      "method": "ManganeseEdta",
+      "name": "EDTA Mn13%",
+      "formula": "C₁₀H₁₂N₂O₈Na₂Mn*2H₂O",
+      "assay": {
+        "MnEdta": 12.922
+      }
+    },
+    {
+      "method": "ZincEdta",
+      "name": "EDTA Zn15%",
+      "formula": "C₁₀H₁₂N₂O₈Na₂Zn*2H₂O",
+      "assay": {
+        "ZnEdta": 15.009
+      }
+    },
+    {
+      "method": "IronEdta",
+      "name": "EDTA Fe13%",
+      "formula": "C₁₀H₁₂N₂O₈NaFe*3H₂O",
+      "assay": {
+        "FeEdta": 13.262
+      }
+    }
+  ],
+  "pure_salt_decisions": [
+    {
+      "name": "CaCl2·6H2O",
+      "method": "Calc",
+      "status": "added",
+      "nearest": {
+        "name": "CaCl₂·2H₂O",
+        "d": 15.864352295866702
+      },
+      "elemental_percent": {
+        "Ca": 18.294635752423613,
+        "Cl": 32.364131814133295
+      }
+    },
+    {
+      "name": "NH4Cl",
+      "method": "AmmoniumChloride",
+      "status": "added",
+      "nearest": {
+        "name": "CaCl₂·2H₂O",
+        "d": 27.26235805245322
+      },
+      "elemental_percent": {
+        "N_NH4": 26.186396093662072,
+        "Cl": 66.27597803339263
+      }
+    },
+    {
+      "name": "CO(NH2)2·H3PO4",
+      "method": "UreaPhosphate",
+      "status": "added",
+      "nearest": {
+        "name": "Peters Professional Foliar Feed 27-15-12+TE",
+        "d": 13.0510419796368
+      },
+      "elemental_percent": {
+        "N_UREA": 17.724307804894707,
+        "P": 19.59735310828215
+      }
+    },
+    {
+      "name": "Cu(NO3)2·6H2O",
+      "method": "CopperNitrate",
+      "status": "added",
+      "nearest": {
+        "name": "Phygenera Cu-EDTA 15%",
+        "d": 9.475271022096994
+      },
+      "elemental_percent": {
+        "Cu": 21.49384124633838,
+        "N_NO3": 9.475271022096994
+      }
+    },
+    {
+      "name": "Zn(NO3)2·6H2O",
+      "method": "ZincNitrate",
+      "status": "added",
+      "nearest": {
+        "name": "Phygenera Zn-EDTA 14.5%",
+        "d": 9.416855126577966
+      },
+      "elemental_percent": {
+        "Zn": 21.977838754869715,
+        "N_NO3": 9.416855126577966
+      }
+    },
+    {
+      "name": "Fe(NO3)3·9H2O",
+      "method": "IronNitrate",
+      "status": "added",
+      "nearest": {
+        "name": "Biolchim Eisenchelat Fe EDDHA 6%",
+        "d": 10.40108642331747
+      },
+      "elemental_percent": {
+        "Fe": 13.823114921434362,
+        "N_NO3": 10.40108642331747
+      }
+    },
+    {
+      "name": "Mn(NO3)2",
+      "method": "ManganeseNitrate",
+      "status": "added",
+      "nearest": {
+        "name": "Phygenera Mn-EDTA 13%",
+        "d": 17.700590442986336
+      },
+      "elemental_percent": {
+        "Mn": 30.700590442986336,
+        "N_NO3": 15.654505367192325
+      }
+    },
+    {
+      "name": "KHCO3",
+      "method": "FlahaX Potassium Bicarbonate",
+      "status": "added",
+      "nearest": {
+        "name": "Phygenera Cu-EDTA 15%",
+        "d": 60.94644342570937
+      },
+      "elemental_percent": {
+        "K": 39.05321696633407,
+        "HCO3": 60.94644342570937
+      }
+    }
+  ],
+  "held_materials": [
+    "Liquid pH reagents: concentration/density and acid chemistry not yet verified in mother engine",
+    "Borax and sodium silicate: alkalinity/speciation incomplete",
+    "Sodium selenate: Se not represented in current bank/core",
+    "Chelates: existing grades or theoretical counterion data not enough to declare an interchangeable new grade",
+    "Unnamed Micro Combi mixtures: supplier/grade not established"
+  ]
+}

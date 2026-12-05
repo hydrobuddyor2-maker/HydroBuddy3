@@ -1,0 +1,2548 @@
+{
+  "schema_version": 4,
+  "as_of": "2026-11-28",
+  "sources": {
+    "iran_k_2025": {
+      "title": "تفسیر نتایج داده‌های آزمون خاک پتاسیم در تعدادی از خاک‌های آهکی، تحقیقات آب و خاک ایران ۵۶(۷)، مهر ۱۴۰۴",
+      "url": "https://www.magiran.com/paper/2921523",
+      "location": "چکیده؛ ذرت گلدانی، کیت–نلسون دو و سه‌گروهه",
+      "scope": "پژوهش ایران؛ ذرت و خاک آهکی؛ نه حد سمیت"
+    },
+    "iran_wheat": {
+      "title": "Feiziasl et al. 2009, critical micronutrients for dryland wheat NW Iran",
+      "url": "https://doi.org/10.3923/ijss.2009.14.26",
+      "location": "روش و نتیجه نهایی",
+      "scope": "گندم دیم شمال غرب ایران، ۰–۲۵ cm؛ نه سمیت"
+    },
+    "iran_p": {
+      "title": "The status of phosphorus levels in Iranian agricultural soils — systematic review and meta-analysis (2023)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37318653/",
+      "location": "چکیده، 26/45/63 Olsen P",
+      "scope": "خاک آهکی ایران؛ خطر زیست‌محیطی مستقل از سمیت گیاه"
+    },
+    "iran_survey": {
+      "title": "گزارش ملی حاصلخیزی خاک ایران در FAO GSP 2014",
+      "url": "https://www.fao.org/fileadmin/user_upload/GSP/docs/NENA2014/Iran.pdf",
+      "location": "جدول توزیع کلی و استانی عناصر خاک",
+      "scope": "غربالگری ملی؛ روش عصاره‌گیری در جدول مشخص نیست؛ فقط داده زمینه‌ای"
+    },
+    "iran_survey2": {
+      "title": "بررسی اجمالی وضعیت حاصلخیزی خاکهای کشاورزی ایران",
+      "url": "https://www.virascience.com/paper/%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C-%D8%A7%D8%AC%D9%85%D8%A7%D9%84%DB%8C-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D8%AD%D8%A7%D8%B5%D9%84%D8%AE%DB%8C%D8%B2%DB%8C-%D8%AE%D8%A7%DA%A9%D9%87%D8%A7%DB%8C-%DA%A9%D8%B4%D8%A7%D9%88%D8%B1%D8%B2%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86/",
+      "location": "چکیده؛ ۵۰ هزار نمونه از ۳۰ استان",
+      "scope": "آمار ملی؛ نه نسخه محصول"
+    },
+    "fao_gh": {
+      "title": "FAO Good Agricultural Practices for greenhouse vegetable crops, 2013",
+      "url": "https://www.fao.org/4/i3284e/i3284e.pdf#page=260",
+      "location": "جدول 11 صفحه چاپی 244؛ روش عصاره‌گیری",
+      "scope": "مرجع عمومی خاک گلخانه مدیترانه؛ بالاتر از مرجع معادل سمیت نیست"
+    },
+    "icarda": {
+      "title": "ICARDA Methods of Soil, Plant and Water Analysis, Appendix 9",
+      "url": "https://mel.cgiar.org/reporting/downloadmelspace/hash/9abcf0e1e0fa168964e3ce67599e424a/v/a472a42dce23db00e59d943edeb6c7e1",
+      "location": "Appendix 9; generalized interpretation",
+      "scope": "غربالگری منطقه غرب آسیا و شمال آفریقا؛ بدون حد سمیت"
+    },
+    "osu": {
+      "title": "Oregon State University / Pacific Northwest Soil Test Interpretation Guide EC1478",
+      "url": "https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2093/2024/03/SoilTestInterpretationGuideEC1478.pdf",
+      "location": "Tables 2–7, pp. 2–3",
+      "scope": "مرجع مقایسه خارج ایران؛ نه کالیبراسیون ایران"
+    },
+    "fao_water": {
+      "title": "FAO Irrigation and Drainage Paper 29 rev.1, Ayers & Westcot 1985",
+      "url": "https://www.fao.org/4/t0234e/T0234E01.htm",
+      "location": "Table 1",
+      "scope": "آب آبیاری؛ محدودیت مصرف، نه EC عصاره خاک یا محلول غذایی"
+    },
+    "fao_water_iran": {
+      "title": "FAO Guidelines for brackish water use in NENA 2023",
+      "url": "https://icid-ciid.org/icid_data_web/FAO-Guidelines-for-brackish-water-use-2023.pdf",
+      "location": "Annex Table A1.6, Yekom 2008",
+      "scope": "طبقه‌بندی تاریخی آب ایران؛ نه استاندارد قانونی جاری یا تضمین ایمنی"
+    },
+    "fao_trace": {
+      "title": "FAO Water quality for agriculture, Table 21",
+      "url": "https://www.fao.org/4/T0234e/T0234E06.htm",
+      "location": "Table 21; long-term irrigation trace elements",
+      "scope": "حد توصیه‌ای آب آبیاری بلندمدت، نه سمیت قطعی گیاه"
+    },
+    "fao_texture": {
+      "title": "FAO greenhouse vegetables 2013",
+      "url": "https://www.fao.org/4/i3284e/i3284e.pdf#page=260",
+      "location": "Table 12, p.244",
+      "scope": "رده نسبی پتاسیم تبادلی بر اساس بافت؛ نه حد سمیت"
+    },
+    "fao_salt": {
+      "title": "FAO Global Soil Partnership, Mapping of salt-affected soils 2020",
+      "url": "https://fao-sid.github.io/GSSmap/characteristics-of-salt-affected-soils.html",
+      "location": "Chapter 2",
+      "scope": "طبقه‌بندی خاک متاثر از نمک، حدود عمومی نه تحمل اختصاصی محصول"
+    },
+    "iran_icid": {
+      "title": "کمیته ملی آبیاری و زهکشی ایران، کیفیت آب در کشاورزی",
+      "url": "https://icid-ciid.org/icid_data_web/Water-quality-in-agriculture-Persian.pdf",
+      "location": "بحث نسبت جذب سدیم، صفحه ۵۸",
+      "scope": "SAR به تنهایی همه پیچیدگی نفوذ و تبادل کاتیونی را نشان نمی‌دهد"
+    },
+    "iran_tabriz": {
+      "title": "پارامترهای شوری و سدیمی بودن در برخی خاک‌های متاثر از نمک دشت تبریز",
+      "url": "https://www.magiran.com/paper/1033987",
+      "location": "چکیده، دانش آب و خاک 22(1) 1391",
+      "scope": "رابطه EC و SAR/ESP؛ مطالعه منطقه‌ای"
+    },
+    "iran_kerman": {
+      "title": "مقایسه اثر مواد اصلاح‌کننده مختلف بر آبشویی املاح از یک خاک شور و قلیا در کرمان",
+      "url": "https://doaj.org/article/e5e9451e7d184a34a0cdbe90b6c0f7d9",
+      "location": "چکیده",
+      "scope": "در خاک خاص مورد مطالعه آبشویی بدون ماده اصلاحی هم مؤثر بود؛ عمق آب مطالعه نسخه عمومی نیست"
+    },
+    "iran_kashan": {
+      "title": "بررسی تاثیر مقدار و اندازه ذرات گچ بر عملکرد آن در اصلاح خاک‌های شور و سدیمی",
+      "url": "https://www.magiran.org/paper/2299574",
+      "location": "چکیده، پژوهش‌های فرسایش محیطی 1400",
+      "scope": "پژوهش دانشگاه کاشان؛ دوز آزمایش قابل تعمیم مستقیم نیست"
+    },
+    "iran_texture_sar": {
+      "title": "بررسی تاثیر شوری و سدیم آب بر منحنی مشخصه رطوبتی خاک و شاخص کیفیت فیزیکی خاک",
+      "url": "https://www.magiran.com/paper/1308750",
+      "location": "چکیده، مجله آبیاری و زهکشی ایران 1393",
+      "scope": "سه بافت خاک، SAR 5/10/20 و EC 4/8/12؛ اثر متقابل بافت و نمک"
+    },
+    "iran_khorasan_esr": {
+      "title": "تخمین نسبت سدیم قابل تبادل بر اساس نسبت جذبی سدیم در خاک‌های شور خراسان رضوی",
+      "url": "https://www.magiran.com/volume/192860",
+      "location": "چکیده، تحقیقات کاربردی خاک 10(2) 1401",
+      "scope": "124 نمونه؛ روابط منطقه‌ای ESR فقط مقایسه پژوهشی، نه جایگزین ESP اندازه‌گیری‌شده"
+    },
+    "iran_lab_practice": {
+      "title": "نارگیل، خدمات آزمایش خاک و آب و مشاوره تغذیه",
+      "url": "https://nargil.ir/Nargil-Service/آزمایش-خاک-و-آب-برنامه-کودی-تغذیه-گیاهان/",
+      "location": "شرح خدمات و اصول تفسیر",
+      "scope": "رویه خدمات ایرانی؛ نه مرجع آستانه عددی"
+    },
+    "usda_salt": {
+      "title": "USDA NRCS Types of Salinized Soils",
+      "url": "https://www.nrcs.usda.gov/plantmaterials/kspmstn260201.pdf",
+      "location": "Table soil condition",
+      "scope": "اصلاح شوری ساده با افزودن گچ انجام نمی‌شود"
+    },
+    "iran_arian": {
+      "title": "آزمایشگاه آرین فن آزما، آزمایش آب کشاورزی",
+      "url": "https://afa-co.ir/آزمایش-آب-کشاورزی/",
+      "location": "جدول کیفیت آب و توضیح ۲",
+      "scope": "رویه آزمایشگاهی ایران؛ سدیم، کلراید و SAR به روش آبیاری وابسته‌اند؛ جدول برگرفته از FAO"
+    },
+    "iran_kimia": {
+      "title": "کیمیاکشت، آزمایش آب کشاورزی؛ نمونه‌برداری و تفسیر شوری و کیفیت آب",
+      "url": "https://kimiakesht.com/آزمایشگاه/water-testing",
+      "location": "بخش تفسیر EC، TDS و SAR",
+      "scope": "راهنمای نمونه‌برداری و تفسیر؛ بدون حد عددی مستقل"
+    },
+    "iran_water_study": {
+      "title": "Iranian Journal of Environmental Health Science & Engineering 2006, 3(4), 285–288",
+      "url": "https://applications.emro.who.int/imemrf/Iran_J_Environ_Health_Sci_Eng/Iran_J_Environ_Health_Sci_Eng_2006_3_4_285_288.pdf",
+      "location": "Table 1, RSC",
+      "scope": "مقایسه پژوهشی تاریخی آب آبیاری؛ نه استاندارد قانونی جاری"
+    },
+    "yara_rape": {
+      "title": "Yara Megalab — sample soil report, oilseed rape, 2014",
+      "url": "https://s3-eu-west-1.amazonaws.com/yara-links/o8d4.pdf",
+      "location": "Example soil report, page 3",
+      "scope": "نمونه گزارش کلزا؛ مقادیر هدف نقطه‌ای، روش استخراج نامشخص، نه بازه و نه حد سمیت"
+    },
+    "yara_2025": {
+      "title": "YaraVita / YaraAmplix UK guide 2025",
+      "url": "https://www.yara.ie/siteassets/crop-nutrition/media/uk/uk-product-brochures/micronutrients/yaravita-handbook-uk-2025.pdf",
+      "location": "pp. 85–86",
+      "scope": "گستره شاخص‌های خاک، زیست‌شناسی، ماده آلی و CEC؛ بانک حدود عددی کامل منتشر نشده"
+    },
+    "yara_cacao": {
+      "title": "Yara Megalab Ecuador, sample soil report",
+      "url": "https://www.yara.com.co/siteassets/ecuador/cacao/ejemplo-analisis-de-suelos.pdf",
+      "location": "p. 1",
+      "scope": "نمونه گزارش کاکائو؛ روش استخراج مشخص نیست، مقادیر نمونه حدود کالیبراسیون نیستند"
+    },
+    "ucdavis": {
+      "title": "University of California Vegetable Research and Information Center, Soil testing for nutrient availability (2007)",
+      "url": "https://vric.ucdavis.edu/sites/g/files/dgvnsk17751/files/crop-resources/2025-11/fertilization_Soiltestingfornutrientavailability2007.pdf",
+      "location": "pp. 4–6",
+      "scope": "راهنمای سبزیجات کالیفرنیا؛ احتمال پاسخ به کود، نه حدود سمیت"
+    },
+    "nmsu": {
+      "title": "New Mexico State University Circular 676, Interpreting Soil Tests",
+      "url": "https://pubs.nmsu.edu/_circulars/CR676/",
+      "location": "Tables 8–11, 18–23, 26",
+      "scope": "خاک نیومکزیکو؛ مقایسه عملیاتی، نه کالیبراسیون ایران؛ خطر احتمالی جدا از بیشبود"
+    },
+    "ufifas": {
+      "title": "University of Florida IFAS CV002, Standardized Nutrient Recommendations for Vegetable Crop Production",
+      "url": "https://ask.ifas.ufl.edu/publication/CV002",
+      "location": "Tables 1–2",
+      "scope": "خاک معدنی سبزیجات فلوریدا؛ Mehlich-3 و pH مشخص"
+    },
+    "arkansas": {
+      "title": "University of Arkansas FSA2118, Understanding the Numbers on Your Soil Test Report",
+      "url": "https://www.uaex.uada.edu/publications/pdf/FSA-2118.pdf",
+      "location": "Table 1, pp. 1–2",
+      "scope": "خاک معدنی، عمدتاً زراعت و علوفه، Mehlich-3؛ حدود عمومی Ca/Mg/S/Mn/Cu"
+    },
+    "udel": {
+      "title": "University of Delaware, Interpreting Soil Phosphorus and Potassium Tests (2025)",
+      "url": "https://www.udel.edu/academics/colleges/canr/cooperative-extension/fact-sheets/interpreting-soil-phosphorus-and-potassium-tests/",
+      "location": "Tables 1, 3, 4",
+      "scope": "شاخص FIV، نه ppm؛ برای کالیبراسیون محلی دلاور"
+    }
+  },
+  "soil_rules": [
+    {
+      "id": "fao_gh_K",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 120,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 500,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Ca",
+      "key": "Ca",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 1200,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 5000,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Mg",
+      "key": "Mg",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 60,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 350,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_P",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 10,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 40,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 150,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 2,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 80,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 0.7,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_gh_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_gh",
+      "bands": [
+        {
+          "max": 0.3,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1.5,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_reference",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "iran_p_olsen",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_p",
+      "bands": [
+        {
+          "max": 26,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 45,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": 63,
+          "status": "high",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "environmental_risk",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_calcareous",
+      "toxicity_threshold": null,
+      "critical": 26,
+      "environmental_threshold": 63
+    },
+    {
+      "id": "iran_maize_ammonium_acetate_1n",
+      "key": "K",
+      "method": "ammonium_acetate_1n",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_k_2025",
+      "bands": [
+        {
+          "max": 200.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 364.5,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_calcareous_maize",
+      "toxicity_threshold": null,
+      "critical": 290,
+      "calibration": "Cate–Nelson two-group critical; three-group bands"
+    },
+    {
+      "id": "iran_maize_barium_chloride_0_1m",
+      "key": "K",
+      "method": "barium_chloride_0_1m",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_k_2025",
+      "bands": [
+        {
+          "max": 205.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 270.5,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_calcareous_maize",
+      "toxicity_threshold": null,
+      "critical": 270.25,
+      "calibration": "Cate–Nelson two-group critical; three-group bands"
+    },
+    {
+      "id": "iran_maize_calcium_chloride_0_01m",
+      "key": "K",
+      "method": "calcium_chloride_0_01m",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_k_2025",
+      "bands": [
+        {
+          "max": 33,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 69.5,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_calcareous_maize",
+      "toxicity_threshold": null,
+      "critical": 69.5,
+      "calibration": "Cate–Nelson two-group critical; three-group bands"
+    },
+    {
+      "id": "iran_dryland_wheat_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 4.7,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 4.7,
+      "calibration": "plant response / chi-square"
+    },
+    {
+      "id": "iran_dryland_wheat_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 11.2,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 11.2,
+      "calibration": "plant response / chi-square"
+    },
+    {
+      "id": "iran_dryland_wheat_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 0.7,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 0.7,
+      "calibration": "plant response / chi-square"
+    },
+    {
+      "id": "iran_dryland_wheat_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 1.4,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 1.4,
+      "calibration": "plant response / chi-square"
+    },
+    {
+      "id": "iran_dryland_wheat_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 0.5,
+      "calibration": "plant response / chi-square"
+    },
+    {
+      "id": "iran_dryland_wheat_K",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 250,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 250,
+      "calibration": "prior regional threshold cited in study"
+    },
+    {
+      "id": "iran_dryland_wheat_P",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "iran_wheat",
+      "bands": [
+        {
+          "max": 9,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "iran_nw_dryland_wheat",
+      "toxicity_threshold": null,
+      "critical": 9,
+      "calibration": "prior regional threshold cited in study"
+    },
+    {
+      "id": "icarda_K_ammonium_acetate",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 100,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 150,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_K_ab_dtpa",
+      "key": "K",
+      "method": "ab_dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 60,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 120,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_P_olsen",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 8,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 15,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_P_ab_dtpa",
+      "key": "P",
+      "method": "ab_dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 4,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 7,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_Zn_dtpa",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_Cu_dtpa",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 0.2,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_Mn_dtpa",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "icarda_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 4.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null,
+      "critical": 4.5
+    },
+    {
+      "id": "icarda_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "icarda",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "regional_screen",
+      "toxicity_threshold": null,
+      "critical": 0.5
+    },
+    {
+      "id": "osu_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "osu",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 250,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 800,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "osu_Mg",
+      "key": "Mg",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "osu",
+      "bands": [
+        {
+          "max": 60,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 300,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "osu_b",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "osu",
+      "bands": [
+        {
+          "max": 0.2,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_sandy",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 40,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 80,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 120,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "sandy",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_loamy",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 60,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 100,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 150,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "loamy",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "fao_texture_K_fine",
+      "key": "K",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "source": "fao_texture",
+      "bands": [
+        {
+          "max": 80,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 120,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 180,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "greenhouse_texture",
+      "texture_group": "fine",
+      "interpretation_kind": "relative_rating",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ucd_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 1.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 1,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 0.1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.2,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_warm_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 15,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 25,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "pepper",
+        "tomato",
+        "potato",
+        "cucumber",
+        "melon",
+        "zucchini"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_lettuce_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 40,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 60,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "lettuce",
+        "celery"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cool_p",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 35,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "cabbage",
+        "broccoli",
+        "onion",
+        "carrot",
+        "spinach"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_solanaceous_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 200,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "pepper",
+        "tomato",
+        "potato"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cucurbit_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 80,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 120,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "cucumber",
+        "melon",
+        "zucchini"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_cool_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 100,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 150,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "lettuce",
+        "cabbage",
+        "broccoli",
+        "onion",
+        "carrot",
+        "spinach"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "ucd_celery_k",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "ucdavis",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 200,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "response_unlikely",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "crops": [
+        "celery"
+      ],
+      "interpretation_kind": "response_probability"
+    },
+    {
+      "id": "nmsu_P",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 5,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 20,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 40,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 100
+    },
+    {
+      "id": "nmsu_K",
+      "key": "K",
+      "method": "ammonium_acetate",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 150,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 250,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 800,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "excessive",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 800
+    },
+    {
+      "id": "nmsu_risk_Zn",
+      "key": "Zn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 10,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 10,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_risk_Cu",
+      "key": "Cu",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 12,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 12,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_risk_Mn",
+      "key": "Mn",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 4,
+          "status": "below_risk_screen",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "possible_toxicity",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "possible_toxicity_threshold": 4,
+      "interpretation_kind": "risk_screen"
+    },
+    {
+      "id": "nmsu_Fe",
+      "key": "Fe",
+      "method": "dtpa",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 2.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 4.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": 10,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "above_sufficiency",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "nmsu_B",
+      "key": "B",
+      "method": "hot_water",
+      "unit": "mg/kg_dry_soil",
+      "source": "nmsu",
+      "bands": [
+        {
+          "max": 0.1,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 0.5,
+          "status": "marginal",
+          "inclusive": true
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": 6,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "above_published_range",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null,
+      "potential_problem_above": 6
+    },
+    {
+      "id": "uf_P",
+      "key": "P",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 45,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "uf_K",
+      "key": "K",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 35,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 60,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "uf_Mg",
+      "key": "Mg",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "ufifas",
+      "bands": [
+        {
+          "max": 20,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 40,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Ca",
+      "key": "Ca",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 400,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Mg",
+      "key": "Mg",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 30,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Mn",
+      "key": "Mn",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 40,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Cu",
+      "key": "Cu",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "at_or_above_critical",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_K",
+      "key": "K",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 61,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 90,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 130,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": 175,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_P",
+      "key": "P",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 16,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 35,
+          "status": "medium",
+          "inclusive": true
+        },
+        {
+          "max": 50,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    },
+    {
+      "id": "ark_Zn",
+      "key": "Zn",
+      "method": "mehlich_3",
+      "unit": "mg/kg_dry_soil",
+      "source": "arkansas",
+      "bands": [
+        {
+          "max": 1.6,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "low",
+          "inclusive": true
+        },
+        {
+          "max": 4,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 8,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "scope": "external_comparison",
+      "toxicity_threshold": null
+    }
+  ],
+  "national_context": [
+    {
+      "source": "iran_survey",
+      "thresholds": {
+        "OC": 1,
+        "P": 15,
+        "K": 200,
+        "Fe": 5,
+        "Zn": 0.75,
+        "Mn": 4,
+        "Cu": 0.75
+      },
+      "method": null,
+      "active": false
+    },
+    {
+      "source": "iran_survey2",
+      "thresholds": {
+        "P": 15,
+        "K": 180,
+        "Fe": 4.5,
+        "Zn": 0.75
+      },
+      "method": null,
+      "active": false
+    }
+  ],
+  "water_rules": [
+    {
+      "key": "ECw",
+      "unit": "dS/m",
+      "source": "fao_water",
+      "bands": [
+        {
+          "max": 0.7,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "TDS",
+      "unit": "mg/L",
+      "source": "fao_water",
+      "bands": [
+        {
+          "max": 450,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 2000,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "unit": "mg/L",
+      "source": "fao_water",
+      "bands": [
+        {
+          "max": 0.7,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "NO3_N",
+      "unit": "mg/L",
+      "source": "fao_water",
+      "bands": [
+        {
+          "max": 5,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 30,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "Cl",
+      "unit": "meq/L",
+      "source": "fao_water",
+      "irrigation": "surface",
+      "bands": [
+        {
+          "max": 4,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "Cl",
+      "unit": "meq/L",
+      "source": "fao_water",
+      "irrigation": "sprinkler",
+      "bands": [
+        {
+          "max": 3,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "restriction",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "Na",
+      "unit": "meq/L",
+      "source": "fao_water",
+      "irrigation": "sprinkler",
+      "bands": [
+        {
+          "max": 3,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "restriction",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "SAR",
+      "unit": "ratio",
+      "source": "fao_water",
+      "irrigation": "surface",
+      "bands": [
+        {
+          "max": 3,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 9,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    },
+    {
+      "key": "HCO3",
+      "unit": "meq/L",
+      "source": "fao_water",
+      "irrigation": "sprinkler",
+      "bands": [
+        {
+          "max": 1.5,
+          "status": "none",
+          "inclusive": false
+        },
+        {
+          "max": 8.5,
+          "status": "moderate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "severe",
+          "inclusive": false
+        }
+      ]
+    }
+  ],
+  "water_iran_ec": [
+    {
+      "max": 0.7,
+      "status": "fresh",
+      "inclusive": false
+    },
+    {
+      "max": 2.5,
+      "status": "slightly_saline",
+      "inclusive": false
+    },
+    {
+      "max": 8,
+      "status": "brackish",
+      "inclusive": false
+    },
+    {
+      "max": 12,
+      "status": "saline",
+      "inclusive": false
+    },
+    {
+      "max": 20,
+      "status": "very_saline",
+      "inclusive": true
+    },
+    {
+      "max": null,
+      "status": "hyper_saline",
+      "inclusive": false
+    }
+  ],
+  "water_infiltration": [
+    [
+      3,
+      0.7,
+      0.2
+    ],
+    [
+      6,
+      1.2,
+      0.3
+    ],
+    [
+      12,
+      1.9,
+      0.5
+    ],
+    [
+      20,
+      2.9,
+      1.3
+    ],
+    [
+      40,
+      5,
+      2.9
+    ]
+  ],
+  "notes": [
+    "No universal K plant toxicity concentration in soil; high is not toxic.",
+    "National survey values not auto-applied without extraction methods.",
+    "The 1000 ppm K result is excessive in the OSU comparison or high in a matching FAO greenhouse reference; not universal."
+  ],
+  "fao_table11_unresolved": [
+    {
+      "key": "Na",
+      "method": "acetic_acid",
+      "unit": "mg/kg_dry_soil",
+      "printed_operator": ">",
+      "printed_value": 500,
+      "active": false,
+      "source": "fao_gh",
+      "reason_fa": "علامت چاپ‌شده مبهم؛ نباید توصیه افزایش سدیم از آن استخراج شود."
+    }
+  ],
+  "fao_table11_not_provided": [
+    "N_total",
+    "N",
+    "NO3_N",
+    "NH4_N",
+    "S",
+    "Mo",
+    "Cl"
+  ],
+  "texture_groups": {
+    "sandy": [
+      "sand",
+      "loamy_sand",
+      "sandy_loam"
+    ],
+    "loamy": [
+      "loam",
+      "silt_loam",
+      "sandy_clay_loam",
+      "clay_loam"
+    ],
+    "fine": [
+      "silt",
+      "silty_clay_loam",
+      "sandy_clay",
+      "silty_clay",
+      "clay"
+    ]
+  },
+  "sodicity": {
+    "source": "fao_salt",
+    "ec": 4,
+    "sar": 13,
+    "esp": 15,
+    "method": "saturated_paste_extract",
+    "classification": {
+      "saline": "شور؛ کنترل آب، زهکشی و آبشویی مشروط؛ افزودن گچ صرفاً به دلیل شوری توصیه نمی‌شود.",
+      "sodic": "سدیمی؛ ارزیابی نفوذ و نیاز گچی اندازه‌گیری‌شده، سپس اصلاح و آبشویی مشروط.",
+      "saline_sodic": "شور-سدیمی؛ پیش از آبشویی گسترده خطر پراکندگی و نیاز کلسیم را بررسی کنید.",
+      "below_classification_thresholds": "زیر حدود عمومی؛ حساسیت محصول و نفوذ جداگانه بررسی شود.",
+      "unknown": "سدیمی بودن نامشخص؛ EC و pH به تنهایی کافی نیستند."
+    },
+    "iran_evidence": [
+      {
+        "source": "iran_kerman",
+        "note": "در خاک مشخص کرمان آبشویی بدون اصلاح‌کننده مؤثر بود؛ نتیجه قابل تعمیم بدون آزمون نیست."
+      },
+      {
+        "source": "iran_kashan",
+        "note": "اثر گچ تابع دوز، اندازه ذره و ویژگی خاک است؛ نرخ عمومی تجویز نشود."
+      },
+      {
+        "source": "iran_texture_sar",
+        "note": "اثر سدیم به بافت و غلظت نمک وابسته است."
+      },
+      {
+        "source": "iran_tabriz",
+        "note": "EC، SAR و ESP باید با هم بررسی شوند."
+      },
+      {
+        "source": "iran_icid",
+        "note": "SAR همه خطرهای نفوذ را پوشش نمی‌دهد."
+      }
+    ],
+    "regional_models": [
+      {
+        "source": "iran_khorasan_esr",
+        "depth_cm": [
+          0,
+          30
+        ],
+        "slope": 0.0182,
+        "intercept": -0.027,
+        "r2": 0.92,
+        "active": false
+      },
+      {
+        "source": "iran_khorasan_esr",
+        "depth_cm": [
+          30,
+          60
+        ],
+        "slope": 0.0157,
+        "intercept": -0.02,
+        "r2": 0.83,
+        "active": false
+      }
+    ]
+  },
+  "water_rsc": {
+    "source": "iran_water_study",
+    "unit": "meq/L",
+    "bands": [
+      {
+        "max": 1.25,
+        "inclusive": false,
+        "status": "rsc_low"
+      },
+      {
+        "max": 2.5,
+        "inclusive": true,
+        "status": "rsc_marginal"
+      },
+      {
+        "max": null,
+        "inclusive": false,
+        "status": "rsc_high"
+      }
+    ],
+    "note": "حد 2.5 بر اساس طبقه بالای جدول و رفع خطای چاپی 25 در طبقه میانی؛ مستقل از RSC عصاره خاک."
+  },
+  "iran_lab_comparison": [
+    {
+      "source": "iran_arian",
+      "practice": "حد ثابت سدیم و کلراید و SAR را در جدول عمومی تعیین نکرده و به FAO ارجاع می‌دهد."
+    },
+    {
+      "source": "iran_kimia",
+      "practice": "EC و SAR همراه با خاک، محصول، روش آبیاری و زهکشی تفسیر می‌شوند."
+    },
+    {
+      "source": "iran_lab_practice",
+      "practice": "روش آزمون، مرحله رشد، اقلیم و سابقه مدیریت در توصیه دخیل‌اند."
+    }
+  ],
+  "yara_examples": [
+    {
+      "source": "yara_rape",
+      "crop": "oilseed rape",
+      "unit": "ppm",
+      "method": null,
+      "rows": [
+        {
+          "key": "P",
+          "value": 35,
+          "guideline": 16,
+          "status": "high"
+        },
+        {
+          "key": "K",
+          "value": 141,
+          "guideline": 121,
+          "status": "normal"
+        },
+        {
+          "key": "Mg",
+          "value": 220,
+          "guideline": 100,
+          "status": "high"
+        },
+        {
+          "key": "Ca",
+          "value": 4465,
+          "guideline": 1600,
+          "status": "normal"
+        },
+        {
+          "key": "S",
+          "value": 19,
+          "guideline": 15,
+          "status": "normal"
+        },
+        {
+          "key": "Mn",
+          "value": 21,
+          "guideline": 45,
+          "status": "very_low"
+        },
+        {
+          "key": "Cu",
+          "value": 2.8,
+          "guideline": 2.1,
+          "status": "normal"
+        },
+        {
+          "key": "B",
+          "value": 0.1,
+          "guideline": 2.1,
+          "status": "very_low"
+        },
+        {
+          "key": "Zn",
+          "value": 6,
+          "guideline": 4.1,
+          "status": "normal"
+        },
+        {
+          "key": "Mo",
+          "value": 0.01,
+          "guideline": 0.6,
+          "status": "very_low"
+        },
+        {
+          "key": "Fe",
+          "value": 114,
+          "guideline": 50,
+          "status": "normal"
+        },
+        {
+          "key": "Na",
+          "value": 29,
+          "guideline": 90,
+          "status": "very_low"
+        }
+      ],
+      "active": false
+    },
+    {
+      "source": "yara_cacao",
+      "crop": "cacao",
+      "method": null,
+      "active": false,
+      "rows": [
+        {
+          "key": "K",
+          "value": 0.73,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "Ca",
+          "value": 8.66,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "Mg",
+          "value": 1.94,
+          "unit": "cmolc/kg",
+          "status": "high"
+        },
+        {
+          "key": "S",
+          "value": 2,
+          "unit": "ppm",
+          "status": "low"
+        },
+        {
+          "key": "B",
+          "value": 0.87,
+          "unit": "ppm",
+          "status": "high"
+        },
+        {
+          "key": "Cu",
+          "value": 4,
+          "unit": "ppm",
+          "status": "normal"
+        },
+        {
+          "key": "Fe",
+          "value": 421,
+          "unit": "ppm",
+          "status": "high"
+        },
+        {
+          "key": "Mn",
+          "value": 29,
+          "unit": "ppm",
+          "status": "normal"
+        },
+        {
+          "key": "Zn",
+          "value": 1.8,
+          "unit": "ppm",
+          "status": "low"
+        }
+      ]
+    }
+  ],
+  "operational_policy": {
+    "unknown_method": "provisional_fao_screen",
+    "known_method": "prioritize applicable Iran/crop profile then FAO then method-matched regional and external screening; no averaging",
+    "toxicity": "separate potential risk, do not infer actual plant injury"
+  }
+}

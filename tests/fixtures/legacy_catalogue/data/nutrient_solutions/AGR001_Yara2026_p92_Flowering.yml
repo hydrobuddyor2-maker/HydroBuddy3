@@ -1,0 +1,20 @@
+{
+  "name": "Flowering plants | Organic substrate ebb-flow | Flowering | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 92, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 126,
+    "N_NH4": 14,
+    "N_total": 140,
+    "P": 47,
+    "K": 254,
+    "Ca": 100,
+    "Mg": 18,
+    "S": 56,
+    "Fe": 1.12,
+    "Mn": 0.275,
+    "Zn": 0.196,
+    "B": 0.108,
+    "Cu": 0.032,
+    "Mo": 0.048
+  }
+}

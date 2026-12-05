@@ -1,0 +1,83 @@
+"""Shared HTTP/WASM adapters for the original AGRINEST scientific engines."""
+
+from typing import Any
+
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, ConfigDict
+
+from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
+from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
+from horticalc.science_reference.soil_interpreter import ELEMENTS, NAMES, PROPERTIES, diagnose_manual
+from horticalc.science_reference.soil_threshold_engine import BANK
+from horticalc.soil_report_en import english_report, name_en
+
+router = APIRouter()
+
+
+class SciencePayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    data: dict[str, Any]
+
+
+@router.get("/soil-test/schema")
+def soil_schema() -> dict:
+    methods = {}
+    for key in sorted(ELEMENTS | set(PROPERTIES)):
+        known = sorted(
+            {rule["method"] for rule in BANK["soil_rules"] if rule["key"] == key and isinstance(rule["method"], str)}
+        )
+        extras = {
+            "EC": ["saturated_paste_extract_25c"],
+            "pH": ["saturated_paste_extract"],
+            "OC": ["walkley_black"],
+            "N_total": ["kjeldahl"],
+            "TNV": ["back_titration"],
+            "sand": ["hydrometer"],
+            "silt": ["hydrometer"],
+            "clay": ["hydrometer"],
+            "SAR": ["saturated_paste_extract"],
+        }
+        methods[key] = {
+            "unit": PROPERTIES.get(key, "mg/kg_dry_soil"),
+            "methods": ["unknown", *sorted(set(known + extras.get(key, [])))],
+            "name_fa": NAMES.get(key, key),
+            "name_en": name_en(key),
+        }
+    return {
+        "measurements": methods,
+        "profiles": ["iran_calcareous_olsen", "fao_mediterranean_greenhouse"],
+        "source": "AGRINEST reference soil engine",
+    }
+
+
+@router.post("/soil-test/diagnose")
+def soil_test(payload: SciencePayload) -> dict:
+    try:
+        result = diagnose_manual(payload.data)
+        result["report_en"] = english_report(result)
+        return result
+    except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
+
+
+@router.post("/climate/manual-reading")
+def climate_manual(payload: ManualClimateReading) -> dict:
+    return analyze_manual(payload)
+
+
+@router.post("/climate/analyze")
+def climate_analyze(payload: SciencePayload) -> dict:
+    try:
+        return analyze_climate_timeseries(payload.data)
+    except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
+
+
+@router.get("/climate/capabilities")
+def climate_schema() -> dict:
+    return {
+        "physics": climate_capabilities(),
+        "native_models": [],
+        "native_models_available_in_this_api": False,
+        "field_use_approved": False,
+    }

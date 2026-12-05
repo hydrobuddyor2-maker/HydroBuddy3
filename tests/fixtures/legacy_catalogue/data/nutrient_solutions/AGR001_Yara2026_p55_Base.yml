@@ -1,0 +1,21 @@
+{
+  "name": "Tomato | Organic substrate | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 55, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 207,
+    "N_NH4": 14,
+    "N_total": 221,
+    "P": 47,
+    "K": 364,
+    "Ca": 220,
+    "Mg": 58,
+    "S": 141,
+    "Fe": 1.68,
+    "Mn": 0.55,
+    "Zn": 0.327,
+    "B": 0.324,
+    "Cu": 0.048,
+    "Mo": 0.048,
+    "Cl": 36
+  }
+}

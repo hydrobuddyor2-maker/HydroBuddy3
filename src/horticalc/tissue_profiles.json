@@ -1,0 +1,230 @@
+{
+  "source_commit": "74ea5fe794bfa1595cf661dc75c3917427201153",
+  "source_blobs": [
+    "6e11850e065a18c640d228a4d42d15e17289d11c",
+    "b94d4000692a5993919b67891bc7f81e79c09c35"
+  ],
+  "zero_policy": "Original zeros are preserved as raw evidence; a zero may mean not reported and is offered as unknown until explicitly entered.",
+  "profiles": [
+    {
+      "name": "Cannabis (MRM leaf - late veg Bryson and Mills)",
+      "composition": {
+        "N": 4.05,
+        "P": 0.37,
+        "K": 2.1,
+        "Mg": 0.6,
+        "Ca": 2.95,
+        "S": 0.215,
+        "B": 80.5,
+        "Fe": 125,
+        "Zn": 38,
+        "Cu": 6,
+        "Mo": 0,
+        "Mn": 67,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Cannabis (MRM leaf - late veg Kalinowski)",
+      "composition": {
+        "N": 4.15,
+        "P": 0.34,
+        "K": 2.75,
+        "Mg": 0.52,
+        "Ca": 3.4,
+        "S": 0.31,
+        "B": 59,
+        "Fe": 126,
+        "Zn": 40,
+        "Cu": 4.3,
+        "Mo": 0,
+        "Mn": 165,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Cannabis (MRM leaf - late veg Landis)",
+      "composition": {
+        "N": 3.6,
+        "P": 0.375,
+        "K": 2.25,
+        "Mg": 0.355,
+        "Ca": 1.3,
+        "S": 0.24,
+        "B": 40,
+        "Fe": 95.5,
+        "Zn": 34.5,
+        "Cu": 6.6,
+        "Mo": 0,
+        "Mn": 48,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Cannabis (MRM leaf - late veg North Carolina)",
+      "composition": {
+        "N": 4.15,
+        "P": 0.375,
+        "K": 2.25,
+        "Mg": 0.475,
+        "Ca": 2.2,
+        "S": 0.3,
+        "B": 60,
+        "Fe": 110,
+        "Zn": 46.5,
+        "Cu": 8,
+        "Mo": 0,
+        "Mn": 99,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Cucumber (MRM leaf - initial flower)",
+      "composition": {
+        "N": 3.75,
+        "P": 0.45,
+        "K": 2.3,
+        "Mg": 0.45,
+        "Ca": 2.4,
+        "S": 0.55,
+        "B": 40,
+        "Fe": 70,
+        "Zn": 35,
+        "Cu": 12.5,
+        "Mo": 0.65,
+        "Mn": 65,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Lettuce (MRM leaf - 8 leaf stage)",
+      "composition": {
+        "N": 4.5,
+        "P": 0.5,
+        "K": 6,
+        "Mg": 0.4,
+        "Ca": 1.5,
+        "S": 0.15,
+        "B": 22.5,
+        "Fe": 100,
+        "Zn": 37.5,
+        "Cu": 7.5,
+        "Mo": 0,
+        "Mn": 30,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Pepper (MRM leaf - initial flower)",
+      "composition": {
+        "N": 4,
+        "P": 0.4,
+        "K": 3.75,
+        "Mg": 0.4,
+        "Ca": 1.2,
+        "S": 0.45,
+        "B": 35,
+        "Fe": 90,
+        "Zn": 52.5,
+        "Cu": 7.5,
+        "Mo": 0,
+        "Mn": 65,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Spinach (MRM leaf - at harvest)",
+      "composition": {
+        "N": 3.5,
+        "P": 0.4,
+        "K": 3,
+        "Mg": 1.15,
+        "Ca": 0.8,
+        "S": 0,
+        "B": 30,
+        "Fe": 0,
+        "Zn": 60,
+        "Cu": 6,
+        "Mo": 0.55,
+        "Mn": 40,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Strawberry (MRM leaf - initial flower)",
+      "composition": {
+        "N": 4,
+        "P": 0.4,
+        "K": 3,
+        "Mg": 0.5,
+        "Ca": 1.5,
+        "S": 0,
+        "B": 40,
+        "Fe": 100,
+        "Zn": 40,
+        "Cu": 10,
+        "Mo": 0,
+        "Mn": 100,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Sweet Potato (MRM leaf - Early vining)",
+      "composition": {
+        "N": 4,
+        "P": 0.3,
+        "K": 2.5,
+        "Mg": 0.5,
+        "Ca": 0.8,
+        "S": 0.2,
+        "B": 20,
+        "Fe": 40,
+        "Zn": 25,
+        "Cu": 5,
+        "Mo": 0,
+        "Mn": 40,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    },
+    {
+      "name": "Tomato (MRM leaf - initial flower)",
+      "composition": {
+        "N": 4,
+        "P": 0.4,
+        "K": 4,
+        "Mg": 0.5,
+        "Ca": 2,
+        "S": 0.8,
+        "B": 40,
+        "Fe": 100,
+        "Zn": 40,
+        "Cu": 15,
+        "Mo": 0.6,
+        "Mn": 100,
+        "Na": 0,
+        "Si": 0,
+        "Cl": 0
+      }
+    }
+  ]
+}

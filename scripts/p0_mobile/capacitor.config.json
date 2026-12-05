@@ -1,0 +1,19 @@
+{
+  "appId": "org.agrinest.horticalc",
+  "appName": "HortiCalc",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "allowsLinkPreview": false
+  },
+  "loggingBehavior": "debug"
+}

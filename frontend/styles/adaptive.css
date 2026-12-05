@@ -1,0 +1,330 @@
+/* Agrinest HortiCalc — adaptive visual layer. Existing themes and action IDs remain authoritative. */
+.app-body {
+  --hc-control-height: 2.75rem;
+  --hc-card-radius: 14px;
+  --hc-motion-fast: 160ms;
+  --hc-motion-enter: 220ms;
+  --hc-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rail-brand {
+  padding: 1rem;
+}
+
+.rail-card {
+  padding: 0.75rem;
+  border-radius: var(--hc-card-radius);
+}
+
+.rail-card-heading {
+  letter-spacing: 0.025em;
+}
+
+:lang(fa) .rail-card-heading,
+:lang(zh) .rail-card-heading {
+  letter-spacing: normal;
+}
+
+.workflow-nav {
+  gap: 0.5rem;
+}
+
+.workflow-step {
+  min-block-size: 3.75rem;
+  border-radius: 12px;
+  padding: 0.65rem;
+  transition: background-color var(--hc-motion-fast) var(--hc-motion-ease), border-color var(--hc-motion-fast) var(--hc-motion-ease), transform var(--hc-motion-fast) var(--hc-motion-ease);
+}
+
+.workflow-step-title {
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+
+.workflow-step-hint {
+  line-height: 1.4;
+}
+
+.workflow-step[aria-current="page"],
+.workflow-step.is-active {
+  border-inline-start-width: 3px;
+}
+
+.context-tool-grid {
+  gap: 0.5rem;
+}
+
+.context-tool-grid .context-tool {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+  min-block-size: 4.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-panel-soft);
+  color: var(--app-text);
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: start;
+  overflow-wrap: anywhere;
+  transition: border-color var(--hc-motion-fast) var(--hc-motion-ease), background-color var(--hc-motion-fast) var(--hc-motion-ease), transform var(--hc-motion-fast) var(--hc-motion-ease);
+}
+
+.context-tool-grid .context-tool::before {
+  display: block;
+  inline-size: 1.4rem;
+  block-size: 0.25rem;
+  border-radius: 4px;
+  background: var(--app-teal);
+  content: "";
+}
+
+#openPlantTissue::before {
+  background: var(--app-green);
+}
+
+#openSoilTest::before {
+  background: var(--app-amber);
+}
+
+#openLandAssessment::before {
+  background: var(--app-solver);
+}
+
+.context-tool-grid .context-tool:disabled::before {
+  background: var(--app-muted);
+}
+
+.context-tool-grid .context-tool:not(:disabled):hover {
+  border-color: var(--app-focus);
+  background: var(--app-workflow-step-hover);
+}
+
+.context-tool-grid .context-tool small {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.workspace > .block,
+.workspace .mode-panel > .block {
+  padding: clamp(0.75rem, 1.2vw, 1.25rem);
+}
+
+.workspace :is(h2, h3) {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.workspace .heading-actions {
+  gap: 0.5rem;
+}
+
+.workspace .heading-actions .btn {
+  min-block-size: var(--hc-control-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.app-body :is(button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
+}
+
+.app-body button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.science-dialog,
+#plantTissueDialog {
+  max-block-size: min(90dvh, calc(100vh / var(--app-ui-scale) - 2rem));
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  border-radius: 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.science-dialog > h2,
+#plantTissueDialog > h2 {
+  margin-block: 0 0.75rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--app-heading-text);
+}
+
+.science-dialog :is(input:not([type="checkbox"], [type="radio"]), select, textarea),
+#plantTissueDialog :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  min-block-size: var(--hc-control-height);
+  max-inline-size: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--app-input-border);
+  border-radius: 9px;
+  background: var(--app-input-bg);
+  color: var(--app-text);
+  font: inherit;
+}
+
+.science-dialog label,
+#plantTissueDialog label {
+  color: var(--app-heading-text);
+  line-height: 1.5;
+}
+
+.science-dialog :is(button, summary),
+#plantTissueDialog :is(button, summary) {
+  min-block-size: var(--hc-control-height);
+  max-inline-size: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.science-dialog button:disabled,
+#plantTissueDialog button:disabled {
+  background: var(--app-disabled-bg);
+  color: var(--app-disabled-text);
+  cursor: not-allowed;
+}
+
+.land-panel {
+  margin-block: 1rem;
+  padding: clamp(0.75rem, 1.8vw, 1.25rem);
+  border-radius: var(--hc-card-radius);
+  background: var(--app-panel-soft);
+}
+
+.land-panel legend {
+  padding-inline: 0.5rem;
+  color: var(--app-heading-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.land-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+
+.land-actions {
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+
+#landOutput {
+  margin-block: 1rem;
+}
+
+#landOutput img,
+#landPicker {
+  border-radius: 10px;
+}
+
+#landOutput img {
+  object-fit: contain;
+}
+
+#landStatus:not(:empty) {
+  padding: 0.7rem;
+  border: 1px solid var(--app-border);
+  border-inline-start: 3px solid var(--app-teal);
+  border-radius: 10px;
+  background: var(--app-panel-soft);
+}
+
+@media (width <= 640px) {
+  .app-shell {
+    padding: 0.5rem;
+    padding-block-end: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .app-rail {
+    gap: 0.75rem;
+  }
+
+  .workflow-step {
+    min-block-size: 48px;
+  }
+
+  .context-tool-grid .context-tool {
+    min-block-size: 72px;
+  }
+
+  .science-dialog,
+  #plantTissueDialog {
+    width: min(96vw, calc(100vw / var(--app-ui-scale) - 1rem));
+    max-width: 96vw;
+    max-block-size: 92dvh;
+    padding: 0.85rem;
+  }
+
+  #landAssessmentDialog {
+    width: min(96vw, calc(100vw / var(--app-ui-scale) - 1rem));
+  }
+
+  .science-dialog :is(button, input:not([type="checkbox"], [type="radio"]), select, textarea),
+  #plantTissueDialog :is(button, input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    min-block-size: 48px;
+  }
+
+  .land-actions > button {
+    flex: 1 1 10rem;
+  }
+
+  .land-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 360px) {
+  .context-tool-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .science-dialog[open],
+  #plantTissueDialog[open] {
+    animation: hc-dialog-enter var(--hc-motion-enter) var(--hc-motion-ease) both;
+  }
+}
+
+@keyframes hc-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-step,
+  .context-tool-grid .context-tool,
+  .science-dialog,
+  #plantTissueDialog {
+    animation: none;
+    transition: none;
+  }
+
+  .app-body button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+@media print {
+  .science-dialog,
+  #plantTissueDialog {
+    max-block-size: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+}

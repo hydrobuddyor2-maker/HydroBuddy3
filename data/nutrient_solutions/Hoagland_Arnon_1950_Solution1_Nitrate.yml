@@ -1,0 +1,21 @@
+name: Hoagland and Arnon 1950 Solution 1 (Nitrate)
+source: Hoagland and Arnon (1950), Circular 347, tables 1-2 and 6
+note: Elemental mg/L calculated from source mmol/L and umol/L values.
+targets_mg_per_l:
+  N_total: 196.0938
+  N_NO3: 196.0938
+  N_NH4: 0.0
+  N_UREA: 0.0
+  P: 30.973762
+  K: 234.5898
+  Ca: 160.312
+  Mg: 48.61
+  S: 64.13
+  Na: 0.0
+  Cl: 0.709
+  Fe: 2.2338
+  Mn: 0.502683
+  Zn: 0.050343
+  Cu: 0.020335
+  B: 0.500549
+  Mo: 0.010556

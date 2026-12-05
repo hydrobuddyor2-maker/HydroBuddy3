@@ -1,0 +1,20 @@
+{
+  "name": "Herbs | Organic substrate | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 66, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 169,
+    "N_NH4": 17,
+    "N_total": 186,
+    "P": 34,
+    "K": 239,
+    "Ca": 132,
+    "Mg": 21,
+    "S": 38,
+    "Fe": 1.12,
+    "Mn": 0.275,
+    "Zn": 0.196,
+    "B": 0.108,
+    "Cu": 0.032,
+    "Mo": 0.048
+  }
+}

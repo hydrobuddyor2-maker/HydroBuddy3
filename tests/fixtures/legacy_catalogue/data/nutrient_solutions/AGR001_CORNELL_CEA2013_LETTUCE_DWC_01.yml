@@ -1,0 +1,18 @@
+{
+  "name": "lettuce | DWC | pond production | Cornell University",
+  "source": "Cornell University; Hydroponic Lettuce Handbook; Appendix; https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf",
+  "targets_mg_per_l": {
+    "N_total": 125,
+    "P": 31,
+    "K": 215,
+    "Ca": 84,
+    "Mg": 24,
+    "S": 35,
+    "Fe": 0.94,
+    "Mn": 0.14,
+    "Zn": 0.13,
+    "Cu": 0.03,
+    "B": 0.16,
+    "Mo": 0.03
+  }
+}

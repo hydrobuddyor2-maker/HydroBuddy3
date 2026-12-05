@@ -1,0 +1,51 @@
+{
+  "profile": {
+    "schema_version": 1,
+    "profile_id": "c10-package",
+    "revision": 1,
+    "name": "C10 package",
+    "transport": "ble_gateway",
+    "ble_binding": {
+      "device_id": "c10-test",
+      "service_uuid": "12345678-1234-1234-1234-123456789abc",
+      "characteristic_uuid": "87654321-4321-4321-4321-cba987654321",
+      "max_sample_age_s": 60,
+      "public_key_hex": "044396709ebfb07291acf88df5db8826bd4e5f6f0b71be62fd30610d3b0259dbeb5f38fb79ed92beb30b7bf06d53e7a2f6f7c2843bec093783c54cdbf428c36faa",
+      "frame_characteristic_uuids": [
+        "11111111-1234-1234-1234-123456789abc"
+      ]
+    },
+    "pumps": {},
+    "flowmeters": {
+      "main": {
+        "raw_unit": "register",
+        "raw_low": 0,
+        "raw_high": 100,
+        "flow_low_m3_h": 0,
+        "flow_high_m3_h": 10,
+        "pulses_per_liter": null
+      }
+    },
+    "simultaneous_max_flow_l_per_h": null
+  },
+  "evaluated_at_s": 101,
+  "frame": {
+    "schema_version": 1,
+    "device_id": "c10-test",
+    "boot_id": "c10-package-boot",
+    "sequence": 1,
+    "profile_fingerprint": "a61b9d1fffebb6b59dc1e7830eb2ff511d575a704455f99b3a5cfe0fab57f8c6",
+    "samples": {
+      "main": {
+        "sampled_at_s": 100,
+        "quality": "good",
+        "raw_unit": "register",
+        "raw": 42
+      }
+    }
+  },
+  "proof": {
+    "payload_hex": "7b22736368656d615f76657273696f6e223a312c226465766963655f6964223a226331302d74657374222c22626f6f745f6964223a226331302d7061636b6167652d626f6f74222c2273657175656e6365223a312c2270726f66696c655f66696e6765727072696e74223a2261363162396431666666656262366235396463316537383330656232666635313164353735613730343435356639396233613563666530666162353766386336222c2273616d706c6573223a7b226d61696e223a7b2273616d706c65645f61745f73223a3130302e302c227175616c697479223a22676f6f64222c227261775f756e6974223a227265676973746572222c22726177223a34322e307d7d7d",
+    "signature_hex": "e441f59b52bb5f4892607b9b859a30dd4b14711612837b4481cb5c56e2a6d755da96735d336ec29d376aac3cfc5acdcb5684a51335ce1cf108b9ca3907aad28c"
+  }
+}

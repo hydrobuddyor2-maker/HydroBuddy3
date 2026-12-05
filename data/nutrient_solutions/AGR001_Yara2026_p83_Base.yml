@@ -1,0 +1,20 @@
+{
+  "name": "Rose | Inert | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 83, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 151,
+    "N_NH4": 10,
+    "N_total": 161,
+    "P": 39,
+    "K": 176,
+    "Ca": 136,
+    "Mg": 39,
+    "S": 51,
+    "Fe": 1.96,
+    "Mn": 0.385,
+    "Zn": 0.229,
+    "B": 0.378,
+    "Cu": 0.07,
+    "Mo": 0.096
+  }
+}

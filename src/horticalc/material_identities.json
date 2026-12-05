@@ -1,0 +1,4297 @@
+{
+  "schema": "flahax.material_identities/1",
+  "source": "docs/audit/2026-10-18-materials-identity (materials-audit.csv, review.md); decisions D1, D2",
+  "identities": [
+    {
+      "id": "idn-ammonium-calcium-nitrate",
+      "products": [
+        "Calcium Nitrate (ag grade)"
+      ],
+      "name": "Ammonium calcium nitrate double salt (ideal)",
+      "formula": "5Ca(NO3)2.NH4NO3.10H2O",
+      "hydration": "10 H2O per double-salt formula unit (assumed; not proved by the comparator TDS)",
+      "molecular_weight": 1080.62,
+      "cas": null,
+      "ion_forms": {
+        "Ca+2": 5,
+        "NH4+": 1,
+        "NO3-": 11
+      },
+      "theoretical_analysis": {
+        "Ca": 18.544060202131462,
+        "N_NO3": 14.257956826014981,
+        "N_NH4": 1.296177893274089
+      },
+      "comparator": {
+        "product": "Haifa Cal NG TDS, updated October 2018",
+        "url": "https://www.haifa-group.com/sites/default/files/2024-04/Haifa%2520Cal%2520NG%2520-%2520New%2520TDS.PDF",
+        "accessed": "2026-10-18"
+      },
+      "status": "commercial_double_salt",
+      "notes": "Ideal double-salt identity; molecular weight is calculated for the ideal formula (no single measured product MW). CAS 15245-12-2 is a related ammonium-calcium-nitrate registry identity, not established for the product; confirm with the actual SDS. The commercial analysis (Haifa Cal NG typical) belongs in a reference grade."
+    },
+    {
+      "id": "idn-ammonium-nitrate",
+      "products": [
+        "Ammonium Nitrate"
+      ],
+      "name": "Ammonium nitrate",
+      "formula": "NH4NO3",
+      "hydration": "anhydrous",
+      "molecular_weight": 80.04,
+      "cas": "6484-52-2",
+      "ion_forms": {
+        "NH4+": 1,
+        "NO3-": 1
+      },
+      "theoretical_analysis": {
+        "N_NO3": 17.49924039651302,
+        "N_NH4": 17.49924039651302
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 221244",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/221244",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-ammonium-sulfate",
+      "products": [
+        "Ammonium Sulfate"
+      ],
+      "name": "Ammonium sulfate",
+      "formula": "(NH4)2SO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 132.14,
+      "cas": "7783-20-2",
+      "ion_forms": {
+        "NH4+": 2,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "S": 24.263593136929913,
+        "N_NH4": 21.201052401187535
+      },
+      "comparator": {
+        "product": "Merck 1.17395",
+        "url": "https://www.sigmaaldrich.com/CA/en/product/mm/117395",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-borax-decahydrate",
+      "products": [
+        "Sodium Borate (Decahydrate) (borax)"
+      ],
+      "name": "Sodium tetraborate decahydrate (borax)",
+      "formula": "Na2B4O7.10H2O",
+      "hydration": "decahydrate",
+      "molecular_weight": 381.37,
+      "cas": "1303-96-4",
+      "ion_forms": {
+        "Na+": 2,
+        "B(OH)4-": 2,
+        "B(OH)3": 2
+      },
+      "theoretical_analysis": {
+        "Na": 12.056748955233397,
+        "B": 11.338387628520586
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich S9640",
+        "url": "https://www.sigmaaldrich.com/PM/en/product/sigald/s9640",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Ion forms per Na2B4O7.10H2O dissolution: 2 Na+ + 2 B(OH)4- + 2 B(OH)3 (charge balanced)."
+    },
+    {
+      "id": "idn-boric-acid",
+      "products": [
+        "Boric Acid"
+      ],
+      "name": "Boric acid",
+      "formula": "H3BO3",
+      "hydration": "anhydrous",
+      "molecular_weight": 61.83,
+      "cas": "10043-35-3",
+      "ion_forms": {
+        "B(OH)3": 1
+      },
+      "theoretical_analysis": {
+        "B": 17.48327524982808
+      },
+      "comparator": {
+        "product": "Sigma B6768",
+        "url": "https://www.sigmaaldrich.com/GB/en/product/sigma/b6768",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-calcium-chloride-dihydrate",
+      "products": [
+        "Calcium Chloride (Dihydrate)"
+      ],
+      "name": "Calcium chloride dihydrate",
+      "formula": "CaCl2.2H2O",
+      "hydration": "dihydrate",
+      "molecular_weight": 147.01,
+      "cas": "10035-04-8",
+      "ion_forms": {
+        "Ca+2": 1,
+        "Cl-": 2
+      },
+      "theoretical_analysis": {
+        "Ca": 27.262580594604245,
+        "Cl": 48.22887779224116
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 223506",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/223506",
+        "accessed": "2026-10-20"
+      },
+      "status": "identity_consistent",
+      "notes": "Added 2026-10-20: nitrate-free calcium source (#39). Sigma-Aldrich 223506, ACS reagent, assay 99.0-105.0%."
+    },
+    {
+      "id": "idn-ch-micro-assumed-blend",
+      "products": [
+        "CH - micro"
+      ],
+      "name": "CH - micro assumed micronutrient blend",
+      "formula": null,
+      "hydration": "not applicable (blend)",
+      "molecular_weight": null,
+      "cas": null,
+      "ion_forms": {
+        "Na+": 2.750261689,
+        "Fe(III)-EDTA": 1.253469424,
+        "Mn-EDTA": 0.364046452,
+        "Zn-EDTA": 0.061180789,
+        "Cu-EDTA": 0.017310295,
+        "B(OH)4-": 0.601295097,
+        "B(OH)3": 0.601295097,
+        "MoO4-2": 0.005211047
+      },
+      "theoretical_analysis": {},
+      "comparator": {
+        "product": "Repository declaration only",
+        "url": null,
+        "accessed": "2026-10-18"
+      },
+      "status": "assumed_blend",
+      "notes": "Not an identified product (audit: unresolved blend). No formula, molecular weight, CAS or theoretical analysis exists. ion_forms are mol per kg of product (not per formula unit), derived from the declared catalogue analysis (B 1.3, Fe 7, Zn 0.4, Mn 2, Cu 0.11, Mo 0.05 %) under the project-declared composition: Fe as NaFeEDTA, Mn/Zn/Cu as Na2-EDTA salts (D2), B as borax (2 Na+ + 2 B(OH)4- + 2 B(OH)3 per Na2B4O7), Mo as Na2MoO4. A project assumption, not a disclosed composition."
+    },
+    {
+      "id": "idn-copper-sulfate-pentahydrate",
+      "products": [
+        "Copper Sulfate (pentahydrate)"
+      ],
+      "name": "Copper(II) sulfate pentahydrate",
+      "formula": "CuSO4.5H2O",
+      "hydration": "pentahydrate",
+      "molecular_weight": 249.69,
+      "cas": "7758-99-8",
+      "ion_forms": {
+        "Cu+2": 1,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "Cu": 25.451446157691144,
+        "S": 12.84067232895191
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 209198",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/209198",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-diammonium-phosphate",
+      "products": [
+        "Ammonium Dibasic Phosphate"
+      ],
+      "name": "Diammonium hydrogen phosphate",
+      "formula": "(NH4)2HPO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 132.06,
+      "cas": "7783-28-0",
+      "ion_forms": {
+        "NH4+": 2,
+        "HPO4-2": 1
+      },
+      "theoretical_analysis": {
+        "P": 23.455425209446197,
+        "N_NH4": 21.21363909757879
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 215996",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/215996",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent. Comparator grade is an example, not the FlahaX product."
+    },
+    {
+      "id": "idn-dipotassium-phosphate",
+      "products": [
+        "Potassium Dibasic Phosphate"
+      ],
+      "name": "Dipotassium hydrogen phosphate",
+      "formula": "K2HPO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 174.18,
+      "cas": "7758-11-4",
+      "ion_forms": {
+        "K+": 2,
+        "HPO4-2": 1
+      },
+      "theoretical_analysis": {
+        "K": 44.89562696546759,
+        "P": 17.783208790013575
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich P3786",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/p3786",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-disodium-copper-edta",
+      "products": [
+        "Copper EDTA"
+      ],
+      "name": "EDTA copper(II) disodium salt",
+      "formula": "C10H12CuN2Na2O8",
+      "hydration": "dry formula basis; water up to 15 %, no fixed hydrate number established",
+      "molecular_weight": 397.74,
+      "cas": "39208-15-6",
+      "ion_forms": {
+        "Na+": 2,
+        "Cu-EDTA": 1
+      },
+      "theoretical_analysis": {
+        "Cu": 15.97696886724719,
+        "Na": 11.560344430120056
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 03668",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sial/03668",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. CAS is that of the Sigma comparator product."
+    },
+    {
+      "id": "idn-disodium-iron-dtpa",
+      "products": [
+        "Iron DTPA"
+      ],
+      "name": "DTPA iron(III) disodium salt",
+      "formula": "C14H18FeN3Na2O10",
+      "hydration": "dry formula basis; not established",
+      "molecular_weight": null,
+      "cas": null,
+      "ion_forms": {
+        "Na+": 2,
+        "Fe(III)-DTPA": 1
+      },
+      "theoretical_analysis": {
+        "Fe": 11.393921525572827,
+        "Na": 9.381094954858872
+      },
+      "comparator": {
+        "product": "Nouryon iron chelates for greenhouse crops",
+        "url": "https://www.nouryon.com/globalassets/inriver/resources/article-micronutrients-nutrient-solutions-for-greenhouse-crops-global-5-en.pdf",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. Na2FeDTPA is the sodium salt that balances the ligand charge (D2); the audit did not establish a molecular weight or CAS for the product, so both are null (formula mass of the dry salt calculates to about 490.1)."
+    },
+    {
+      "id": "idn-disodium-manganese-edta",
+      "products": [
+        "Mn EDTA"
+      ],
+      "name": "EDTA manganese(II) disodium salt",
+      "formula": "C10H12MnN2Na2O8",
+      "hydration": "dry reference salt; actual catalogue hydration unknown",
+      "molecular_weight": 389.13,
+      "cas": "15375-84-5",
+      "ion_forms": {
+        "Na+": 2,
+        "Mn-EDTA": 1
+      },
+      "theoretical_analysis": {
+        "Mn": 14.118278928644651,
+        "Na": 11.816073074866225
+      },
+      "comparator": {
+        "product": "YaraTera REXOLIN Mn13",
+        "url": "https://www.yara.co.uk/crop-nutrition/fertiliser/soluble/yaratera-rexolin-mn13/",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. Molecular weight and CAS are those of the defined reference salt."
+    },
+    {
+      "id": "idn-disodium-zinc-edta",
+      "products": [
+        "Zn EDTA"
+      ],
+      "name": "EDTA zinc disodium salt",
+      "formula": "C10H12N2Na2O8Zn",
+      "hydration": "hydrate, x unspecified (loss on drying 8-15 %); dry formula basis",
+      "molecular_weight": 399.57,
+      "cas": "14025-21-9",
+      "ion_forms": {
+        "Na+": 2,
+        "Zn-EDTA": 1
+      },
+      "theoretical_analysis": {
+        "Na": 11.507283079690628,
+        "Zn": 16.362629997503962
+      },
+      "comparator": {
+        "product": "Thermo Scientific 022426.14 specification",
+        "url": "https://assets.thermofisher.com/chem-specs-pdf/retrievePdf?rootSku=022426&sku=022426.14",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. Molecular weight excludes the variable water."
+    },
+    {
+      "id": "idn-iron-ii-sulfate-heptahydrate",
+      "products": [
+        "Iron II Sulfate (Hepahydrate)"
+      ],
+      "name": "Iron(II) sulfate heptahydrate",
+      "formula": "FeSO4.7H2O",
+      "hydration": "heptahydrate",
+      "molecular_weight": 278.01,
+      "cas": "7782-63-0",
+      "ion_forms": {
+        "Fe+2": 1,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "Fe": 20.08785780451315,
+        "S": 11.53221812539514
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 215422",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/215422",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: metadata correction only (catalogue name misspells heptahydrate); identity consistent."
+    },
+    {
+      "id": "idn-magnesium-nitrate-hexahydrate",
+      "products": [
+        "Mg Nitrate"
+      ],
+      "name": "Magnesium nitrate hexahydrate",
+      "formula": "Mg(NO3)2.6H2O",
+      "hydration": "hexahydrate",
+      "molecular_weight": 256.41,
+      "cas": "13446-18-9",
+      "ion_forms": {
+        "Mg+2": 1,
+        "NO3-": 2
+      },
+      "theoretical_analysis": {
+        "Mg": 9.479311427186095,
+        "N_NO3": 10.92564257290002
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 237175",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/237175",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Decision D1: pure Mg(NO3)2.6H2O. The catalogue formula Mg(NO3)2 and analysis N 11 / Mg 9.65 fit neither the anhydrous nor the hydrated salt (audit: formula/assay conflict)."
+    },
+    {
+      "id": "idn-magnesium-sulfate-heptahydrate",
+      "products": [
+        "Magnesium Sulfate (Heptahydrate)"
+      ],
+      "name": "Magnesium sulfate heptahydrate",
+      "formula": "MgSO4.7H2O",
+      "hydration": "heptahydrate",
+      "molecular_weight": 246.47,
+      "cas": "10034-99-8",
+      "ion_forms": {
+        "Mg+2": 1,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "Mg": 9.861490387065425,
+        "S": 13.007997605814339
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich M1880",
+        "url": "https://www.sigmaaldrich.com/SG/en/product/sigald/m1880",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-monoammonium-phosphate",
+      "products": [
+        "Ammonium Monobasic Phosphate"
+      ],
+      "name": "Ammonium dihydrogen phosphate",
+      "formula": "(NH4)H2PO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 115.03,
+      "cas": "7722-76-1",
+      "ion_forms": {
+        "NH4+": 1,
+        "H2PO4-": 1
+      },
+      "theoretical_analysis": {
+        "P": 26.928202898917124,
+        "N_NH4": 12.177250523984219
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 216003",
+        "url": "https://www.sigmaaldrich.com/GB/en/product/sigald/216003",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-monopotassium-phosphate",
+      "products": [
+        "Potassium Monobasic Phosphate"
+      ],
+      "name": "Potassium dihydrogen phosphate",
+      "formula": "KH2PO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 136.09,
+      "cas": "7778-77-0",
+      "ion_forms": {
+        "K+": 1,
+        "H2PO4-": 1
+      },
+      "theoretical_analysis": {
+        "K": 28.7310588505128,
+        "P": 22.760810031223276
+      },
+      "comparator": {
+        "product": "Sigma P5655 specification",
+        "url": "https://www.sigmaaldrich.com/specification-sheets/144/381/P5655-BULK________SIGMA____.pdf",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-phosphoric-acid",
+      "products": [
+        "Phosphoric Acid (75%)"
+      ],
+      "name": "Orthophosphoric acid (aqueous solution)",
+      "formula": "H3PO4",
+      "hydration": "aqueous solution, not a crystal hydrate",
+      "molecular_weight": null,
+      "cas": "7664-38-2",
+      "ion_forms": {
+        "H3PO4": 1
+      },
+      "theoretical_analysis": {
+        "P": 31.608046355667526
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 438081 (85% comparator)",
+        "url": "https://www.sigmaaldrich.com/AW/en/product/sigald/438081",
+        "accessed": "2026-10-18"
+      },
+      "status": "aqueous_solution",
+      "notes": "Identity is the H3PO4 solute; theoretical analysis is the pure-acid value (P 31.61 %). A 75 % w/w solution is P about 23.71 % and belongs in a reference grade with its concentration basis. Molecular weight is null because a solution has none (solute 98.00). CAS is the acid component."
+    },
+    {
+      "id": "idn-potassium-carbonate",
+      "products": [
+        "Potassium Carbonate"
+      ],
+      "name": "Potassium carbonate",
+      "formula": "K2CO3",
+      "hydration": "anhydrous",
+      "molecular_weight": 138.21,
+      "cas": "584-08-7",
+      "ion_forms": {
+        "K+": 2,
+        "CO3-2": 1
+      },
+      "theoretical_analysis": {
+        "K": 56.58031642940974
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 209619",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/209619",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-potassium-chloride",
+      "products": [
+        "Potassium Chloride"
+      ],
+      "name": "Potassium chloride",
+      "formula": "KCl",
+      "hydration": "anhydrous",
+      "molecular_weight": 74.55,
+      "cas": "7447-40-7",
+      "ion_forms": {
+        "K+": 1,
+        "Cl-": 1
+      },
+      "theoretical_analysis": {
+        "K": 52.44693708642584,
+        "Cl": 47.55306291357415
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich P3911",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/p3911",
+        "accessed": "2026-10-20"
+      },
+      "status": "identity_consistent",
+      "notes": "Added 2026-10-20: chloride potassium source. Sigma-Aldrich P3911, ACS reagent, assay 99.0-100.5%."
+    },
+    {
+      "id": "idn-potassium-nitrate",
+      "products": [
+        "Potassium Nitrate"
+      ],
+      "name": "Potassium nitrate",
+      "formula": "KNO3",
+      "hydration": "anhydrous",
+      "molecular_weight": 101.1,
+      "cas": "7757-79-1",
+      "ion_forms": {
+        "K+": 1,
+        "NO3-": 1
+      },
+      "theoretical_analysis": {
+        "K": 38.67213309331171,
+        "N_NO3": 13.854028604775376
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 221295",
+        "url": "https://www.sigmaaldrich.com/DE/en/product/sigald/221295",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-potassium-sulfate",
+      "products": [
+        "Potassium Sulfate"
+      ],
+      "name": "Potassium sulfate",
+      "formula": "K2SO4",
+      "hydration": "anhydrous",
+      "molecular_weight": 174.26,
+      "cas": "7778-80-5",
+      "ion_forms": {
+        "K+": 2,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "K": 44.87542797065869,
+        "S": 18.39857769697554
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 223492",
+        "url": "https://www.sigmaaldrich.com/ES/en/product/sigald/223492",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-sodium-iron-edta",
+      "products": [
+        "Iron EDTA"
+      ],
+      "name": "EDTA iron(III) sodium salt",
+      "formula": "C10H12FeN2NaO8",
+      "hydration": "anhydrous reference formula; catalogue hydration unresolved",
+      "molecular_weight": 367.05,
+      "cas": "15708-41-5",
+      "ion_forms": {
+        "Na+": 1,
+        "Fe(III)-EDTA": 1
+      },
+      "theoretical_analysis": {
+        "Fe": 15.214786814436643,
+        "Na": 6.263487048941611
+      },
+      "comparator": {
+        "product": "Sigma E6760",
+        "url": "https://www.sigmaaldrich.com/DO/en/product/sigma/e6760",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. CAS is the reference anhydrous identity."
+    },
+    {
+      "id": "idn-sodium-iron-oo-eddha",
+      "products": [
+        "Iron EDDHA"
+      ],
+      "name": "o,o-EDDHA iron(III) sodium salt",
+      "formula": "C18H16FeN2NaO6",
+      "hydration": "dry formula basis; not established",
+      "molecular_weight": null,
+      "cas": null,
+      "ion_forms": {
+        "Na+": 1,
+        "Fe(III)-o,o-EDDHA": 1
+      },
+      "theoretical_analysis": {
+        "Fe": 12.833045361358048,
+        "Na": 5.28299307769976
+      },
+      "comparator": {
+        "product": "YaraTera REXOLIN Q48",
+        "url": "https://www.yara.co.uk/crop-nutrition/fertiliser/soluble/yaratera-rexolin-q48/",
+        "accessed": "2026-10-18"
+      },
+      "status": "chelate_salt_defined",
+      "notes": "Theoretical analysis of the defined dry sodium salt (D2). The catalogue metal percentage is a grade assay, not this value. NaFeEDDHA (o,o isomer) is the sodium salt that balances the ligand charge (D2); commercial products are mixtures/grades. The audit did not establish a molecular weight or CAS, so both are null (formula mass of the dry salt calculates to about 435.2)."
+    },
+    {
+      "id": "idn-sodium-molybdate-dihydrate",
+      "products": [
+        "Sodium Molybdate (Dihydrate)"
+      ],
+      "name": "Sodium molybdate dihydrate",
+      "formula": "Na2MoO4.2H2O",
+      "hydration": "dihydrate",
+      "molecular_weight": 241.95,
+      "cas": "10102-40-6",
+      "ion_forms": {
+        "Na+": 2,
+        "MoO4-2": 1
+      },
+      "theoretical_analysis": {
+        "Na": 19.00335078151631,
+        "Mo": 39.656151122842736
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 331058",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/331058",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-tripotassium-citrate",
+      "products": [
+        "Potassium Citrate"
+      ],
+      "name": "Tripotassium citrate (anhydrous)",
+      "formula": "C6H5K3O7",
+      "hydration": "anhydrous",
+      "molecular_weight": 306.39,
+      "cas": "866-84-2",
+      "ion_forms": {
+        "K+": 3,
+        "citrate": 1
+      },
+      "theoretical_analysis": {
+        "K": 38.282487431995044
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 25107 (monohydrate comparator)",
+        "url": "https://www.sigmaaldrich.com/AI/en/product/sial/25107",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Hydration made explicit: the catalogue product is anhydrous (CAS 866-84-2). The comparator is the monohydrate C6H5K3O7.H2O (CAS 6100-05-6, MW 324.41, K 36.16 %), a different identity."
+    },
+    {
+      "id": "idn-urea",
+      "products": [
+        "Urea"
+      ],
+      "name": "Urea (carbamide)",
+      "formula": "CO(NH2)2",
+      "hydration": "anhydrous",
+      "molecular_weight": 60.06,
+      "cas": "57-13-6",
+      "ion_forms": {
+        "CO(NH2)2": 1
+      },
+      "theoretical_analysis": {
+        "N_UREA": 46.64642736062887
+      },
+      "comparator": {
+        "product": "Sigma U5378",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigma/u5378",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: metadata correction only (catalogue formula text \"Urea\"). N_UREA is the audit theoretical value; composition.theoretical_assay does not report amide N."
+    },
+    {
+      "id": "idn-zinc-sulfate-monohydrate",
+      "products": [
+        "Zinc Sulfate (Monohydrate)"
+      ],
+      "name": "Zinc sulfate monohydrate",
+      "formula": "ZnSO4.H2O",
+      "hydration": "monohydrate",
+      "molecular_weight": 179.47,
+      "cas": "7446-19-7",
+      "ion_forms": {
+        "Zn+2": 1,
+        "SO4-2": 1
+      },
+      "theoretical_analysis": {
+        "Zn": 36.433408889840926,
+        "S": 17.865633053048338
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 96495",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/96495",
+        "accessed": "2026-10-18"
+      },
+      "status": "identity_consistent",
+      "notes": "Audit: identity consistent."
+    },
+    {
+      "id": "idn-potassium-hydroxide",
+      "products": [
+        "Potassium Hydroxide (45% solution)"
+      ],
+      "name": "Potassium hydroxide (aqueous solution)",
+      "formula": "KOH",
+      "hydration": "aqueous solution, not a crystal hydrate",
+      "molecular_weight": null,
+      "cas": "1310-58-3",
+      "ion_forms": {
+        "K+": 1,
+        "OH-": 1
+      },
+      "theoretical_analysis": {
+        "K": 69.68755447361863
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 417661 (45 wt. % solution)",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/417661",
+        "accessed": "2026-10-22"
+      },
+      "status": "aqueous_solution",
+      "notes": "Identity is the KOH solute; theoretical analysis is the pure-KOH value (K 69.69 %). The 45 % w/w solution is K 31.36 % and is dosed by product mass. Molecular weight is null because a solution has none (solute 56.11). Added 2026-10-22 as a pH-up reagent (#75)."
+    },
+    {
+      "id": "idn-potassium-bicarbonate",
+      "products": [
+        "Potassium Bicarbonate"
+      ],
+      "name": "Potassium hydrogen carbonate",
+      "formula": "KHCO3",
+      "hydration": "anhydrous",
+      "molecular_weight": 100.12,
+      "cas": "298-14-6",
+      "ion_forms": {
+        "K+": 1,
+        "HCO3-": 1
+      },
+      "theoretical_analysis": {
+        "K": 39.053724079335844
+      },
+      "comparator": {
+        "product": "Sigma-Aldrich 237205",
+        "url": "https://www.sigmaaldrich.com/US/en/product/sigald/237205",
+        "accessed": "2026-10-22"
+      },
+      "status": "identity_consistent",
+      "notes": "Added 2026-10-22 as a pH-up reagent (#75). Sigma-Aldrich 237205, ACS reagent, assay 99.7 % (ACS 99.7-100.5 %)."
+    },
+    {
+      "id": "idn-nitric-acid",
+      "products": [
+        "Nitric Acid (65% solution)"
+      ],
+      "name": "Nitric acid",
+      "formula": "HNO3",
+      "hydration": "aqueous product; identity is pure HNO3",
+      "molecular_weight": 63.011540000000004,
+      "cas": "7697-37-2",
+      "ion_forms": {
+        "HNO3": 1
+      },
+      "theoretical_analysis": {
+        "N_NO3": 22.228785393913558
+      },
+      "comparator": {
+        "product": "Flaha Agri Tech Analysis Ver 0.0 (65% w/w solution supplied by Flaha Agri Tech)",
+        "url": null,
+        "accessed": "2026-10-29"
+      },
+      "status": "aqueous_solution",
+      "notes": "Identity-level HNO3; protons are implicit in the aqueous charge balance, nitrate comes from the elemental assay. Solution concentration is on the product record. No density or measured lot assay supplied."
+    },
+    {
+      "id": "idn-micro-combi-mix-1-declared-blend",
+      "products": [
+        "Micro Combi Mix 1"
+      ],
+      "name": "Micro Combi Mix 1 declared micronutrient blend",
+      "formula": null,
+      "hydration": "not applicable (blend)",
+      "molecular_weight": null,
+      "cas": null,
+      "ion_forms": {
+        "Na+": 3.3752593100070953,
+        "Fe(III)-EDTA": 1.2892828360199928,
+        "Mn-EDTA": 0.6552836140617728,
+        "Zn-EDTA": 0.1835423680022359,
+        "Cu-EDTA": 0.14162968564778566,
+        "MoO4-2": 0.06253256928175688
+      },
+      "theoretical_analysis": {},
+      "comparator": {
+        "product": "Flaha Agri Tech Analysis Ver 0.0 (declared composition)",
+        "url": null,
+        "accessed": "2026-10-30"
+      },
+      "status": "declared_blend",
+      "notes": "Declared composition (2026-10-29/30); Na counter-ions follow the catalogue's chelate identities. ion_forms are mol per kg of product (not per formula unit), derived from the catalogue analysis (Fe 7.2, Cu 0.9, Mn 3.6, Zn 1.2, Mo 0.6 %) with standard atomic weights (amounts rounded to multiples of 2^-30 mol so the charge balance is exact): Fe as NaFeEDTA, Mn/Zn/Cu as Na2-EDTA salts, Mo as Na2MoO4. Not independently verified."
+    },
+    {
+      "id": "idn-micro-combi-mix-2-declared-blend",
+      "products": [
+        "Micro Combi Mix 2"
+      ],
+      "name": "Micro Combi Mix 2 declared micronutrient blend",
+      "formula": null,
+      "hydration": "not applicable (blend)",
+      "molecular_weight": null,
+      "cas": null,
+      "ion_forms": {
+        "Na+": 2.099750434048474,
+        "Fe(III)-EDTA": 0.6625481238588691,
+        "Mn-EDTA": 0.43685574270784855,
+        "Zn-EDTA": 0.22942795976996422,
+        "Cu-EDTA": 0.031473263166844845,
+        "B(OH)3": 1.2950971322134137,
+        "MoO4-2": 0.020844189450144768
+      },
+      "theoretical_analysis": {},
+      "comparator": {
+        "product": "Flaha Agri Tech Analysis Ver 0.0 (declared composition)",
+        "url": null,
+        "accessed": "2026-10-30"
+      },
+      "status": "declared_blend",
+      "notes": "Declared composition (2026-10-29/30); Na counter-ions follow the catalogue's chelate identities. ion_forms are mol per kg of product (not per formula unit), derived from the catalogue analysis (Fe 3.7, Cu 0.2, Mn 2.4, Zn 1.5, Mo 0.2, B 1.4 %) with standard atomic weights (amounts rounded to multiples of 2^-30 mol so the charge balance is exact): Fe as NaFeEDTA, Mn/Zn/Cu as Na2-EDTA salts, Mo as Na2MoO4, B as boric acid (B(OH)3). Not independently verified."
+    }
+  ],
+  "source_file": "references/FlahaX/src/flahax/data/material_identities.json",
+  "reviewed_catalogue_links": {
+    "NH₄H₂PO₄": {
+      "identity_id": "idn-monoammonium-phosphate",
+      "assay_fingerprint": "e887b85b58170daef53d5212acf712dcaa01a461c761b9c571633fcbe3f5ee3c",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row NH4H2PO4"
+    },
+    "(NH₄)₂HPO₄": {
+      "identity_id": "idn-diammonium-phosphate",
+      "assay_fingerprint": "790231c48aaa851559bd94c3682b730bf1fe83b6adfd89e03a648122cddc9c2c",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row (NH4)2HPO4"
+    },
+    "(NH₄)₂SO₄": {
+      "identity_id": "idn-ammonium-sulfate",
+      "assay_fingerprint": "fe176fe82add9b13278ccaace2ec484e9aa33acde68bd35d63c0c4616e31a2af",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row (NH4)2SO4"
+    },
+    "H₃BO₃": {
+      "identity_id": "idn-boric-acid",
+      "assay_fingerprint": "8e2e0181c6a0c3d5e96cdd533073a75f7a4010380424ef813c720ed5390bcafc",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row H3BO3"
+    },
+    "CuSO₄·5H₂O": {
+      "identity_id": "idn-copper-sulfate-pentahydrate",
+      "assay_fingerprint": "3009ffff622a2417e35b8647f91446c47474f81784ebbe6cdc19b209024def5d",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row CuSO4"
+    },
+    "MgSO₄·7H₂O": {
+      "identity_id": "idn-magnesium-sulfate-heptahydrate",
+      "assay_fingerprint": "f44c051f47c637f6369f3af4ea5223516ccb8388665945a939b81827af92d288",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row MgSO4"
+    },
+    "K₂HPO₄": {
+      "identity_id": "idn-dipotassium-phosphate",
+      "assay_fingerprint": "0daf79500e61f20883ca9fb80d10b2fbb08b6a6728e99b93dc0f9f85b2f2d56b",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row K2HPO4"
+    },
+    "KH₂PO₄": {
+      "identity_id": "idn-monopotassium-phosphate",
+      "assay_fingerprint": "7702784f702ee768ec932fcd33616273bb359abdf8ecd1fdb3a9fb8eeaea4df5",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row KH2PO4"
+    },
+    "KNO₃": {
+      "identity_id": "idn-potassium-nitrate",
+      "assay_fingerprint": "be6fa5c10a80e18cd1f688e15eb6e025b62bc5a14694aa4adc24d67179272a49",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row KNO3"
+    },
+    "K₂SO₄": {
+      "identity_id": "idn-potassium-sulfate",
+      "assay_fingerprint": "5aaa196ec02555e5c453564ed16460844d3a6a6606d1eba492988b4b14b60e6c",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row K2SO4"
+    },
+    "NH₄NO₃": {
+      "identity_id": "idn-ammonium-nitrate",
+      "assay_fingerprint": "42dc0c6975ff69d6b2a6d0353a93687c4ef56ca153a236989d61c17e37a30ed6",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row NH4NO3"
+    },
+    "CaCl₂·2H₂O": {
+      "identity_id": "idn-calcium-chloride-dihydrate",
+      "assay_fingerprint": "40a42530903815179e2b1e6401a1eef93fe3c30faa07690b5fedad36da881df2",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row CaCl2"
+    },
+    "FeSO4·7H2O": {
+      "identity_id": "idn-iron-ii-sulfate-heptahydrate",
+      "assay_fingerprint": "8db7f8765de71d0e9f566cb0d39daf4b7de00cf2b879a82ee9b50bee269bd8da",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row FeSO4"
+    },
+    "Mg(NO₃)₂·6H₂O": {
+      "identity_id": "idn-magnesium-nitrate-hexahydrate",
+      "assay_fingerprint": "daf9362d0d8837ae7b77145aecfc5210eea750798a1fe2b5af993d14dd6f9bbe",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row Mg(NO3)2"
+    },
+    "KCl": {
+      "identity_id": "idn-potassium-chloride",
+      "assay_fingerprint": "abd199a250366d72c7b0ee6634f775d53e3d6663b9c6fbd09d6b8f3462a45d9b",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row KCl"
+    },
+    "Na₂MoO₄·2H₂O": {
+      "identity_id": "idn-sodium-molybdate-dihydrate",
+      "assay_fingerprint": "734968882deaabf4df4051ddfd29431b8d05a55b8cc1033933f01b125f6c37b4",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row Na2MoO4"
+    },
+    "CO(NH₂)₂": {
+      "identity_id": "idn-urea",
+      "assay_fingerprint": "befdca2ca491106a94f1b39e1684e2b81eb4ae436982b2bdc6cbf449d607fe22",
+      "source": "U.S. Coast Guard CHRIS / NOAA CAMEO Chemicals, Urea (URE), item 9.24, June 1999 (a compilation, not a primary measurement)"
+    },
+    "ZnSO4·H2O": {
+      "identity_id": "idn-zinc-sulfate-monohydrate",
+      "assay_fingerprint": "8c9658a9e4b319f033e8c9c0ecacaf55d2366aa0a90c0ebe30525bc06fa976b4",
+      "source": "CRC Handbook of Chemistry and Physics (ed. D. R. Lide), Aqueous Solubility of Inorganic Compounds at Various Temperatures, pp. 8-112 to 8-117, row ZnSO4"
+    }
+  },
+  "commercial_product_documents": [
+    {
+      "id": "yara-calcinit-de-26",
+      "product_name": "Yara Tera CALCINIT",
+      "manufacturer": "Yara",
+      "grade": "German declaration 15.5 N / 26 CaO",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-calcinit/",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "Calcium nitrate fertilizer containing ammonium; hydration not established",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 14.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 1.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "CaO": {
+          "nominal": 26,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "No ideal double-salt stoichiometry or purity inferred. The brochure does not specify the litre basis; density 1.05 kg/dm³ is not identified as saturated-solution density.",
+      "solubility_evidence": {
+        "source": "https://www.yara.de/siteassets/crop-nutrition/media/produktbroschuren-de/brochures/broschuere-yaratera-calcinit.pdf#page=2",
+        "basis": "unknown_volume_basis",
+        "points": [
+          [
+            0,
+            1300
+          ],
+          [
+            20,
+            2100
+          ]
+        ]
+      }
+    },
+    {
+      "id": "yara-calcinit-uk-26-3",
+      "product_name": "Yara Tera CALCINIT",
+      "manufacturer": "Yara",
+      "grade": "UK 2023 soluble grade 15.5 N / 26.3 CaO",
+      "source": "https://www.yara.co.uk/siteassets/crop-nutrition/media/uk/uk-product-brochures/liquid-fertilisers/speciality-product-range-brochure-2023-1.pdf#page=26",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "Calcium nitrate fertilizer containing ammonium",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 14.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 1.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "CaO": {
+          "nominal": 26.3,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1200,
+        "basis": "g_per_l_water"
+      },
+      "notes": "Distinct from the bank's German 26% CaO assay; do not inherit physical properties."
+    },
+    {
+      "id": "haifa-sop-bio-52-45",
+      "product_name": "Haifa SOP Bio Kaliumsulfat wasserlöslich 0-0-52",
+      "manufacturer": "Haifa",
+      "grade": "SOP Bio 52 K2O / 45 SO3",
+      "source": "https://www.haifa-group.com/haifa-sop-bio-0",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "Potassium sulphate fertilizer",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "K2O": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "SO3": {
+          "nominal": 45,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "S declared separately as 18%; same sulfur inventory, not additional sulfur. Convert SO3 to sulfate equivalent using M(SO4)/M(SO3).",
+      "solubility_evidence": {
+        "source": "https://www.haifa-group.com/sites/default/files/201119%20-%20data%20sheet%20Haifa%20SOP%20Bio.pdf#page=1",
+        "basis": "g_per_100g_water",
+        "points": [
+          [
+            0,
+            8.8
+          ],
+          [
+            10,
+            9.6
+          ],
+          [
+            20,
+            10.4
+          ],
+          [
+            30,
+            10.8
+          ],
+          [
+            40,
+            11
+          ]
+        ]
+      },
+      "bulk_density_g_per_ml": 1.4
+    },
+    {
+      "id": "yara-krista-map-uk-12-61",
+      "product_name": "Yara Tera KRISTA MAP",
+      "manufacturer": "Yara",
+      "grade": "UK 2023 soluble grade MAP 12-61-0",
+      "source": "https://www.yara.co.uk/siteassets/crop-nutrition/media/uk/uk-product-brochures/liquid-fertilisers/speciality-product-range-brochure-2023-1.pdf#page=29",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "NH4H2PO4",
+      "hydration": "anhydrous chemical formula; product water content not measured",
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NH4": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 61,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 700,
+        "basis": "g_per_l_water"
+      },
+      "notes": "Declared phosphate P 26.6% is a rounded equivalent, not a second nutrient. No numerical purity or density in this specification."
+    },
+    {
+      "id": "haifa-multik-reci-13-5-46-5",
+      "product_name": "Kaliumnitrat Multi-K RECI 13,5 - 0 - 46,5",
+      "manufacturer": "Haifa",
+      "grade": "Multi-K Reci crystalline 13.5-0-46.5",
+      "source": "https://www.haifa-group.com/multi-k%E2%84%A2-reci-potassium-nitrate-near-zero-sodium",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "KNO3",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 13.5,
+          "minimum": 13.1,
+          "maximum": 13.8
+        },
+        "K2O": {
+          "nominal": 46.5,
+          "minimum": 46.2,
+          "maximum": 46.7
+        }
+      },
+      "bulk_density_g_per_ml": 1.1,
+      "impurity_limits": {
+        "Na": {
+          "maximum_mg_per_kg": 300
+        }
+      },
+      "notes": "Bulk density is not solution density; sodium limit is retained separately and is not included in the existing nominal assay. Same nominal 13.5/46.5 crystalline grade specification checked 2026-12-02; sodium maximum is not a measured sodium content.",
+      "specification_source": "https://www.haifa-group.com/fr/multi-k%E2%84%A2-reci-0",
+      "total_nitrogen_specification_percent": {
+        "nominal": 13.5,
+        "minimum": 13.1,
+        "maximum": 13.8
+      },
+      "moisture_maximum_percent": 0.16,
+      "insoluble_matter_maximum_percent": 0.07
+    },
+    {
+      "id": "haifa-magnisal-11-16",
+      "product_name": "Haifa MAG Magnesiumnitrat 11-0-0+16MgO",
+      "manufacturer": "Haifa",
+      "grade": "Magnisal soluble grade 11-0-0+16MgO",
+      "source": "https://www.haifa-group.com/magnisal%E2%84%A2",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "Mg(NO3)2.6H2O",
+      "hydration": "hexahydrate",
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 11,
+          "minimum": 10.5,
+          "maximum": null
+        },
+        "MgO": {
+          "nominal": 16,
+          "minimum": 15.6,
+          "maximum": null
+        }
+      },
+      "notes": "Only lower specifications are stated. No maximum inferred from typical content. Manufacturer leaflet specifies volume of water, not mass. Manufacturer specification table checked 2026-12-02: hexahydrate designation; no measured batch hydration or purity inferred.",
+      "solubility_evidence": {
+        "source": "https://www.haifa-group.com/sites/default/files/leaflet_MAGNISAL.pdf#page=1",
+        "source_original_basis": "g_per_100_ml_water",
+        "basis": "g_per_l_water",
+        "points": [
+          [
+            0,
+            1730
+          ],
+          [
+            10,
+            2000
+          ],
+          [
+            20,
+            2250
+          ],
+          [
+            30,
+            2560
+          ],
+          [
+            40,
+            2890
+          ]
+        ]
+      },
+      "insoluble_matter_maximum_percent": 0.1
+    },
+    {
+      "id": "ks-epso-top-16-32-5",
+      "product_name": "K+S EPSO Top Bittersalz 16-39",
+      "manufacturer": "K+S",
+      "grade": "epsoTOP 16 MgO / 32.5 SO3",
+      "source": "https://www.kpluss.com/de-de/geschaeftsfelder-produkte/landwirtschaft/produkte/de-epso-top/",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "MgSO4.7H2O",
+      "hydration": "heptahydrate",
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "MgO": {
+          "nominal": 16,
+          "minimum": null,
+          "maximum": null
+        },
+        "SO3": {
+          "nominal": 32.5,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Bank sulfate-equivalent rounding differs slightly from the manufacturer's 32.5% SO3; do not silently relabel. Manufacturer identifies epsoTOP as magnesium sulfate heptahydrate; batch water content not measured.",
+      "formula_source": "https://www.kpluss.com/en-us/our-business-products/agriculture/kali-academy/facts-worth-knowing/en-its-all-about-the-compound/"
+    },
+    {
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "K2SO4 fertilizer",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "id": "ks-solusop52-organic",
+      "product_name": "K+S soluSOP 52 Kaliumsulfat 52 (+54)",
+      "manufacturer": "K+S",
+      "grade": "52.5 K2O / 45 SO3 organic",
+      "source": "https://www.kpluss.com/en-us/our-business-products/agriculture/products/en-solusop52-organic/",
+      "analysis": {
+        "K2O": {
+          "nominal": 52.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "SO3": {
+          "nominal": 45,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Label reports sulfur also as 18%; not additional sulfur."
+    },
+    {
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "KH2PO4",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "id": "haifa-mkp-52-34",
+      "product_name": "Haifa Monokaliumphosphat MKP",
+      "manufacturer": "Haifa",
+      "grade": "Haifa MKP 0-52-34",
+      "source": "https://www.haifa-group.com/haifa-mkp%E2%84%A2-mono-potassium-phosphate-0-52-34",
+      "analysis": {
+        "P2O5": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 34,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Reconciled declared macro assay; chloride not quantified, not a measured zero. Explicit document selection required for physical reference.",
+      "solubility_evidence": {
+        "basis": "g_per_100g_water",
+        "points": [
+          [
+            0,
+            14.8
+          ],
+          [
+            10,
+            18.3
+          ],
+          [
+            20,
+            22.6
+          ],
+          [
+            30,
+            28
+          ],
+          [
+            40,
+            33.5
+          ]
+        ]
+      }
+    },
+    {
+      "accessed": "2026-12-01",
+      "analysis_basis": "dry_mass_percent",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "KH2PO4",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "id": "haifa-mkp-technical-dry",
+      "product_name": "Haifa Monokaliumphosphat MKP",
+      "manufacturer": "Haifa",
+      "grade": "Technical dry basis, 52 P2O5 / 34.3 K2O typical",
+      "source": "https://www.haifa-group.com/haifa-mkp",
+      "analysis": {
+        "P2O5": {
+          "nominal": 52,
+          "minimum": 51.5,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 34.3,
+          "minimum": 34,
+          "maximum": null
+        }
+      },
+      "impurity_limits": {
+        "Cl": {
+          "maximum_mg_per_kg": 100
+        }
+      },
+      "loss_on_drying_maximum_percent": 0.1,
+      "bulk_density_g_per_ml": 1.2,
+      "notes": "Dry basis; cannot bind to an as-sold assay without actual moisture. Cl maximum is not a nominal assay."
+    },
+    {
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "KNO3",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "id": "ks-solunop-13-5-46",
+      "product_name": "K+S soluNOP NK 13.5 (+46)",
+      "manufacturer": "K+S",
+      "grade": "soluNOP 13.5-46",
+      "source": "https://www.kpluss.com/en-us/our-business-products/agriculture/products/en-solunop/",
+      "analysis": {
+        "NO3": {
+          "nominal": 13.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 46,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Label reports K2O 46%; not 56%. No quantitative saturation value on product page."
+    },
+    {
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "NH4H2PO4",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "id": "haifa-map-12-61",
+      "product_name": "Haifa MAP Monoammoniumphosphat MAP 12-61-0",
+      "manufacturer": "Haifa",
+      "grade": "Haifa MAP 12-61-0",
+      "source": "https://www.haifa-group.com/haifa-map%E2%84%A2-mono-ammonium-phosphate-12-61-0",
+      "analysis": {
+        "NH4": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 61,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "solubility_evidence": {
+        "basis": "g_per_100g_water",
+        "points": [
+          [
+            0,
+            22.7
+          ],
+          [
+            10,
+            29.5
+          ],
+          [
+            20,
+            37.4
+          ],
+          [
+            30,
+            46.4
+          ],
+          [
+            40,
+            56.7
+          ]
+        ]
+      },
+      "notes": "Manufacturer product analysis and raw water-mass solubility. No implied equivalence to Yara MAP."
+    },
+    {
+      "id": "haifa-micro-top-iron-s-11",
+      "product_name": "Haifa Micro Top Iron S Fe-DTPA 11%",
+      "manufacturer": "Haifa",
+      "grade": "Micro Top Iron S Fe-DTPA 11%",
+      "source": "https://www.haifa-group.com/haifa-micro-top-iron-s",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Fe": {
+          "nominal": 11,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 800,
+        "basis": "unknown_volume_basis"
+      },
+      "notes": "Fe-DTPA explicitly declared; counterion, complete ionic formula and solubility litre basis not established. Untapped bulk density is approximately 0.8 g/cm3; not liquid density.",
+      "declared_chelates": {
+        "Fe": {
+          "ligand": "DTPA",
+          "declared_chelated_fraction": null,
+          "counterion": null
+        }
+      },
+      "bulk_density_g_per_ml": 0.8
+    },
+    {
+      "id": "sigma-417661-koh-45",
+      "product_name": "Potassium hydroxide 45% (Sigma 417661)",
+      "manufacturer": "Sigma-Aldrich",
+      "grade": "417661 aqueous KOH 45 wt%",
+      "source": "https://www.sigmaaldrich.com/US/en/product/sigald/417661",
+      "accessed": "2026-12-01",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": true,
+      "weight_factor": 1.456,
+      "formula": "KOH",
+      "hydration": "aqueous solution",
+      "purity_percent": null,
+      "product_density_g_per_ml": 1.456,
+      "density_temperature_c": 25,
+      "analysis": {
+        "K2O": {
+          "nominal": 37.77557556950947,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "original_declared_koh_percent": 45,
+      "notes": "K2O equivalent calculated from declared KOH; not a separate assay; no automatic acid/base dose."
+    },
+    {
+      "id": "haifa-polyfeed-20-20-20-me",
+      "product_name": "Haifa Poly-Feed 20-20-20+ME (documented grade)",
+      "manufacturer": "Haifa",
+      "grade": "Haifa Poly-Feed 20-20-20+ME (documented grade)",
+      "source": "https://www.haifa-group.com/Poly-Feed-20-20-20-ME",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 5.7,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 3.9,
+          "minimum": null,
+          "maximum": null
+        },
+        "UREA": {
+          "nominal": 10.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.05,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.015,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.011,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.007,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Typical mass analysis, declared EDTA chelation; no full ionic composition. Manufacturer names primary raw materials, but component proportions and full counterion inventory are not disclosed.",
+      "declared_chelates": {
+        "Fe": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": null
+        },
+        "Mn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": null
+        },
+        "Cu": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": null
+        },
+        "Zn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": null
+        }
+      },
+      "declared_primary_sources": [
+        "potassium nitrate",
+        "monoammonium phosphate",
+        "urea",
+        "boron salts",
+        "molybdenum salts",
+        "EDTA chelates of Fe, Mn, Zn and Cu"
+      ],
+      "primary_sources_are_complete": false
+    },
+    {
+      "id": "yara-kristalon-yellow-uk-134013",
+      "product_name": "YaraTera KRISTALON YELLOW 13-40-13 (UK)",
+      "manufacturer": "Yara",
+      "grade": "YaraTera KRISTALON YELLOW 13-40-13 (UK)",
+      "source": "https://www.yara.co.uk/crop-nutrition/fertiliser/soluble/yaratera-kristalon-yellow/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 4.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 8.6,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 40,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 13,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.025,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.07,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.04,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.004,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.025,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "UK declared powder composition; do not substitute other regional labels."
+    },
+    {
+      "id": "icl-solinure-red-2902",
+      "product_name": "ICL Solinure Red 12-12-36+TE (2902.03.25)",
+      "manufacturer": "ICL",
+      "grade": "ICL Solinure Red 12-12-36+TE (2902.03.25)",
+      "source": "https://assets.test.icl-growingsolutions.com/wp-content/uploads/sites/11/2023/04/28055811/solinure_red_w.pdf",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 10.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 1.9,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 36,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.07,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.04,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.004,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.025,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Declared EDTA traces; 238 g/L water at 25 C; no mixture approval."
+    },
+    {
+      "id": "icl-nova-pekacid-06020",
+      "product_name": "ICL Nova PeKacid 0-60-20",
+      "manufacturer": "ICL",
+      "grade": "ICL Nova PeKacid 0-60-20",
+      "source": "https://icl-growingsolutions.com/agriculture/products/nova-pekacid/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "P2O5": {
+          "nominal": 60,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Exact archived assay restored; acidifying PK; 670 g/L water at 20 C; no automatic acid neutralization."
+    },
+    {
+      "id": "agsil-16h-label-32-52",
+      "product_name": "AgSil 16H potassium silicate (declared total SiO2)",
+      "manufacturer": "Concentrates Inc.",
+      "grade": "AgSil 16H potassium silicate (declared total SiO2)",
+      "source": "https://concentratesnw.com/wp-content/uploads/2017/10/4-AgSil-16H-Label-Front_-Back-ODA-approved-2017.pdf",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "K2O": {
+          "nominal": 32,
+          "minimum": null,
+          "maximum": null
+        },
+        "SiO2": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "32% soluble K2O and 52% declared total SiO2; not measured plant-available Si. Fixed dose only."
+    },
+    {
+      "id": "ir-kimia-kood-pars-kg201001000",
+      "product_name": "Kimia Kood Pars 20-20-20 EDTA (IR)",
+      "manufacturer": "Kimia Kood Pars",
+      "grade": "Kimia Kood Pars 20-20-20 EDTA (IR)",
+      "source": "https://sanapaliz.org/p/edta20/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 4.9,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 3.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "UREA": {
+          "nominal": 11.7,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.015,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.025,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.005,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.015,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Iran market supplier listing KG201001000; not independently confirmed registry or current stock. Declared mineral assay only."
+    },
+    {
+      "id": "ir-agroland-syntho-105210",
+      "product_name": "Agroland Syntho 10-52-10 (IR; mineral assay only)",
+      "manufacturer": "Agroland / Daryab Fanavari Nahadeh",
+      "grade": "Agroland Syntho 10-52-10 (IR; mineral assay only)",
+      "source": "https://www.agrolandcrops.ir/product/45/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 9,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 1,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 10,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.04,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.03,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.001,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Published mineral assay; 1% fulvic acid and 1% free amino acids unmodeled, possible additional organic N; fixed dose only; local registry and country of manufacture not independently verified."
+    },
+    {
+      "id": "ir-agroland-syntho-121236",
+      "product_name": "Agroland Syntho 12-12-36 (IR; mineral assay only)",
+      "manufacturer": "Agroland / Daryab Fanavari Nahadeh",
+      "grade": "Agroland Syntho 12-12-36 (IR; mineral assay only)",
+      "source": "https://www.agrolandcrops.ir/product/46/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 10,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 2,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 36,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.07,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.03,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.04,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.004,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Published mineral assay; 1% fulvic acid and 1% free amino acids unmodeled, possible additional organic N; fixed dose only; local registry and country of manufacture not independently verified."
+    },
+    {
+      "id": "ir-perinova-06320",
+      "product_name": "Perinova NPK 20-20-20+TE (IR 06320)",
+      "manufacturer": "Fartak Tejarat Afra / Perinova",
+      "grade": "Perinova NPK 20-20-20+TE (IR 06320)",
+      "source": "https://fartaktejarat.com/product/perinova-npk-20-20-20/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 4.6,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 5.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "UREA": {
+          "nominal": 10,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 20,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.05,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.002,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Manufacturer-published solid product composition and registration 06320. پرینوا ۲۰-۲۰-۲۰. Chelated micronutrients declared; exact ligands/counterions and batch COA not established. CaO and MgO declared zero; unreported analytes not inferred. No numerical stock solubility curve or physical approval. Registry validity and current stock not independently verified."
+    },
+    {
+      "id": "ir-perinova-57912",
+      "product_name": "Perinova NPK 10-52-10+TE (IR 57912)",
+      "manufacturer": "Fartak Tejarat Afra / Perinova",
+      "grade": "Perinova NPK 10-52-10+TE (IR 57912)",
+      "source": "https://fartaktejarat.com/product/perinova-npk-10-52-10/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 1.4,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 8.6,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 10,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.05,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.002,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Manufacturer-published solid product composition and registration 57912. پرینوا ۱۰-۵۲-۱۰. Chelated micronutrients declared; exact ligands/counterions and batch COA not established. CaO and MgO declared zero; unreported analytes not inferred. No numerical stock solubility curve or physical approval. Registry validity and current stock not independently verified."
+    },
+    {
+      "id": "ir-perinova-60369",
+      "product_name": "Perinova NPK 12-12-36+TE (IR 60369)",
+      "manufacturer": "Fartak Tejarat Afra / Perinova",
+      "grade": "Perinova NPK 12-12-36+TE (IR 60369)",
+      "source": "https://fartaktejarat.com/product/perinova-npk-12-12-36/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 10.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "NH4": {
+          "nominal": 1.9,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 36,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 0.1,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.05,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.02,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.01,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.002,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Manufacturer-published solid product composition and registration 60369. پرینوا ۱۲-۱۲-۳۶. Chelated micronutrients declared; exact ligands/counterions and batch COA not established. CaO and MgO declared zero; unreported analytes not inferred. No numerical stock solubility curve or physical approval. Registry validity and current stock not independently verified."
+    },
+    {
+      "id": "biolchim-keliron-eddha-6",
+      "product_name": "Biolchim Eisenchelat Fe EDDHA 6%",
+      "manufacturer": "Biolchim",
+      "grade": "Keliron Fe EDDHA 6%",
+      "source": "https://www.biolchim.de/product-detail/keliron/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Fe": {
+          "nominal": 6,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Commercial label Fe-EDDHA; exact isomer distribution and counterion not declared.",
+      "declared_chelates": {
+        "Fe": {
+          "ligand": "EDDHA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        }
+      }
+    },
+    {
+      "id": "biolchim-fe-edta-13",
+      "product_name": "Biolchim Eisenchelat Fe EDTA 13%",
+      "manufacturer": "Biolchim",
+      "grade": "Fe EDTA 13%",
+      "source": "https://www.biolchim.de/product-detail/eisenchelat-fe-edta-13/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Fe": {
+          "nominal": 13,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "EDTA chelation declared; counterion and complete ionic assay unknown."
+    },
+    {
+      "id": "biolchim-cu-edta-15",
+      "product_name": "Biolchim Kupferchelat Cu EDTA 15%",
+      "manufacturer": "Biolchim",
+      "grade": "Cu EDTA 15%",
+      "source": "https://www.biolchim.de/product-detail/kupferchelat-cu-edta-15/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Cu": {
+          "nominal": 15,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "EDTA chelation declared; counterion and complete ionic assay unknown."
+    },
+    {
+      "id": "biolchim-mn-edta-13",
+      "product_name": "Biolchim Manganchelat Mn EDTA 13%",
+      "manufacturer": "Biolchim",
+      "grade": "Mn EDTA 13%",
+      "source": "https://www.biolchim.de/product-detail/manganchelat-mn-edta-13-2/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Mn": {
+          "nominal": 13,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "EDTA chelation declared; counterion and complete ionic assay unknown."
+    },
+    {
+      "id": "biolchim-zn-edta-15",
+      "product_name": "Biolchim Zinkchelat Zn EDTA 15%",
+      "manufacturer": "Biolchim",
+      "grade": "Zn EDTA 15%",
+      "source": "https://www.biolchim.de/product-detail/zinkchelat-zn-edta-15-2/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Zn": {
+          "nominal": 15,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "EDTA chelation declared; counterion and complete ionic assay unknown."
+    },
+    {
+      "id": "compo-fetrilon-13-edta",
+      "product_name": "Compo Fetrilon 13",
+      "manufacturer": "COMPO EXPERT",
+      "grade": "Fetrilon 13",
+      "source": "https://compo-expert.com/de-DE/produkte/fetrilon-13",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Fe": {
+          "nominal": 13,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Fe fully EDTA-chelated; low chloride is not a quantified chloride assay.",
+      "declared_chelates": {
+        "Fe": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        }
+      }
+    },
+    {
+      "id": "compo-fetrilon-combi1",
+      "product_name": "Compo Fetrilon Combi 1",
+      "manufacturer": "COMPO EXPERT",
+      "grade": "Fetrilon Combi 1 international declaration",
+      "source": "https://compo-expert.com/products/fetrilon-combi-1",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NH4": {
+          "nominal": 3.3,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 4,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 4,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 1.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 1.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.1,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Cu, Fe, Mn and Zn EDTA; B as boric acid, Mo as ammonium molybdate; additional ammoniacal N expressly declared. No full ionic speciation.",
+      "declared_chelates": {
+        "Fe": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        },
+        "Mn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        },
+        "Cu": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        },
+        "Zn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": null
+        }
+      },
+      "declared_primary_sources": [
+        "boric acid",
+        "ammonium molybdate",
+        "EDTA chelates of Fe, Mn, Cu and Zn"
+      ],
+      "primary_sources_are_complete": false
+    },
+    {
+      "id": "phygenera-cu-edta-typical-148",
+      "product_name": "Phygenera Cu-EDTA 15%",
+      "manufacturer": "Phygenera",
+      "grade": "Cu-EDTA typical 14.8%",
+      "source": "https://phygenera.de/Cu-EDTA-Kupfer-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8CuNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Cu": {
+          "nominal": 14.8,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Supplier typical 14.8%, not the bank's rounded 15%. Disodium formula stated; actual sodium and hydration of supplied batch not measured. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "purity_min_percent": 98.5,
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1200,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Cu": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "phygenera-mn-edta-typical-128",
+      "product_name": "Phygenera Mn-EDTA 13%",
+      "manufacturer": "Phygenera",
+      "grade": "Mn-EDTA typical 12.8%",
+      "source": "https://phygenera.de/Mn-EDTA-Mangan-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8MnNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Mn": {
+          "nominal": 12.8,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Supplier typical 12.8%, not the bank's rounded 13%; sodium inventory not measured. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1200,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Mn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "phygenera-zn-edta-typical-148",
+      "product_name": "Phygenera Zn-EDTA 14.5%",
+      "manufacturer": "Phygenera",
+      "grade": "Zn-EDTA typical 14.8%, minimum 14.5%",
+      "source": "https://phygenera.de/Zn-EDTA-Zink-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8ZnNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Zn": {
+          "nominal": 14.8,
+          "minimum": 14.5,
+          "maximum": null
+        }
+      },
+      "notes": "Bank uses declared minimum rather than typical assay. Not a discrepancy against minimum. Sodium inventory not measured. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1000,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Zn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "phygenera-sodium-molybdate-dihydrate",
+      "product_name": "Phygenera Natriummolybdat-Dihydrat 39.65%",
+      "manufacturer": "Phygenera",
+      "grade": "Na2MoO4.2H2O Mo 39.65%",
+      "source": "https://phygenera.de/Natriummolybdat-Dihydrat",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "Na2MoO4.2H2O",
+      "hydration": "dihydrate",
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Mo": {
+          "nominal": 39.65,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Supplier declares Mo mass content and minimum reagent purity; sodium amount is not declared and bank omits it. Label match is not complete ionic balance. Supplier elemental type specification maxima; not nominal additional nutrients.",
+      "purity_min_percent": 99,
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 840,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "Cl": {
+          "maximum_mg_per_kg": 500
+        },
+        "Cu": {
+          "maximum_mg_per_kg": 10
+        },
+        "Mg": {
+          "maximum_mg_per_kg": 50
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 10
+        },
+        "PO4": {
+          "maximum_mg_per_kg": 50
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number",
+      "declared_formula_counterions": {
+        "Na": 2,
+        "MoO4": 1
+      }
+    },
+    {
+      "id": "ghf-calcium-edta-9-ca",
+      "product_name": "Green House Feeding Ca-EDTA",
+      "manufacturer": "Green House Feeding",
+      "grade": "Calcium additive 9% elemental Ca",
+      "source": "https://www.greenhousefeeding.com/en/content/11-faq",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "CaO": {
+          "nominal": 12.59285892509606,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Ca-EDTA declared; CaO equivalent calculated from elemental Ca. Product page gives 300 g/L water but no explicit temperature. No universal mixture approval.",
+      "original_declared_ca_percent": 9,
+      "solubility_evidence": {
+        "source": "https://www.greenhousefeeding.com/en/mineral-additives/13-calcium",
+        "temperature_c": null,
+        "value": 300,
+        "basis": "g_per_l_water"
+      }
+    },
+    {
+      "id": "haifa-cal-gg-155-265",
+      "product_name": "Haifa Cal GG Calciumnitrat 15,5% N, 26,5% CaO",
+      "manufacturer": "Haifa",
+      "grade": "Cal GG 15.5 N / 26.5 CaO",
+      "source": "https://www.haifa-group.com/haifa-cal%E2%84%A2-gg-0",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NH4": {
+          "nominal": 1.1,
+          "minimum": null,
+          "maximum": 1.6
+        },
+        "NO3": {
+          "nominal": 14.4,
+          "minimum": 13.5,
+          "maximum": null
+        },
+        "CaO": {
+          "nominal": 26.5,
+          "minimum": 25.2,
+          "maximum": null
+        }
+      },
+      "notes": "Commercial nitrate/ammonium assay; hydration and counterions not inferred. Manufacturer specification table checked 2026-12-02: limits are one-sided; bulk density is not liquid or saturated-solution density.",
+      "bulk_density_g_per_ml": 1.1,
+      "insoluble_matter_maximum_percent": 0.1,
+      "total_nitrogen_specification_percent": {
+        "nominal": 15.5,
+        "minimum": 14.6,
+        "maximum": null
+      }
+    },
+    {
+      "id": "ks-solumap-12-61",
+      "product_name": "K+S soluMAP NP 12+61",
+      "manufacturer": "K+S",
+      "grade": "soluMAP 12-61",
+      "source": "https://www.kpluss.com/en-us/our-business-products/agriculture/products/en-solumap",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NH4": {
+          "nominal": 12,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 61,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Current declaration; compare with historic 11.8% N assay, no silent substitution."
+    },
+    {
+      "id": "ks-solumkp-52-34",
+      "product_name": "K+S soluMKP PK 51,5-34",
+      "manufacturer": "K+S",
+      "grade": "soluMKP 52-34",
+      "source": "https://www.kpluss.com/en-us/our-business-products/agriculture/products/solumkp-00001/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "P2O5": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 34,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Current declaration; legacy grade name states 51.5% P2O5. Do not equate the grades."
+    },
+    {
+      "id": "ks-solumop-60",
+      "product_name": "K+S soluMOP Kaliumchlorid 60",
+      "manufacturer": "K+S",
+      "grade": "soluMOP 60 K2O",
+      "source": "https://www.kpluss.com/en-us/our-business-products/agriculture/products/en-solumop/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "K2O": {
+          "nominal": 60,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Manufacturer declares K2O, identifies potassium chloride. Bank chloride is calculated stoichiometrically rather than measured on label; exact whole-assay match is not claimed."
+    },
+    {
+      "id": "yara-krista-k-plus-de-135-46",
+      "product_name": "Yara Tera KRISTA K PLUS",
+      "manufacturer": "Yara",
+      "grade": "German web declaration 13.5 N / 46 K2O",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-krista-k-plus/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 13.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 46,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Potassium nitrate product; low chloride not quantified. Bank chloride not verified by this declaration."
+    },
+    {
+      "id": "yara-krista-mag-de-11-15",
+      "product_name": "Yara Tera KRISTA MAG",
+      "manufacturer": "Yara",
+      "grade": "German 2019 catalogue p26, 11 nitrate N /15 MgO",
+      "source": "https://www.yara.de/siteassets/crop-nutrition/media/produktbroschuren-de/brochures/yara-produktbroschuere-spezialduenger.pdf#page=26",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NO3": {
+          "nominal": 11,
+          "minimum": null,
+          "maximum": null
+        },
+        "MgO": {
+          "nominal": 15,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Documented German grade, do not transfer other regional 16% MgO product data. Bulk density not liquid density."
+    },
+    {
+      "id": "yara-krista-sop-uk-51-45",
+      "product_name": "Yara Tera KRISTA SOP",
+      "manufacturer": "Yara",
+      "grade": "UK 51 K2O / 45 SO3",
+      "source": "https://www.yara.co.uk/crop-nutrition/fertiliser/soluble/yaratera-krista-sop/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "K2O": {
+          "nominal": 51,
+          "minimum": null,
+          "maximum": null
+        },
+        "SO3": {
+          "nominal": 45,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "UK grade is not the bank's 52% K2O legacy grade. SO3 conversion handled by existing assay engine."
+    },
+    {
+      "id": "yara-tenso-cocktail-de",
+      "product_name": "Yara Tera TENSO COCKTAIL",
+      "manufacturer": "Yara",
+      "grade": "German web declaration",
+      "source": "https://www.yara.de/pflanzenernaehrung/duengemittel/yaratera/yaratera-tenso-cocktail/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "CaO": {
+          "nominal": 3.5959608263885414,
+          "minimum": null,
+          "maximum": null
+        },
+        "B": {
+          "nominal": 0.52,
+          "minimum": null,
+          "maximum": null
+        },
+        "Cu": {
+          "nominal": 0.53,
+          "minimum": null,
+          "maximum": null
+        },
+        "Fe": {
+          "nominal": 3.84,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mn": {
+          "nominal": 2.74,
+          "minimum": null,
+          "maximum": null
+        },
+        "Mo": {
+          "nominal": 0.13,
+          "minimum": null,
+          "maximum": null
+        },
+        "Zn": {
+          "nominal": 0.53,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "CaO equivalent calculated from 2.57% elemental Ca. Current document includes 0.13% Mo omitted in legacy assay; do not silently infer ligand distribution.",
+      "original_declared_ca_percent": 2.57
+    },
+    {
+      "id": "phygenera-cu-edta-label-15",
+      "product_name": "Phygenera Cu-EDTA 15%",
+      "manufacturer": "Phygenera",
+      "grade": "NS128 declared approximate Cu 15%; typical 14.8%",
+      "source": "https://phygenera.de/Cu-EDTA-Kupfer-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8CuNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Cu": {
+          "nominal": 15,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Supplier explicitly lists approximate 15% and typical 14.8%; batch COA required; sodium not quantified. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "purity_min_percent": 98.5,
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1200,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Cu": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "phygenera-mn-edta-label-13",
+      "product_name": "Phygenera Mn-EDTA 13%",
+      "manufacturer": "Phygenera",
+      "grade": "NS120 declared approximate Mn 13%; typical 12.8%",
+      "source": "https://phygenera.de/Mn-EDTA-Mangan-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8MnNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Mn": {
+          "nominal": 13,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Supplier explicitly lists approximate 13% and typical 12.8%; batch COA required; sodium not quantified. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1200,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Mn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": null,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "phygenera-zn-edta-minimum-145",
+      "product_name": "Phygenera Zn-EDTA 14.5%",
+      "manufacturer": "Phygenera",
+      "grade": "Guaranteed minimum Zn 14.5%; typical 14.8%",
+      "source": "https://phygenera.de/Zn-EDTA-Zink-EDTA",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": "C10H12N2O8ZnNa2",
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "Zn": {
+          "nominal": 14.5,
+          "minimum": 14.5,
+          "maximum": null
+        }
+      },
+      "notes": "Minimum-basis calculation, not batch nominal or upper limit. Supplier formula defines disodium salt; counterion mass and hydrate content require batch evidence.",
+      "solubility_evidence": {
+        "temperature_c": 20,
+        "value": 1000,
+        "basis": "unknown_volume_basis"
+      },
+      "impurity_limits": {
+        "As": {
+          "maximum_mg_per_kg": 10
+        },
+        "Pb": {
+          "maximum_mg_per_kg": 50
+        },
+        "Cd": {
+          "maximum_mg_per_kg": 10
+        },
+        "Cr": {
+          "maximum_mg_per_kg": 50
+        },
+        "Co": {
+          "maximum_mg_per_kg": 25
+        },
+        "Ni": {
+          "maximum_mg_per_kg": 75
+        },
+        "Hg": {
+          "maximum_mg_per_kg": 1
+        },
+        "Se": {
+          "maximum_mg_per_kg": 5
+        }
+      },
+      "declared_chelates": {
+        "Zn": {
+          "ligand": "EDTA",
+          "declared_chelated_fraction": 1,
+          "counterion": "Na",
+          "counterion_count_per_complex": 2,
+          "counterion_mass_percent": null
+        }
+      },
+      "lot_certificate_lookup": "supplier requires actual package lot number"
+    },
+    {
+      "id": "ks-solumap-distributor-118-61",
+      "product_name": "K+S soluMAP NP 12+61",
+      "manufacturer": "K+S",
+      "grade": "Distributor legacy 11.8 N / 61 P2O5",
+      "source": "https://biofert.com.ua/en/k-s/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "NH4": {
+          "nominal": 11.8,
+          "minimum": null,
+          "maximum": null
+        },
+        "P2O5": {
+          "nominal": 61,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Distributor identifies K+S legacy 11.8 grade; current manufacturer 12 grade differs. Supplier corroboration only, not COA."
+    },
+    {
+      "id": "ks-solumkp-distributor-515-34",
+      "product_name": "K+S soluMKP PK 51,5-34",
+      "manufacturer": "K+S",
+      "grade": "Distributor legacy 51.5 P2O5 / 34 K2O",
+      "source": "https://biofert.com.ua/en/k-s/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "P2O5": {
+          "nominal": 51.5,
+          "minimum": null,
+          "maximum": null
+        },
+        "K2O": {
+          "nominal": 34,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Distributor identifies the exact legacy grade. Current manufacturer grade 52/34 is distinct. Supplier corroboration only."
+    },
+    {
+      "id": "yara-krista-sop-ua-52-45",
+      "product_name": "Yara Tera KRISTA SOP",
+      "manufacturer": "Yara",
+      "grade": "Ukraine 52 K2O / 45 SO3",
+      "source": "https://www.yara.ua/products/yaratera/yaratera-krista-sop/",
+      "accessed": "2026-12-02",
+      "analysis_basis": "mass_percent_of_sold_product",
+      "liquid": false,
+      "weight_factor": 1,
+      "formula": null,
+      "hydration": null,
+      "purity_percent": null,
+      "product_density_g_per_ml": null,
+      "analysis": {
+        "K2O": {
+          "nominal": 52,
+          "minimum": null,
+          "maximum": null
+        },
+        "SO3": {
+          "nominal": 45,
+          "minimum": null,
+          "maximum": null
+        }
+      },
+      "notes": "Exact regional macro grade; manufacturer describes very low chloride without quantified batch content."
+    }
+  ],
+  "theoretical_assay_references": {
+    "5Ca(NO3)2·NH4NO3·10H2O": {
+      "formula": "5Ca(NO3)2·NH4NO3·10H2O",
+      "molar_mass_g_mol": 1080.63516,
+      "assay_column_counts": {
+        "CaO": 5,
+        "NO3": 11,
+        "NH4": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "references/AgrinesRO-banks/science-tools/fertilizers.json",
+      "notes": "decahydrate; ideal double salt, not commercial calcium nitrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "CO(NH2)2·H3PO4": {
+      "formula": "CO(NH2)2·H3PO4",
+      "molar_mass_g_mol": 158.055182,
+      "assay_column_counts": {
+        "UREA": 2,
+        "P2O5": 0.5
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "data/agr001_reference_bank_review.json",
+      "notes": "anhydrous urea phosphate adduct",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Ca(NO₃)₂·4H₂O": {
+      "formula": "Ca(NO3)2·4H2O",
+      "molar_mass_g_mol": 236.14892000000003,
+      "assay_column_counts": {
+        "CaO": 1,
+        "NO3": 2
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "https://www.sigmaaldrich.com/GU/en/product/mm/102120",
+      "notes": "tetrahydrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "CaCl2·6H2O": {
+      "formula": "CaCl2·6H2O",
+      "molar_mass_g_mol": 219.06968,
+      "assay_column_counts": {
+        "CaO": 1,
+        "Cl": 2
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "data/agr001_reference_bank_review.json",
+      "notes": "hexahydrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Cu(NO3)2·6H2O": {
+      "formula": "Cu(NO3)2·6H2O",
+      "molar_mass_g_mol": 295.64748,
+      "assay_column_counts": {
+        "Cu": 1,
+        "NO3": 2
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/9839123",
+      "notes": "hexahydrate, ideal formula",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "K2MoO4": {
+      "formula": "K2MoO4",
+      "molar_mass_g_mol": 238.1542,
+      "assay_column_counts": {
+        "K2O": 1,
+        "Mo": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "references/AgrinesRO-banks/science-tools/fertilizers.json",
+      "notes": "anhydrous",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "KHCO3": {
+      "formula": "KHCO3",
+      "molar_mass_g_mol": 100.11510000000001,
+      "assay_column_counts": {
+        "K2O": 0.5,
+        "HCO3": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "data/agr001_reference_bank_review.json",
+      "notes": "anhydrous",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Kaliumcarbonat K2CO3 100%rein": {
+      "formula": "K2CO3",
+      "molar_mass_g_mol": 138.2046,
+      "assay_column_counts": {
+        "K2O": 1,
+        "CO3": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "https://www.sigmaaldrich.com/US/en/product/sigald/209619",
+      "notes": "anhydrous, ideal 100%",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Mn(NO3)2": {
+      "formula": "Mn(NO3)2",
+      "molar_mass_g_mol": 178.947845,
+      "assay_column_counts": {
+        "Mn": 1,
+        "NO3": 2
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "data/agr001_reference_bank_review.json",
+      "notes": "anhydrous formula only; commercial hydrated or liquid product is distinct",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "MnSO₄·H₂O": {
+      "formula": "MnSO4·H2O",
+      "molar_mass_g_mol": 169.015925,
+      "assay_column_counts": {
+        "Mn": 1,
+        "SO4": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "references/AgrinesRO-banks/science-tools/fertilizers.json",
+      "notes": "monohydrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "NH4Cl": {
+      "formula": "NH4Cl",
+      "molar_mass_g_mol": 53.48846,
+      "assay_column_counts": {
+        "NH4": 1,
+        "Cl": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "data/agr001_reference_bank_review.json",
+      "notes": "anhydrous",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Na2B4O7·10H2O (theoretical)": {
+      "formula": "Na2B4O7·10H2O",
+      "molar_mass_g_mol": 381.37,
+      "assay_column_counts": {
+        "Na2O": 1,
+        "B": 4
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "https://www.sigmaaldrich.com/PM/en/product/sigald/s9640",
+      "notes": "decahydrate; molar mass of the recorded reference identity",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Zn(NO3)2·6H2O": {
+      "formula": "Zn(NO3)2·6H2O",
+      "molar_mass_g_mol": 297.48148,
+      "assay_column_counts": {
+        "Zn": 1,
+        "NO3": 2
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/15865313",
+      "notes": "hexahydrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "ZnSO₄·7H₂O": {
+      "formula": "ZnSO4·7H2O",
+      "molar_mass_g_mol": 287.54956,
+      "assay_column_counts": {
+        "Zn": 1,
+        "SO4": 1
+      },
+      "nominal_mass_fraction": 1,
+      "reference_density_g_per_ml": null,
+      "density_temperature_c": null,
+      "source": "references/AgrinesRO-banks/science-tools/fertilizers.json",
+      "notes": "heptahydrate",
+      "basis": "ideal_pure_formula",
+      "lot_verified": false
+    },
+    "Phosphorsäure 15%": {
+      "formula": "H3PO4",
+      "molar_mass_g_mol": 97.995182,
+      "assay_column_counts": {
+        "P2O5": 0.5
+      },
+      "nominal_mass_fraction": 0.15,
+      "reference_density_g_per_ml": 1.082,
+      "density_temperature_c": 20,
+      "source": "https://info.gfschemicals.com/hubfs/Standard%20Substances.pdf#page=18",
+      "notes": "nominal aqueous solution, concentration interpreted as mass percent; Table A-3, 20 C",
+      "basis": "nominal_binary_aqueous_solution",
+      "lot_verified": false
+    },
+    "Salpetersäure 38%": {
+      "formula": "HNO3",
+      "molar_mass_g_mol": 63.01284,
+      "assay_column_counts": {
+        "NO3": 1
+      },
+      "nominal_mass_fraction": 0.38,
+      "reference_density_g_per_ml": 1.2335,
+      "density_temperature_c": 20,
+      "source": "https://www.chemlin.org/chemical-compound/Nitric%20acid.php",
+      "notes": "nominal aqueous solution, concentration interpreted as mass percent; 20 C table",
+      "basis": "nominal_binary_aqueous_solution",
+      "lot_verified": false
+    },
+    "Salpetersäure 5%": {
+      "formula": "HNO3",
+      "molar_mass_g_mol": 63.01284,
+      "assay_column_counts": {
+        "NO3": 1
+      },
+      "nominal_mass_fraction": 0.05,
+      "reference_density_g_per_ml": 1.02563,
+      "density_temperature_c": 20,
+      "source": "https://www.chemlin.org/chemical-compound/Nitric%20acid.php",
+      "notes": "nominal aqueous solution, concentration interpreted as mass percent; 20 C table",
+      "basis": "nominal_binary_aqueous_solution",
+      "lot_verified": false
+    },
+    "Schwefelsäure 20%": {
+      "formula": "H2SO4",
+      "molar_mass_g_mol": 98.07848,
+      "assay_column_counts": {
+        "SO4": 1
+      },
+      "nominal_mass_fraction": 0.2,
+      "reference_density_g_per_ml": 1.139,
+      "density_temperature_c": 20,
+      "source": "https://info.gfschemicals.com/hubfs/Standard%20Substances.pdf#page=18",
+      "notes": "nominal aqueous solution, concentration interpreted as mass percent; Table A-3, 20 C",
+      "basis": "nominal_binary_aqueous_solution",
+      "lot_verified": false
+    }
+  },
+  "commercial_assay_reconciliations": {
+    "K+S EPSO Top Bittersalz 16-39": {
+      "document_id": "ks-epso-top-16-32-5",
+      "decision": "corrected_declared_assay",
+      "calculation_basis": "nominal",
+      "reason": "Convert 32.5% SO3 to sulfate without rounding.",
+      "previous_mass_fractions": {
+        "MgO": 0.16,
+        "SO4": 0.3895
+      },
+      "reviewed_mass_fractions": {
+        "MgO": 0.16,
+        "SO4": 0.38994625495858276
+      },
+      "unquantified_fields": [],
+      "lot_verified": false
+    },
+    "Phygenera Cu-EDTA 15%": {
+      "document_id": "phygenera-cu-edta-label-15",
+      "decision": "approximate_label_and_typical",
+      "calculation_basis": "label",
+      "reason": "15% approximate label and 14.8% typical explicitly distinguished.",
+      "previous_mass_fractions": {
+        "Cu": 0.15
+      },
+      "reviewed_mass_fractions": {
+        "Cu": 0.15
+      },
+      "unquantified_fields": [
+        "Na2O"
+      ],
+      "lot_verified": false
+    },
+    "Phygenera Mn-EDTA 13%": {
+      "document_id": "phygenera-mn-edta-label-13",
+      "decision": "approximate_label_and_typical",
+      "calculation_basis": "label",
+      "reason": "13% approximate label and 12.8% typical explicitly distinguished.",
+      "previous_mass_fractions": {
+        "Mn": 0.13
+      },
+      "reviewed_mass_fractions": {
+        "Mn": 0.13
+      },
+      "unquantified_fields": [
+        "Na2O"
+      ],
+      "lot_verified": false
+    },
+    "Phygenera Zn-EDTA 14.5%": {
+      "document_id": "phygenera-zn-edta-minimum-145",
+      "decision": "guaranteed_minimum",
+      "calculation_basis": "minimum",
+      "reason": "14.5% declared minimum, not typical 14.8%.",
+      "previous_mass_fractions": {
+        "Zn": 0.145
+      },
+      "reviewed_mass_fractions": {
+        "Zn": 0.145
+      },
+      "unquantified_fields": [
+        "Na2O"
+      ],
+      "lot_verified": false
+    },
+    "Green House Feeding Ca-EDTA": {
+      "document_id": "ghf-calcium-edta-9-ca",
+      "decision": "corrected_oxide_conversion",
+      "calculation_basis": "nominal",
+      "reason": "Exact CaO conversion from 9% Ca.",
+      "previous_mass_fractions": {
+        "CaO": 0.12591
+      },
+      "reviewed_mass_fractions": {
+        "CaO": 0.1259285892509606
+      },
+      "unquantified_fields": [],
+      "lot_verified": false
+    },
+    "K+S soluMAP NP 12+61": {
+      "document_id": "ks-solumap-distributor-118-61",
+      "decision": "documented_legacy_grade",
+      "calculation_basis": "supplier",
+      "reason": "Retain 11.8 grade supported by distributor; distinguish manufacturer 12 grade.",
+      "previous_mass_fractions": {
+        "NH4": 0.118,
+        "P2O5": 0.61
+      },
+      "reviewed_mass_fractions": {
+        "NH4": 0.118,
+        "P2O5": 0.61
+      },
+      "unquantified_fields": [],
+      "lot_verified": false
+    },
+    "K+S soluMKP PK 51,5-34": {
+      "document_id": "ks-solumkp-distributor-515-34",
+      "decision": "documented_legacy_grade",
+      "calculation_basis": "supplier",
+      "reason": "Retain 51.5 grade supported by distributor; distinguish manufacturer 52 grade.",
+      "previous_mass_fractions": {
+        "P2O5": 0.515,
+        "K2O": 0.34
+      },
+      "reviewed_mass_fractions": {
+        "P2O5": 0.515,
+        "K2O": 0.34
+      },
+      "unquantified_fields": [],
+      "lot_verified": false
+    },
+    "Yara Tera TENSO COCKTAIL": {
+      "document_id": "yara-tenso-cocktail-de",
+      "decision": "corrected_declared_assay",
+      "calculation_basis": "nominal",
+      "reason": "Restore declared Mo 0.13% and exact CaO conversion.",
+      "previous_mass_fractions": {
+        "CaO": 0.036,
+        "Fe": 0.0384,
+        "Mn": 0.0274,
+        "Cu": 0.0053,
+        "Zn": 0.0053,
+        "B": 0.0052
+      },
+      "reviewed_mass_fractions": {
+        "CaO": 0.03595960826388542,
+        "Fe": 0.0384,
+        "Mn": 0.0274,
+        "Cu": 0.0053,
+        "Zn": 0.0053,
+        "B": 0.0052,
+        "Mo": 0.0013
+      },
+      "unquantified_fields": [],
+      "lot_verified": false
+    },
+    "Yara Tera KRISTA SOP": {
+      "document_id": "yara-krista-sop-ua-52-45",
+      "decision": "corrected_regional_grade",
+      "calculation_basis": "nominal",
+      "reason": "Use 52% K2O regional grade and exact 45% SO3 conversion; remove unsupported 0.5% chloride nominal, actual trace chloride unknown.",
+      "previous_mass_fractions": {
+        "K2O": 0.52,
+        "SO4": 0.5392,
+        "Cl": 0.005
+      },
+      "reviewed_mass_fractions": {
+        "K2O": 0.52,
+        "SO4": 0.539925583788807
+      },
+      "unquantified_fields": [
+        "Cl"
+      ],
+      "lot_verified": false
+    },
+    "Haifa Monokaliumphosphat MKP": {
+      "document_id": "haifa-mkp-52-34",
+      "decision": "corrected_declared_assay",
+      "calculation_basis": "nominal",
+      "reason": "Manufacturer describes chloride-free soluble grade; remove unsupported 0.5% Cl, not measured zero; technical dry grade maximum 100 mg/kg not transferred.",
+      "previous_mass_fractions": {
+        "P2O5": 0.52,
+        "K2O": 0.34,
+        "Cl": 0.005
+      },
+      "reviewed_mass_fractions": {
+        "P2O5": 0.52,
+        "K2O": 0.34
+      },
+      "unquantified_fields": [
+        "Cl"
+      ],
+      "lot_verified": false
+    },
+    "K+S soluMOP Kaliumchlorid 60": {
+      "document_id": "ks-solumop-60",
+      "decision": "stoichiometric_chloride_estimate",
+      "calculation_basis": "estimate",
+      "reason": "Calculate chloride attributable to KCl from declared 60% K2O. Additional chloride and impurities not quantified.",
+      "previous_mass_fractions": {
+        "K2O": 0.6,
+        "Cl": 0.451569352
+      },
+      "reviewed_mass_fractions": {
+        "K2O": 0.6,
+        "Cl": 0.4516115333984458
+      },
+      "unquantified_fields": [
+        "Cl"
+      ],
+      "lot_verified": false
+    },
+    "Yara Tera KRISTA K PLUS": {
+      "document_id": "yara-krista-k-plus-de-135-46",
+      "decision": "unquantified_impurity",
+      "calculation_basis": "nominal",
+      "reason": "Keep exact German N/K2O declaration; remove unsupported 0.5% Cl nominal; actual chloride unknown.",
+      "previous_mass_fractions": {
+        "NO3": 0.135,
+        "K2O": 0.46,
+        "Cl": 0.005
+      },
+      "reviewed_mass_fractions": {
+        "NO3": 0.135,
+        "K2O": 0.46
+      },
+      "unquantified_fields": [
+        "Cl"
+      ],
+      "lot_verified": false
+    }
+  },
+  "material_families": {
+    "potassium_nitrate": {
+      "id": "potassium_nitrate",
+      "label": "Potassium nitrate",
+      "label_fa": "نیترات پتاسیم",
+      "base_template": "KNO₃",
+      "manual_only": false
+    },
+    "calcium_nitrate": {
+      "id": "calcium_nitrate",
+      "label": "Calcium nitrate (tetrahydrate)",
+      "label_fa": "نیترات کلسیم خالص",
+      "base_template": "Ca(NO₃)₂·4H₂O",
+      "manual_only": false
+    },
+    "calcium_ammonium_nitrate": {
+      "id": "calcium_ammonium_nitrate",
+      "label": "Calcium nitrate with ammonium",
+      "label_fa": "نیترات کلسیم حاوی آمونیوم",
+      "base_template": "5Ca(NO3)2·NH4NO3·10H2O",
+      "manual_only": false
+    },
+    "magnesium_nitrate": {
+      "id": "magnesium_nitrate",
+      "label": "Magnesium nitrate",
+      "label_fa": "نیترات منیزیم",
+      "base_template": "Mg(NO₃)₂·6H₂O",
+      "manual_only": false
+    },
+    "magnesium_sulfate": {
+      "id": "magnesium_sulfate",
+      "label": "Magnesium sulfate",
+      "label_fa": "سولفات منیزیم",
+      "base_template": "MgSO₄·7H₂O",
+      "manual_only": false
+    },
+    "potassium_sulfate": {
+      "id": "potassium_sulfate",
+      "label": "Potassium sulfate",
+      "label_fa": "سولفات پتاسیم",
+      "base_template": "K₂SO₄",
+      "manual_only": false
+    },
+    "map": {
+      "id": "map",
+      "label": "Monoammonium phosphate",
+      "label_fa": "مونو آمونیوم فسفات",
+      "base_template": "NH₄H₂PO₄",
+      "manual_only": false
+    },
+    "mkp": {
+      "id": "mkp",
+      "label": "Monopotassium phosphate",
+      "label_fa": "مونو پتاسیم فسفات",
+      "base_template": "KH₂PO₄",
+      "manual_only": false
+    },
+    "dap": {
+      "id": "dap",
+      "label": "Diammonium phosphate",
+      "label_fa": "دی آمونیوم فسفات",
+      "base_template": "(NH₄)₂HPO₄",
+      "manual_only": false
+    },
+    "dipotassium_phosphate": {
+      "id": "dipotassium_phosphate",
+      "label": "Dipotassium phosphate",
+      "label_fa": "دی پتاسیم فسفات",
+      "base_template": "K₂HPO₄",
+      "manual_only": false
+    },
+    "ammonium_sulfate": {
+      "id": "ammonium_sulfate",
+      "label": "Ammonium sulfate",
+      "label_fa": "سولفات آمونیوم",
+      "base_template": "(NH₄)₂SO₄",
+      "manual_only": false
+    },
+    "ammonium_nitrate": {
+      "id": "ammonium_nitrate",
+      "label": "Ammonium nitrate",
+      "label_fa": "نیترات آمونیوم",
+      "base_template": "NH₄NO₃",
+      "manual_only": false
+    },
+    "ammonium_chloride": {
+      "id": "ammonium_chloride",
+      "label": "Ammonium chloride",
+      "label_fa": "کلرید آمونیوم",
+      "base_template": "NH4Cl",
+      "manual_only": false
+    },
+    "urea": {
+      "id": "urea",
+      "label": "Urea",
+      "label_fa": "اوره",
+      "base_template": "CO(NH₂)₂",
+      "manual_only": false
+    },
+    "urea_phosphate": {
+      "id": "urea_phosphate",
+      "label": "Urea phosphate",
+      "label_fa": "اوره فسفات",
+      "base_template": "CO(NH2)2·H3PO4",
+      "manual_only": false
+    },
+    "potassium_chloride": {
+      "id": "potassium_chloride",
+      "label": "Potassium chloride",
+      "label_fa": "کلرید پتاسیم",
+      "base_template": "KCl",
+      "manual_only": false
+    },
+    "calcium_chloride": {
+      "id": "calcium_chloride",
+      "label": "Calcium chloride (choose hydrate)",
+      "label_fa": "کلرید کلسیم (نوع آب تبلور)",
+      "base_template": "CaCl₂·2H₂O",
+      "manual_only": false
+    },
+    "boron_acid": {
+      "id": "boron_acid",
+      "label": "Boric acid",
+      "label_fa": "اسید بوریک",
+      "base_template": "H₃BO₃",
+      "manual_only": false
+    },
+    "borax": {
+      "id": "borax",
+      "label": "Borax",
+      "label_fa": "بوراکس",
+      "base_template": "Na2B4O7·10H2O (theoretical)",
+      "manual_only": false
+    },
+    "molybdate_sodium": {
+      "id": "molybdate_sodium",
+      "label": "Sodium molybdate",
+      "label_fa": "مولیبدات سدیم",
+      "base_template": "Na₂MoO₄·2H₂O",
+      "manual_only": false
+    },
+    "molybdate_potassium": {
+      "id": "molybdate_potassium",
+      "label": "Potassium molybdate",
+      "label_fa": "مولیبدات پتاسیم",
+      "base_template": "K2MoO4",
+      "manual_only": false
+    },
+    "iron_sulfate": {
+      "id": "iron_sulfate",
+      "label": "Iron sulfate",
+      "label_fa": "سولفات آهن",
+      "base_template": "FeSO4·7H2O",
+      "manual_only": false
+    },
+    "iron_edta": {
+      "id": "iron_edta",
+      "label": "Iron EDTA",
+      "label_fa": "کلات آهن EDTA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "iron_eddha": {
+      "id": "iron_eddha",
+      "label": "Iron EDDHA",
+      "label_fa": "کلات آهن EDDHA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "iron_dtpa": {
+      "id": "iron_dtpa",
+      "label": "Iron DTPA",
+      "label_fa": "کلات آهن DTPA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "copper_sulfate": {
+      "id": "copper_sulfate",
+      "label": "Copper sulfate",
+      "label_fa": "سولفات مس",
+      "base_template": "CuSO₄·5H₂O",
+      "manual_only": false
+    },
+    "copper_nitrate": {
+      "id": "copper_nitrate",
+      "label": "Copper nitrate",
+      "label_fa": "نیترات مس",
+      "base_template": "Cu(NO3)2·6H2O",
+      "manual_only": false
+    },
+    "copper_edta": {
+      "id": "copper_edta",
+      "label": "Copper EDTA",
+      "label_fa": "کلات مس EDTA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "manganese_sulfate": {
+      "id": "manganese_sulfate",
+      "label": "Manganese sulfate",
+      "label_fa": "سولفات منگنز",
+      "base_template": "MnSO₄·H₂O",
+      "manual_only": false
+    },
+    "manganese_nitrate": {
+      "id": "manganese_nitrate",
+      "label": "Manganese nitrate",
+      "label_fa": "نیترات منگنز",
+      "base_template": "Mn(NO3)2",
+      "manual_only": false
+    },
+    "manganese_edta": {
+      "id": "manganese_edta",
+      "label": "Manganese EDTA",
+      "label_fa": "کلات منگنز EDTA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "zinc_sulfate": {
+      "id": "zinc_sulfate",
+      "label": "Zinc sulfate (choose hydrate)",
+      "label_fa": "سولفات روی (نوع آب تبلور)",
+      "base_template": "ZnSO₄·7H₂O",
+      "manual_only": false
+    },
+    "zinc_nitrate": {
+      "id": "zinc_nitrate",
+      "label": "Zinc nitrate",
+      "label_fa": "نیترات روی",
+      "base_template": "Zn(NO3)2·6H2O",
+      "manual_only": false
+    },
+    "zinc_edta": {
+      "id": "zinc_edta",
+      "label": "Zinc EDTA",
+      "label_fa": "کلات روی EDTA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "calcium_edta": {
+      "id": "calcium_edta",
+      "label": "Calcium EDTA",
+      "label_fa": "کلات کلسیم EDTA",
+      "base_template": null,
+      "manual_only": false
+    },
+    "trace_mix": {
+      "id": "trace_mix",
+      "label": "Trace element blend",
+      "label_fa": "مخلوط ریزمغذی‌ها",
+      "base_template": null,
+      "manual_only": false
+    },
+    "npk": {
+      "id": "npk",
+      "label": "Soluble NPK blend",
+      "label_fa": "کود کامل NPK",
+      "base_template": null,
+      "manual_only": false
+    },
+    "acidifying_pk": {
+      "id": "acidifying_pk",
+      "label": "Acidifying PK",
+      "label_fa": "فسفات پتاسیم اسیدی",
+      "base_template": null,
+      "manual_only": false
+    },
+    "potassium_silicate": {
+      "id": "potassium_silicate",
+      "label": "Potassium silicate",
+      "label_fa": "سیلیکات پتاسیم",
+      "base_template": null,
+      "manual_only": true
+    },
+    "potassium_carbonate": {
+      "id": "potassium_carbonate",
+      "label": "Potassium carbonate",
+      "label_fa": "کربنات پتاسیم",
+      "base_template": "Kaliumcarbonat K2CO3 100%rein",
+      "manual_only": false
+    },
+    "potassium_bicarbonate": {
+      "id": "potassium_bicarbonate",
+      "label": "Potassium bicarbonate",
+      "label_fa": "بی‌کربنات پتاسیم",
+      "base_template": "KHCO3",
+      "manual_only": false
+    },
+    "potassium_hydroxide": {
+      "id": "potassium_hydroxide",
+      "label": "Potassium hydroxide",
+      "label_fa": "هیدروکسید پتاسیم",
+      "base_template": null,
+      "manual_only": true
+    },
+    "nitric_acid": {
+      "id": "nitric_acid",
+      "label": "Nitric acid",
+      "label_fa": "اسید نیتریک",
+      "base_template": null,
+      "manual_only": true
+    },
+    "phosphoric_acid": {
+      "id": "phosphoric_acid",
+      "label": "Phosphoric acid",
+      "label_fa": "اسید فسفریک",
+      "base_template": null,
+      "manual_only": true
+    },
+    "sulfuric_acid": {
+      "id": "sulfuric_acid",
+      "label": "Sulfuric acid",
+      "label_fa": "اسید سولفوریک",
+      "base_template": null,
+      "manual_only": true
+    },
+    "citric_acid": {
+      "id": "citric_acid",
+      "label": "Citric acid",
+      "label_fa": "اسید سیتریک",
+      "base_template": null,
+      "manual_only": true
+    },
+    "urea_sulfuric": {
+      "id": "urea_sulfuric",
+      "label": "Urea-sulfuric acid",
+      "label_fa": "اوره‌سولفوریک",
+      "base_template": null,
+      "manual_only": true
+    },
+    "other": {
+      "id": "other",
+      "label": "Other / no brand",
+      "label_fa": "سایر / بدون برند",
+      "base_template": null,
+      "manual_only": false
+    }
+  },
+  "material_family_templates": {
+    "KNO₃": "potassium_nitrate",
+    "K+S soluNOP NK 13.5 (+46)": "potassium_nitrate",
+    "Kaliumnitrat Multi-K RECI 13,5 - 0 - 46,5": "potassium_nitrate",
+    "Yara Tera KRISTA K PLUS": "potassium_nitrate",
+    "Ca(NO₃)₂·4H₂O": "calcium_nitrate",
+    "5Ca(NO3)2·NH4NO3·10H2O": "calcium_ammonium_nitrate",
+    "Haifa Cal GG Calciumnitrat 15,5% N, 26,5% CaO": "calcium_ammonium_nitrate",
+    "Yara Tera CALCINIT": "calcium_ammonium_nitrate",
+    "Mg(NO₃)₂·6H₂O": "magnesium_nitrate",
+    "Haifa MAG Magnesiumnitrat 11-0-0+16MgO": "magnesium_nitrate",
+    "Yara Tera KRISTA MAG": "magnesium_nitrate",
+    "MgSO₄·7H₂O": "magnesium_sulfate",
+    "K+S EPSO Top Bittersalz 16-39": "magnesium_sulfate",
+    "K₂SO₄": "potassium_sulfate",
+    "Haifa SOP Bio Kaliumsulfat wasserlöslich 0-0-52": "potassium_sulfate",
+    "K+S soluSOP 52 Kaliumsulfat 52 (+54)": "potassium_sulfate",
+    "Yara Tera KRISTA SOP": "potassium_sulfate",
+    "NH₄H₂PO₄": "map",
+    "Haifa MAP Monoammoniumphosphat MAP 12-61-0": "map",
+    "K+S soluMAP NP 12+61": "map",
+    "Yara Tera KRISTA MAP": "map",
+    "KH₂PO₄": "mkp",
+    "Haifa Monokaliumphosphat MKP": "mkp",
+    "K+S soluMKP PK 51,5-34": "mkp",
+    "(NH₄)₂HPO₄": "dap",
+    "K₂HPO₄": "dipotassium_phosphate",
+    "(NH₄)₂SO₄": "ammonium_sulfate",
+    "NH₄NO₃": "ammonium_nitrate",
+    "NH4Cl": "ammonium_chloride",
+    "CO(NH₂)₂": "urea",
+    "CO(NH2)2·H3PO4": "urea_phosphate",
+    "KCl": "potassium_chloride",
+    "K+S soluMOP Kaliumchlorid 60": "potassium_chloride",
+    "CaCl₂·2H₂O": "calcium_chloride",
+    "CaCl2·6H2O": "calcium_chloride",
+    "H₃BO₃": "boron_acid",
+    "Na2B4O7·10H2O (theoretical)": "borax",
+    "Na₂MoO₄·2H₂O": "molybdate_sodium",
+    "Phygenera Natriummolybdat-Dihydrat 39.65%": "molybdate_sodium",
+    "K2MoO4": "molybdate_potassium",
+    "FeSO4·7H2O": "iron_sulfate",
+    "Biolchim Eisenchelat Fe EDTA 13%": "iron_edta",
+    "Compo Fetrilon 13": "iron_edta",
+    "Biolchim Eisenchelat Fe EDDHA 6%": "iron_eddha",
+    "Haifa Micro Top Iron S Fe-DTPA 11%": "iron_dtpa",
+    "CuSO₄·5H₂O": "copper_sulfate",
+    "Cu(NO3)2·6H2O": "copper_nitrate",
+    "Biolchim Kupferchelat Cu EDTA 15%": "copper_edta",
+    "Phygenera Cu-EDTA 15%": "copper_edta",
+    "MnSO₄·H₂O": "manganese_sulfate",
+    "Mn(NO3)2": "manganese_nitrate",
+    "Biolchim Manganchelat Mn EDTA 13%": "manganese_edta",
+    "Phygenera Mn-EDTA 13%": "manganese_edta",
+    "ZnSO₄·7H₂O": "zinc_sulfate",
+    "ZnSO4·H2O": "zinc_sulfate",
+    "Zn(NO3)2·6H2O": "zinc_nitrate",
+    "Biolchim Zinkchelat Zn EDTA 15%": "zinc_edta",
+    "Phygenera Zn-EDTA 14.5%": "zinc_edta",
+    "Green House Feeding Ca-EDTA": "calcium_edta",
+    "Compo Fetrilon Combi 1": "trace_mix",
+    "Yara Tera TENSO COCKTAIL": "trace_mix",
+    "Agroland Syntho 10-52-10 (IR; mineral assay only)": "npk",
+    "Agroland Syntho 12-12-36 (IR; mineral assay only)": "npk",
+    "Haifa Poly-Feed 20-20-20+ME (documented grade)": "npk",
+    "ICL Solinure Red 12-12-36+TE (2902.03.25)": "npk",
+    "Kimia Kood Pars 20-20-20 EDTA (IR)": "npk",
+    "Perinova NPK 10-52-10+TE (IR 57912)": "npk",
+    "Perinova NPK 12-12-36+TE (IR 60369)": "npk",
+    "Perinova NPK 20-20-20+TE (IR 06320)": "npk",
+    "YaraTera KRISTALON YELLOW 13-40-13 (UK)": "npk",
+    "ICL Nova PeKacid 0-60-20": "acidifying_pk",
+    "AgSil 16H potassium silicate (declared total SiO2)": "potassium_silicate",
+    "Kaliumcarbonat K2CO3 100%rein": "potassium_carbonate",
+    "KHCO3": "potassium_bicarbonate",
+    "Potassium hydroxide 45% (Sigma 417661)": "potassium_hydroxide",
+    "Salpetersäure 38%": "nitric_acid",
+    "Salpetersäure 5%": "nitric_acid",
+    "Phosphorsäure 15%": "phosphoric_acid",
+    "Schwefelsäure 20%": "sulfuric_acid"
+  },
+  "chemical_catalogue_ids": {
+    "Phygenera Cu-EDTA 15%": "fert-0001",
+    "Phygenera Mn-EDTA 13%": "fert-0002",
+    "Phygenera Zn-EDTA 14.5%": "fert-0003",
+    "Phygenera Natriummolybdat-Dihydrat 39.65%": "fert-0004",
+    "Biolchim Eisenchelat Fe EDDHA 6%": "fert-0005",
+    "Biolchim Eisenchelat Fe EDTA 13%": "fert-0006",
+    "Biolchim Kupferchelat Cu EDTA 15%": "fert-0007",
+    "Biolchim Manganchelat Mn EDTA 13%": "fert-0008",
+    "Biolchim Zinkchelat Zn EDTA 15%": "fert-0009",
+    "Compo Fetrilon 13": "fert-0010",
+    "Compo Fetrilon Combi 1": "fert-0011",
+    "Green House Feeding Ca-EDTA": "fert-0012",
+    "Haifa Cal GG Calciumnitrat 15,5% N, 26,5% CaO": "fert-0013",
+    "Haifa MAG Magnesiumnitrat 11-0-0+16MgO": "fert-0014",
+    "Haifa MAP Monoammoniumphosphat MAP 12-61-0": "fert-0015",
+    "Haifa Monokaliumphosphat MKP": "fert-0016",
+    "Haifa SOP Bio Kaliumsulfat wasserlöslich 0-0-52": "fert-0017",
+    "K+S EPSO Top Bittersalz 16-39": "fert-0018",
+    "K+S soluMAP NP 12+61": "fert-0019",
+    "K+S soluMKP PK 51,5-34": "fert-0020",
+    "K+S soluMOP Kaliumchlorid 60": "fert-0021",
+    "K+S soluNOP NK 13.5 (+46)": "fert-0022",
+    "K+S soluSOP 52 Kaliumsulfat 52 (+54)": "fert-0023",
+    "Kaliumcarbonat K2CO3 100%rein": "fert-0024",
+    "Kaliumnitrat Multi-K RECI 13,5 - 0 - 46,5": "fert-0025",
+    "Phosphorsäure 15%": "fert-0026",
+    "Salpetersäure 38%": "fert-0027",
+    "Salpetersäure 5%": "fert-0028",
+    "Schwefelsäure 20%": "fert-0029",
+    "Yara Tera CALCINIT": "fert-0030",
+    "Yara Tera KRISTA K PLUS": "fert-0031",
+    "Yara Tera KRISTA MAG": "fert-0032",
+    "Yara Tera KRISTA MAP": "fert-0033",
+    "Yara Tera KRISTA SOP": "fert-0034",
+    "Yara Tera TENSO COCKTAIL": "fert-0035",
+    "KNO₃": "fert-0036",
+    "Ca(NO₃)₂·4H₂O": "fert-0037",
+    "CaCl₂·2H₂O": "fert-0038",
+    "KH₂PO₄": "fert-0039",
+    "K₂SO₄": "fert-0040",
+    "MgSO₄·7H₂O": "fert-0041",
+    "Mg(NO₃)₂·6H₂O": "fert-0042",
+    "(NH₄)₂SO₄": "fert-0043",
+    "NH₄H₂PO₄": "fert-0044",
+    "CO(NH₂)₂": "fert-0045",
+    "H₃BO₃": "fert-0046",
+    "Na₂MoO₄·2H₂O": "fert-0047",
+    "ZnSO₄·7H₂O": "fert-0048",
+    "MnSO₄·H₂O": "fert-0049",
+    "CuSO₄·5H₂O": "fert-0050",
+    "K₂HPO₄": "fert-0051",
+    "NH₄NO₃": "fert-0052",
+    "(NH₄)₂HPO₄": "fert-0053",
+    "KCl": "fert-0054",
+    "FeSO4·7H2O": "fert-0055",
+    "ZnSO4·H2O": "fert-0056",
+    "5Ca(NO3)2·NH4NO3·10H2O": "fert-0057",
+    "K2MoO4": "fert-0058",
+    "CaCl2·6H2O": "fert-0059",
+    "NH4Cl": "fert-0060",
+    "CO(NH2)2·H3PO4": "fert-0061",
+    "Cu(NO3)2·6H2O": "fert-0062",
+    "Zn(NO3)2·6H2O": "fert-0063",
+    "Mn(NO3)2": "fert-0064",
+    "KHCO3": "fert-0065",
+    "Haifa Micro Top Iron S Fe-DTPA 11%": "fert-0066",
+    "Na2B4O7·10H2O (theoretical)": "fert-0067",
+    "Potassium hydroxide 45% (Sigma 417661)": "fert-0068",
+    "Haifa Poly-Feed 20-20-20+ME (documented grade)": "fert-0069",
+    "YaraTera KRISTALON YELLOW 13-40-13 (UK)": "fert-0070",
+    "ICL Solinure Red 12-12-36+TE (2902.03.25)": "fert-0071",
+    "ICL Nova PeKacid 0-60-20": "fert-0072",
+    "AgSil 16H potassium silicate (declared total SiO2)": "fert-0073",
+    "Kimia Kood Pars 20-20-20 EDTA (IR)": "fert-0074",
+    "Agroland Syntho 10-52-10 (IR; mineral assay only)": "fert-0075",
+    "Agroland Syntho 12-12-36 (IR; mineral assay only)": "fert-0076",
+    "Perinova NPK 20-20-20+TE (IR 06320)": "fert-0077",
+    "Perinova NPK 10-52-10+TE (IR 57912)": "fert-0078",
+    "Perinova NPK 12-12-36+TE (IR 60369)": "fert-0079"
+  }
+}

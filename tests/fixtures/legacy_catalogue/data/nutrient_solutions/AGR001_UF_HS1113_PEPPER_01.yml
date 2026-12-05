@@ -1,0 +1,18 @@
+{
+  "name": "bell pepper | composted pine bark | transplant to first flower | University of Florida IFAS",
+  "source": "University of Florida IFAS; Growing Bell Peppers in Soilless Culture; 2; https://edis.ifas.ufl.edu/publication/HS368/pdf",
+  "targets_mg_per_l": {
+    "N_total": 80,
+    "P": 50,
+    "K": 120,
+    "Ca": 150,
+    "Mg": 40,
+    "S": 50,
+    "Fe": 2.8,
+    "Cu": 0.2,
+    "Mn": 0.8,
+    "Zn": 0.3,
+    "B": 0.7,
+    "Mo": 0.05
+  }
+}

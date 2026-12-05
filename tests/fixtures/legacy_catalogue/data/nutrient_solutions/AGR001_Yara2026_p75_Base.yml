@@ -1,0 +1,20 @@
+{
+  "name": "Anthurium scherzerianum | Organic substrate (drain system) | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 75, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 63,
+    "N_NH4": 11,
+    "N_total": 74,
+    "P": 22,
+    "K": 117,
+    "Ca": 40,
+    "Mg": 17,
+    "S": 32,
+    "Fe": 0.84,
+    "Mn": 0,
+    "Zn": 0.196,
+    "B": 0.216,
+    "Cu": 0.032,
+    "Mo": 0.048
+  }
+}

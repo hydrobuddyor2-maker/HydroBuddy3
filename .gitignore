@@ -1,0 +1,27 @@
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+.env
+.env.*
+.DS_Store
+/user/
+/logs/
+/solutions/
+/_repomix/
+/_docs_backup/
+
+# Local recipe schedules
+/recipes/[a][t][h][e][n][a]_blended_*.yml
+/recipes/[a][t][h][e][n][a]_pro_*.yml
+
+/recipes/imports/

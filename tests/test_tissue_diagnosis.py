@@ -1,0 +1,99 @@
+import pytest
+
+from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
+
+
+def test_contextual_thresholds_and_missing_values(api_client):
+    bank = api_client.get("/plant-tissue/diagnosis-references")
+    assert bank.status_code == 200
+    assert len(bank.json()["references"]) == 19
+    payload = {
+        "reference_id": "cucumber_flower",
+        "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
+        "sample_matches_reference": True,
+        "possible_spray_contamination": False,
+    }
+    response = api_client.post("/plant-tissue/diagnose", json=payload)
+    assert response.status_code == 200, response.text
+    results = {row["element"]: row["status"] for row in response.json()["rows"]}
+    assert results["N"] == "deficient"
+    assert results["P"] == "sufficient"
+    assert results["B"] == "toxicity"
+    assert results["Na"] == "above"
+    assert results["Fe"] == "methodReview"
+    assert results["Si"] == "noReference"
+    assert results["K"] == "unknownValue"
+    assert (
+        api_client.post("/plant-tissue/diagnose", json={**payload, "sample_matches_reference": False}).status_code
+        == 422
+    )
+
+
+def test_no_false_toxicity_and_spray_interference():
+    payload = DiagnosisRequest(
+        reference_id="pepper_veg",
+        composition={"B": 101.0, "N": 6.0},
+        sample_matches_reference=True,
+        possible_spray_contamination=False,
+    )
+    out = diagnose(payload)
+    assert {row["element"]: row["status"] for row in out["rows"]}["B"] == "excess"
+    result = diagnose(payload.model_copy(update={"possible_spray_contamination": True}))
+    assert {row["element"]: row["status"] for row in result["rows"]}["B"] == "contamination"
+
+
+def test_all_reference_ranges_ordered():
+    for ref in references()["references"]:
+        for rule in ref["rules"].values():
+            assert rule[1] <= rule[2]
+            if rule[0] is not None:
+                assert rule[0] <= rule[1]
+            if rule[3] is not None:
+                assert rule[3] >= rule[2]
+            if len(rule) == 5:
+                assert rule[4] >= rule[2]
+
+
+@pytest.mark.parametrize("value,status", [(4.7, "sufficient"), (4.6, "below"), (6.5, "above")])
+def test_spain_flowering_sufficiency_not_toxicity(value, status):
+    payload = DiagnosisRequest(
+        reference_id="spain_fl",
+        composition={"N": value},
+        sample_matches_reference=True,
+        possible_spray_contamination=False,
+    )
+    assert diagnose(payload)["rows"][0]["status"] == status
+
+
+@pytest.mark.parametrize(
+    "reference_id, nitrogen, expected",
+    [
+        ("fao_tomato", 2.5, "below"),
+        ("fao_eggplant", 4.5, "sufficient"),
+        ("fao_zucchini", 6.5, "above"),
+        ("fao_lettuce", 4.5, "sufficient"),
+        ("uf_blueberry_highbush", 1.6, "deficient"),
+        ("uf_blueberry_highbush", 2.6, "excess"),
+    ],
+)
+def test_expanded_crop_reference(reference_id, nitrogen, expected):
+    result = diagnose(
+        DiagnosisRequest(
+            reference_id=reference_id,
+            composition={"N": nitrogen},
+            sample_matches_reference=True,
+            possible_spray_contamination=False,
+        )
+    )
+    row = next(item for item in result["rows"] if item["element"] == "N")
+    assert row["status"] == expected
+    assert result["field_use_approved"] is False
+
+
+def test_fao_bank_uses_only_published_optimal_ranges():
+    refs = [ref for ref in references()["references"] if ref["id"].startswith("fao_")]
+    assert len(refs) == 10
+    for ref in refs:
+        assert len(ref["rules"]) == 10
+        assert ref["reference_tables"] == [13, 14]
+        assert all(rule[0] is None and rule[3] is None for rule in ref["rules"].values())

@@ -1,0 +1,1314 @@
+{
+  "change": "AGR-001",
+  "baseline": "4d3b787357f886c65d9f2a8cf3bb26b9509450d8",
+  "source_repo": "luxynohome-commits/agrinest2",
+  "source_sha": "74ea5fe794bfa1595cf661dc75c3917427201153",
+  "formulas": {
+    "AGR001_Yara2026_p42_Base.yml": {
+      "name": "Cucumber | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 42, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 224,
+        "N_NH4": 18,
+        "N_total": 242,
+        "P": 39,
+        "K": 313,
+        "Ca": 160,
+        "Mg": 33,
+        "S": 44,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.27,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p43_Base.yml": {
+      "name": "Cucumber | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 43, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 235,
+        "N_NH4": 14,
+        "N_total": 249,
+        "P": 39,
+        "K": 313,
+        "Ca": 180,
+        "Mg": 36,
+        "S": 48,
+        "Fe": 1.68,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.27,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p44_Base.yml": {
+      "name": "Cucumber | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 44, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 111,
+        "N_NH4": 13,
+        "N_total": 124,
+        "P": 16,
+        "K": 137,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p45_Base.yml": {
+      "name": "Eggplant | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 45, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 217,
+        "N_NH4": 21,
+        "N_total": 238,
+        "P": 39,
+        "K": 264,
+        "Ca": 130,
+        "Mg": 61,
+        "S": 48,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.378,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p46_Base.yml": {
+      "name": "Eggplant | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 46, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 217,
+        "N_NH4": 10,
+        "N_total": 227,
+        "P": 39,
+        "K": 235,
+        "Ca": 150,
+        "Mg": 67,
+        "S": 48,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.378,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p47_Base.yml": {
+      "name": "Eggplant | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 47, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 111,
+        "N_NH4": 13,
+        "N_total": 124,
+        "P": 16,
+        "K": 137,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p48_Base.yml": {
+      "name": "Melon | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 48, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 224,
+        "N_NH4": 18,
+        "N_total": 242,
+        "P": 39,
+        "K": 313,
+        "Ca": 160,
+        "Mg": 34,
+        "S": 45,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.27,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p49_Base.yml": {
+      "name": "Melon | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 49, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 228,
+        "N_NH4": 14,
+        "N_total": 242,
+        "P": 39,
+        "K": 293,
+        "Ca": 190,
+        "Mg": 30,
+        "S": 48,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.27,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p50_Base.yml": {
+      "name": "Melon | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 50, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 102,
+        "N_NH4": 11,
+        "N_total": 113,
+        "P": 16,
+        "K": 156,
+        "Ca": 60,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p51_Base.yml": {
+      "name": "Sweet pepper | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 51, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 224,
+        "N_NH4": 14,
+        "N_total": 238,
+        "P": 39,
+        "K": 264,
+        "Ca": 200,
+        "Mg": 36,
+        "S": 56,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.324,
+        "Cu": 0.064,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p52_Base.yml": {
+      "name": "Sweet pepper | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 52, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 224,
+        "N_NH4": 15,
+        "N_total": 239,
+        "P": 39,
+        "K": 242,
+        "Ca": 210,
+        "Mg": 36,
+        "S": 56,
+        "Fe": 1.68,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.324,
+        "Cu": 0.064,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p53_Base.yml": {
+      "name": "Sweet pepper | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 53, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 118,
+        "N_NH4": 13,
+        "N_total": 131,
+        "P": 16,
+        "K": 156,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p54_Base.yml": {
+      "name": "Tomato | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 54, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 210,
+        "N_NH4": 17,
+        "N_total": 227,
+        "P": 47,
+        "K": 371,
+        "Ca": 216,
+        "Mg": 58,
+        "S": 141,
+        "Fe": 0.84,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.324,
+        "Cu": 0.048,
+        "Mo": 0.048,
+        "Cl": 35
+      }
+    },
+    "AGR001_Yara2026_p55_Base.yml": {
+      "name": "Tomato | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 55, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 207,
+        "N_NH4": 14,
+        "N_total": 221,
+        "P": 47,
+        "K": 364,
+        "Ca": 220,
+        "Mg": 58,
+        "S": 141,
+        "Fe": 1.68,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.324,
+        "Cu": 0.048,
+        "Mo": 0.048,
+        "Cl": 36
+      }
+    },
+    "AGR001_Yara2026_p56_Base.yml": {
+      "name": "Tomato | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 56, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 132,
+        "N_NH4": 13,
+        "N_total": 145,
+        "P": 16,
+        "K": 196,
+        "Ca": 80,
+        "Mg": 36,
+        "S": 48,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p58_Base.yml": {
+      "name": "Blueberry | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 58, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 119,
+        "N_NH4": 14,
+        "N_total": 133,
+        "P": 34,
+        "K": 102,
+        "Ca": 120,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 1.008,
+        "Mn": 0.413,
+        "Zn": 0.26,
+        "B": 0.22,
+        "Cu": 0.064,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p60_Base.yml": {
+      "name": "Strawberry | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 60, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 168,
+        "N_NH4": 14,
+        "N_total": 182,
+        "P": 31,
+        "K": 188,
+        "Ca": 144,
+        "Mg": 36,
+        "S": 48,
+        "Fe": 1.68,
+        "Mn": 0.55,
+        "Zn": 0.458,
+        "B": 0.108,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p61_Base.yml": {
+      "name": "Strawberry | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 61, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 165,
+        "N_NH4": 11,
+        "N_total": 176,
+        "P": 31,
+        "K": 176,
+        "Ca": 150,
+        "Mg": 36,
+        "S": 48,
+        "Fe": 1.68,
+        "Mn": 0.55,
+        "Zn": 0.458,
+        "B": 0.108,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p62_Base.yml": {
+      "name": "Strawberry | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 62, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 102,
+        "N_NH4": 11,
+        "N_total": 113,
+        "P": 16,
+        "K": 117,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019,
+        "Mo": 0
+      }
+    },
+    "AGR001_Yara2026_p65_Base.yml": {
+      "name": "Herbs | Water hydroponic | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 65, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 235,
+        "N_NH4": 18,
+        "N_total": 253,
+        "P": 39,
+        "K": 264,
+        "Ca": 180,
+        "Mg": 73,
+        "S": 80,
+        "Fe": 1.4,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.378,
+        "Cu": 0.064,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p66_Base.yml": {
+      "name": "Herbs | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 66, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 169,
+        "N_NH4": 17,
+        "N_total": 186,
+        "P": 34,
+        "K": 239,
+        "Ca": 132,
+        "Mg": 21,
+        "S": 38,
+        "Fe": 1.12,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p67_Base.yml": {
+      "name": "Lettuce | Water hydroponic | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 67, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 224,
+        "N_NH4": 14,
+        "N_total": 238,
+        "P": 47,
+        "K": 371,
+        "Ca": 180,
+        "Mg": 24,
+        "S": 64,
+        "Fe": 2.24,
+        "Mn": 0.385,
+        "Zn": 0.458,
+        "B": 0.432,
+        "Cu": 0.064,
+        "Mo": 0.096
+      }
+    },
+    "AGR001_Yara2026_p69_Base.yml": {
+      "name": "Microgreens | Water hydroponic | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 69, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 203,
+        "N_NH4": 12,
+        "N_total": 215,
+        "P": 39,
+        "K": 211,
+        "Ca": 170,
+        "Mg": 67,
+        "S": 72,
+        "Fe": 1.96,
+        "Mn": 0.55,
+        "Zn": 0.327,
+        "B": 0.378,
+        "Cu": 0.064,
+        "Mo": 0.096
+      }
+    },
+    "AGR001_Yara2026_p73_Base.yml": {
+      "name": "Alstroemeria | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 73, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 112,
+        "N_NH4": 13,
+        "N_total": 125,
+        "P": 16,
+        "K": 156,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 38,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.065,
+        "B": 0.108,
+        "Cu": 0.019
+      }
+    },
+    "AGR001_Yara2026_p75_Base.yml": {
+      "name": "Anthurium scherzerianum | Organic substrate (drain system) | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 75, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 63,
+        "N_NH4": 11,
+        "N_total": 74,
+        "P": 22,
+        "K": 117,
+        "Ca": 40,
+        "Mg": 17,
+        "S": 32,
+        "Fe": 0.84,
+        "Mn": 0,
+        "Zn": 0.196,
+        "B": 0.216,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p76_Growth.yml": {
+      "name": "Anthurium scherzerianum | Organic substrate | Growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 76, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 153,
+        "N_NH4": 15,
+        "N_total": 168,
+        "P": 31,
+        "K": 215,
+        "Ca": 120,
+        "Mg": 18,
+        "S": 35,
+        "Fe": 0.84,
+        "Mn": 0,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p76_Flowering.yml": {
+      "name": "Anthurium scherzerianum | Organic substrate | Flowering | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 76, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 119,
+        "N_NH4": 14,
+        "N_total": 133,
+        "P": 31,
+        "K": 215,
+        "Ca": 100,
+        "Mg": 18,
+        "S": 56,
+        "Fe": 0.84,
+        "Mn": 0,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p77_Base.yml": {
+      "name": "Carnation | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 77, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 182,
+        "N_NH4": 14,
+        "N_total": 196,
+        "P": 39,
+        "K": 244,
+        "Ca": 150,
+        "Mg": 24,
+        "S": 40,
+        "Fe": 1.4,
+        "Mn": 0.55,
+        "Zn": 0.262,
+        "B": 0.324,
+        "Cu": 0.048,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p78_Base.yml": {
+      "name": "Carnation | Soil | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 78, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 118,
+        "N_NH4": 13,
+        "N_total": 131,
+        "P": 16,
+        "K": 156,
+        "Ca": 80,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.28,
+        "Mn": 0.11,
+        "Zn": 0.131,
+        "B": 0.108,
+        "Cu": 0.019
+      }
+    },
+    "AGR001_Yara2026_p80_Base.yml": {
+      "name": "Gerbera | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 80, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 144,
+        "N_NH4": 21,
+        "N_total": 165,
+        "P": 39,
+        "K": 215,
+        "Ca": 120,
+        "Mg": 24,
+        "S": 40,
+        "Fe": 1.96,
+        "Mn": 0.275,
+        "Zn": 0.262,
+        "B": 0.324,
+        "Cu": 0.048,
+        "Mo": 0.048,
+        "Cl": 36
+      }
+    },
+    "AGR001_Yara2026_p81_Base.yml": {
+      "name": "Gerbera | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 81, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 140,
+        "N_NH4": 11,
+        "N_total": 151,
+        "P": 39,
+        "K": 196,
+        "Ca": 130,
+        "Mg": 31,
+        "S": 48,
+        "Fe": 1.96,
+        "Mn": 0.275,
+        "Zn": 0.262,
+        "B": 0.324,
+        "Cu": 0.048,
+        "Mo": 0.048,
+        "Cl": 18
+      }
+    },
+    "AGR001_Yara2026_p83_Base.yml": {
+      "name": "Rose | Inert | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 83, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 151,
+        "N_NH4": 10,
+        "N_total": 161,
+        "P": 39,
+        "K": 176,
+        "Ca": 136,
+        "Mg": 39,
+        "S": 51,
+        "Fe": 1.96,
+        "Mn": 0.385,
+        "Zn": 0.229,
+        "B": 0.378,
+        "Cu": 0.07,
+        "Mo": 0.096
+      }
+    },
+    "AGR001_Yara2026_p84_Base.yml": {
+      "name": "Rose | Organic substrate | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 84, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 158,
+        "N_NH4": 11,
+        "N_total": 169,
+        "P": 39,
+        "K": 166,
+        "Ca": 150,
+        "Mg": 43,
+        "S": 56,
+        "Fe": 1.96,
+        "Mn": 0.385,
+        "Zn": 0.229,
+        "B": 0.378,
+        "Cu": 0.07,
+        "Mo": 0.096
+      }
+    },
+    "AGR001_Yara2026_p86_Growth.yml": {
+      "name": "Zantedeschia | Organic substrate | Growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 86, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 197,
+        "N_NH4": 20,
+        "N_total": 217,
+        "P": 62,
+        "K": 285,
+        "Ca": 160,
+        "Mg": 24,
+        "S": 42,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p86_Flowering.yml": {
+      "name": "Zantedeschia | Organic substrate | Flowering | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 86, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 126,
+        "N_NH4": 14,
+        "N_total": 140,
+        "P": 47,
+        "K": 254,
+        "Ca": 100,
+        "Mg": 18,
+        "S": 56,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p90_Growth.yml": {
+      "name": "Bedding plants | Organic substrate ebb-flow | Growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 90, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 99,
+        "N_NH4": 11,
+        "N_total": 110,
+        "P": 31,
+        "K": 145,
+        "Ca": 80,
+        "Mg": 12,
+        "S": 22,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p90_Flowering.yml": {
+      "name": "Bedding plants | Organic substrate ebb-flow | Flowering | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 90, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 84,
+        "N_NH4": 8,
+        "N_total": 92,
+        "P": 31,
+        "K": 172,
+        "Ca": 68,
+        "Mg": 12,
+        "S": 38,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p91_Base.yml": {
+      "name": "Poinsettia | Organic substrate ebb-flow | Base | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 91, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 165,
+        "N_NH4": 25,
+        "N_total": 190,
+        "P": 31,
+        "K": 137,
+        "Ca": 150,
+        "Mg": 24,
+        "S": 32,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p92_Growth.yml": {
+      "name": "Flowering plants | Organic substrate ebb-flow | Growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 92, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 197,
+        "N_NH4": 20,
+        "N_total": 217,
+        "P": 62,
+        "K": 285,
+        "Ca": 160,
+        "Mg": 24,
+        "S": 42,
+        "Fe": 1.12,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p92_Flowering.yml": {
+      "name": "Flowering plants | Organic substrate ebb-flow | Flowering | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 92, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 126,
+        "N_NH4": 14,
+        "N_total": 140,
+        "P": 47,
+        "K": 254,
+        "Ca": 100,
+        "Mg": 18,
+        "S": 56,
+        "Fe": 1.12,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p93_Standard.yml": {
+      "name": "Foliage plants | Organic substrate ebb-flow | Standard | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 93, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 169,
+        "N_NH4": 14,
+        "N_total": 183,
+        "P": 31,
+        "K": 235,
+        "Ca": 130,
+        "Mg": 24,
+        "S": 38,
+        "Fe": 1.12,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p93_Heavy_growth.yml": {
+      "name": "Foliage plants | Organic substrate ebb-flow | Heavy growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 93, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 252,
+        "N_NH4": 25,
+        "N_total": 277,
+        "P": 38,
+        "K": 352,
+        "Ca": 200,
+        "Mg": 30,
+        "S": 64,
+        "Fe": 1.12,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p93_Slow_growth.yml": {
+      "name": "Foliage plants | Organic substrate ebb-flow | Slow growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 93, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 119,
+        "N_NH4": 14,
+        "N_total": 133,
+        "P": 31,
+        "K": 215,
+        "Ca": 100,
+        "Mg": 18,
+        "S": 56,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_Yara2026_p94_Growth.yml": {
+      "name": "Orchid Phalaenopsis | Bark | Growth | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 94, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 108,
+        "N_NH4": 7,
+        "N_total": 185,
+        "P": 31,
+        "K": 141,
+        "Ca": 100,
+        "Mg": 36,
+        "S": 55,
+        "Fe": 1.677,
+        "Mn": 0.824,
+        "Zn": 0.262,
+        "B": 0.162,
+        "Cu": 0.032,
+        "Mo": 0.048,
+        "N_UREA": 70
+      }
+    },
+    "AGR001_Yara2026_p94_Flowering.yml": {
+      "name": "Orchid Phalaenopsis | Bark | Flowering | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 94, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+      "targets_mg_per_l": {
+        "N_NO3": 84,
+        "N_NH4": 6,
+        "N_total": 160,
+        "P": 31,
+        "K": 180,
+        "Ca": 68,
+        "Mg": 29,
+        "S": 61,
+        "Fe": 1.677,
+        "Mn": 0.824,
+        "Zn": 0.262,
+        "B": 0.162,
+        "Cu": 0.032,
+        "Mo": 0.048,
+        "N_UREA": 70
+      }
+    },
+    "AGR001_Yara2026_p95_Base_ammonium_option.yml": {
+      "name": "Orchid | Organic substrate | Base (ammonium option) | Yara 2026",
+      "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 95, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf Source note: ammonium-N or urea-N; this profile selects the ammonium option.",
+      "targets_mg_per_l": {
+        "N_NO3": 99,
+        "N_NH4": 11.2,
+        "N_total": 110.2,
+        "P": 31,
+        "K": 145,
+        "Ca": 80,
+        "Mg": 12,
+        "S": 22,
+        "Fe": 0.84,
+        "Mn": 0.275,
+        "Zn": 0.196,
+        "B": 0.108,
+        "Cu": 0.032,
+        "Mo": 0.048
+      }
+    },
+    "AGR001_CORNELL_CEA2013_LETTUCE_DWC_01.yml": {
+      "name": "lettuce | DWC | pond production | Cornell University",
+      "source": "Cornell University; Hydroponic Lettuce Handbook; Appendix; https://cea.cals.cornell.edu/files/2019/06/Cornell-CEA-Lettuce-Handbook-.pdf",
+      "targets_mg_per_l": {
+        "N_total": 125,
+        "P": 31,
+        "K": 215,
+        "Ca": 84,
+        "Mg": 24,
+        "S": 35,
+        "Fe": 0.94,
+        "Mn": 0.14,
+        "Zn": 0.13,
+        "Cu": 0.03,
+        "B": 0.16,
+        "Mo": 0.03
+      }
+    },
+    "AGR001_UF_HS1113_PEPPER_01.yml": {
+      "name": "bell pepper | composted pine bark | transplant to first flower | University of Florida IFAS",
+      "source": "University of Florida IFAS; Growing Bell Peppers in Soilless Culture; 2; https://edis.ifas.ufl.edu/publication/HS368/pdf",
+      "targets_mg_per_l": {
+        "N_total": 80,
+        "P": 50,
+        "K": 120,
+        "Ca": 150,
+        "Mg": 40,
+        "S": 50,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS1113_PEPPER_02.yml": {
+      "name": "bell pepper | composted pine bark | after first flower | University of Florida IFAS",
+      "source": "University of Florida IFAS; Growing Bell Peppers in Soilless Culture; 2; https://edis.ifas.ufl.edu/publication/HS368/pdf",
+      "targets_mg_per_l": {
+        "N_total": 130,
+        "P": 50,
+        "K": 200,
+        "Ca": 150,
+        "Mg": 50,
+        "S": 60,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS787_CUCUMBER_01.yml": {
+      "name": "cucumber | aqueous | seeding to first fruit | UF/IFAS",
+      "source": "University of Florida IFAS; Fertilizer Management for Greenhouse Vegetables, Vol 3; Table 4; https://edis.ifas.ufl.edu/publication/CV265/pdf",
+      "targets_mg_per_l": {
+        "N_total": 133,
+        "P": 62,
+        "K": 150,
+        "Ca": 130,
+        "Mg": 50,
+        "S": 70,
+        "Fe": 2.5,
+        "B": 0.44,
+        "Cu": 0.05,
+        "Mn": 0.62,
+        "Zn": 0.09,
+        "Mo": 0.03
+      }
+    },
+    "AGR001_UF_HS787_CUCUMBER_02.yml": {
+      "name": "cucumber | aqueous | first fruit to end | UF/IFAS",
+      "source": "University of Florida IFAS; Fertilizer Management for Greenhouse Vegetables, Vol 3; Table 4; https://edis.ifas.ufl.edu/publication/CV265/pdf",
+      "targets_mg_per_l": {
+        "N_total": 240,
+        "P": 62,
+        "K": 150,
+        "Ca": 260,
+        "Mg": 50,
+        "S": 70,
+        "Fe": 2.5,
+        "B": 0.44,
+        "Cu": 0.05,
+        "Mn": 0.62,
+        "Zn": 0.09,
+        "Mo": 0.03
+      }
+    },
+    "AGR001_UF_HS787_LEAFY_01.yml": {
+      "name": "general hydroponic | aqueous | leafy vegetables | UF/IFAS",
+      "source": "University of Florida IFAS; Fertilizer Management for Greenhouse Vegetables, Vol 3; Table 5; https://edis.ifas.ufl.edu/publication/CV265/pdf",
+      "targets_mg_per_l": {
+        "N_total": 200,
+        "P": 62,
+        "K": 150,
+        "Ca": 210,
+        "Mg": 50,
+        "S": 70,
+        "Fe": 2.5,
+        "B": 0.44,
+        "Cu": 0.05,
+        "Mn": 0.62,
+        "Zn": 0.09,
+        "Mo": 0.03
+      }
+    },
+    "AGR001_UF_HS796_TOMATO_01.yml": {
+      "name": "tomato | perlite rockwool nft | transplant to 1st cluster | UF/IFAS",
+      "source": "University of Florida IFAS; Nutrient Solution Formulation for Hydroponic Tomatoes in Florida; Table 1, page 4; https://edis.ifas.ufl.edu/publication/CV216/pdf",
+      "targets_mg_per_l": {
+        "N_total": 70,
+        "P": 50,
+        "K": 120,
+        "Ca": 150,
+        "Mg": 40,
+        "S": 50,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS796_TOMATO_02.yml": {
+      "name": "tomato | perlite rockwool nft | 1st to 2nd cluster | UF/IFAS",
+      "source": "University of Florida IFAS; Nutrient Solution Formulation for Hydroponic Tomatoes in Florida; Table 1, page 4; https://edis.ifas.ufl.edu/publication/CV216/pdf",
+      "targets_mg_per_l": {
+        "N_total": 80,
+        "P": 50,
+        "K": 120,
+        "Ca": 150,
+        "Mg": 40,
+        "S": 50,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS796_TOMATO_03.yml": {
+      "name": "tomato | perlite rockwool nft | 2nd to 3rd cluster | UF/IFAS",
+      "source": "University of Florida IFAS; Nutrient Solution Formulation for Hydroponic Tomatoes in Florida; Table 1, page 4; https://edis.ifas.ufl.edu/publication/CV216/pdf",
+      "targets_mg_per_l": {
+        "N_total": 100,
+        "P": 50,
+        "K": 150,
+        "Ca": 150,
+        "Mg": 40,
+        "S": 50,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS796_TOMATO_04.yml": {
+      "name": "tomato | perlite rockwool nft | 3rd to 5th cluster | UF/IFAS",
+      "source": "University of Florida IFAS; Nutrient Solution Formulation for Hydroponic Tomatoes in Florida; Table 1, page 4; https://edis.ifas.ufl.edu/publication/CV216/pdf",
+      "targets_mg_per_l": {
+        "N_total": 120,
+        "P": 50,
+        "K": 150,
+        "Ca": 150,
+        "Mg": 50,
+        "S": 60,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    },
+    "AGR001_UF_HS796_TOMATO_05.yml": {
+      "name": "tomato | perlite rockwool nft | 5th cluster to end | UF/IFAS",
+      "source": "University of Florida IFAS; Nutrient Solution Formulation for Hydroponic Tomatoes in Florida; Table 1, page 4; https://edis.ifas.ufl.edu/publication/CV216/pdf",
+      "targets_mg_per_l": {
+        "N_total": 150,
+        "P": 50,
+        "K": 200,
+        "Ca": 150,
+        "Mg": 50,
+        "S": 60,
+        "Fe": 2.8,
+        "Cu": 0.2,
+        "Mn": 0.8,
+        "Zn": 0.3,
+        "B": 0.7,
+        "Mo": 0.05
+      }
+    }
+  },
+  "fertilizers": [
+    {
+      "name": "NaNO3",
+      "elemental_percent": {
+        "Na": 27.048770133094635,
+        "NO3-N": 16.480031558379192
+      },
+      "stored": {
+        "Düngername": "NaNO3",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (NaNO3); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "Na2O": 0.3646087268,
+        "NO3": 0.1648003156
+      }
+    },
+    {
+      "name": "FeSO4·7H2O",
+      "elemental_percent": {
+        "Fe": 20.087695949008292,
+        "S": 11.532125205930807
+      },
+      "stored": {
+        "Düngername": "FeSO4·7H2O",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (FeSO4·7H2O); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "Fe": 0.2008769595,
+        "SO4": 0.3454875817
+      }
+    },
+    {
+      "name": "ZnSO4·H2O",
+      "elemental_percent": {
+        "Zn": 36.43,
+        "S": 17.86
+      },
+      "stored": {
+        "Düngername": "ZnSO4·H2O",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (ZnSO4·H2O); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "Zn": 0.3643,
+        "SO4": 0.5350625405
+      }
+    },
+    {
+      "name": "Ca(H2PO4)2·H2O",
+      "elemental_percent": {
+        "Ca": 15.899919831523533,
+        "P": 24.576093252192724
+      },
+      "stored": {
+        "Düngername": "Ca(H2PO4)2·H2O",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (Ca(H2PO4)2·H2O); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "CaO": 0.2224727193,
+        "P2O5": 0.5631284422
+      }
+    },
+    {
+      "name": "5Ca(NO3)2·NH4NO3·10H2O",
+      "elemental_percent": {
+        "Ca": 18.544019016674497,
+        "NO3-N": 14.257925159785426,
+        "NH4-N": 1.2961750145259479
+      },
+      "stored": {
+        "Düngername": "5Ca(NO3)2·NH4NO3·10H2O",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (5Ca(NO3)2·NH4NO3·10H2O); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "CaO": 0.2594691282,
+        "NO3": 0.1425792516,
+        "NH4": 0.0129617501
+      }
+    },
+    {
+      "name": "K2MoO4",
+      "elemental_percent": {
+        "K": 32.8360402548725,
+        "Mo": 40.2909853172007
+      },
+      "stored": {
+        "Düngername": "K2MoO4",
+        "Liquid": 0,
+        "Gewicht": 1,
+        "Information": "AGR-001 AgrinesRO pure compound theoretical assay (K2MoO4); verify actual purity/label; source preserved science-tools/fertilizers.json; not commercial COA.",
+        "K2O": 0.3955445183,
+        "Mo": 0.4029098532
+      }
+    }
+  ],
+  "duplicate_or_unverified_fertilizers": [
+    [
+      "KNO3",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "Ca(NO3)2·4H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "KH2PO4",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "NH4H2PO4",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "K2SO4",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "MgSO4·7H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "Mg(NO3)2·6H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "(NH4)2SO4",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "KCl",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "CaCl2·2H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "H3BO3",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "MnSO4·H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "ZnSO4·7H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "CuSO4·5H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "Na2MoO4·2H2O",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "15.5% N / 19% Ca",
+      "generic label without verified commercial product identity"
+    ],
+    [
+      "Fe-DTPA",
+      "generic label without verified commercial product identity"
+    ],
+    [
+      "NH4NO3",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "(NH4)2HPO4",
+      "same chemical formula already in shipped catalogue"
+    ],
+    [
+      "K2HPO4",
+      "same chemical formula already in shipped catalogue"
+    ]
+  ],
+  "scope_exclusions": [
+    "GH-V4 original PDF not verified; retained in reference",
+    "GH-V5 p68 lettuce Soil table is root-zone only, not fertigation",
+    "rates per hectare/acre, tissue, EC-only, ranges without point targets, legacy unclear sources not silently converted",
+    "UF/IFAS HS1113, HS796 and HS787 and Cornell 2013 added from checked source tables; other university variants retained for verification",
+    "Legacy DBF NaNO3 falsely declares Fe 7%; no blind import; test rows and low-solubility/acid materials not imported without review"
+  ],
+  "solver_note": "Existing solver unchanged; sulfur and N form defaults and zero targets are limitations; these are selectable published targets, not automatic farm approval."
+}

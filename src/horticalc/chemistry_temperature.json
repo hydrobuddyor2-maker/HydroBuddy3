@@ -1,0 +1,1264 @@
+{
+  "source": "https://github.com/phreeqc-dev/phreeqc3/blob/v3.8.6/database/minteq.v4.dat",
+  "reference_c": 25,
+  "range_c": [
+    5,
+    45
+  ],
+  "method": "Van't Hoff constant reaction enthalpy; transformed to the existing master basis. Zero source enthalpy is a database convention, not proof of invariance. Null means unavailable.",
+  "aqueous": {
+    "H2O": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "H3BO3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "CO3-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Ca+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Cl-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Cu+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Fe+3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "H+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "K+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Mg+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "MoO4-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "NO3-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Na+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "PO4-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "SO4-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Zn+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Citrate-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Edta-4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "OH-": {
+      "delta_h_kj_per_mol": 55.81,
+      "source_delta_h_kj_per_mol": 55.81,
+      "zero_enthalpy_records": []
+    },
+    "ZnOH+": {
+      "delta_h_kj_per_mol": 55.81,
+      "source_delta_h_kj_per_mol": 55.81,
+      "zero_enthalpy_records": []
+    },
+    "Zn(OH)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn(OH)2"
+      ]
+    },
+    "Zn(OH)3-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn(OH)3-"
+      ]
+    },
+    "Zn(OH)4-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn(OH)4-2"
+      ]
+    },
+    "CuOH+": {
+      "delta_h_kj_per_mol": 35.81,
+      "source_delta_h_kj_per_mol": 35.81,
+      "zero_enthalpy_records": []
+    },
+    "Cu(OH)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(OH)2"
+      ]
+    },
+    "Cu(OH)3-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(OH)3-"
+      ]
+    },
+    "Cu(OH)4-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(OH)4-2"
+      ]
+    },
+    "Cu2(OH)2+2": {
+      "delta_h_kj_per_mol": 76.62,
+      "source_delta_h_kj_per_mol": 76.62,
+      "zero_enthalpy_records": []
+    },
+    "FeOH+": {
+      "delta_h_kj_per_mol": 55.81,
+      "source_delta_h_kj_per_mol": 55.81,
+      "zero_enthalpy_records": []
+    },
+    "Fe(OH)2": {
+      "delta_h_kj_per_mol": 119.62,
+      "source_delta_h_kj_per_mol": 119.62,
+      "zero_enthalpy_records": []
+    },
+    "Fe(OH)3-": {
+      "delta_h_kj_per_mol": 126.43,
+      "source_delta_h_kj_per_mol": 126.43,
+      "zero_enthalpy_records": []
+    },
+    "FeOH+2": {
+      "delta_h_kj_per_mol": 41.81,
+      "source_delta_h_kj_per_mol": 41.81,
+      "zero_enthalpy_records": []
+    },
+    "Fe(OH)2+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(OH)2+"
+      ]
+    },
+    "Fe(OH)3": {
+      "delta_h_kj_per_mol": 103.8,
+      "source_delta_h_kj_per_mol": 103.8,
+      "zero_enthalpy_records": []
+    },
+    "Fe(OH)4-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(OH)4-"
+      ]
+    },
+    "Fe2(OH)2+4": {
+      "delta_h_kj_per_mol": 57.62,
+      "source_delta_h_kj_per_mol": 57.62,
+      "zero_enthalpy_records": []
+    },
+    "Fe3(OH)4+5": {
+      "delta_h_kj_per_mol": 65.24,
+      "source_delta_h_kj_per_mol": 65.24,
+      "zero_enthalpy_records": []
+    },
+    "MnOH+": {
+      "delta_h_kj_per_mol": 55.81,
+      "source_delta_h_kj_per_mol": 55.81,
+      "zero_enthalpy_records": []
+    },
+    "Mn(OH)3-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Mn(OH)3-"
+      ]
+    },
+    "Mn(OH)4-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Mn(OH)4-2"
+      ]
+    },
+    "MgOH+": {
+      "delta_h_kj_per_mol": 67.81,
+      "source_delta_h_kj_per_mol": 67.81,
+      "zero_enthalpy_records": []
+    },
+    "CaOH+": {
+      "delta_h_kj_per_mol": 64.11,
+      "source_delta_h_kj_per_mol": 64.11,
+      "zero_enthalpy_records": []
+    },
+    "ZnCl+": {
+      "delta_h_kj_per_mol": 5.4,
+      "source_delta_h_kj_per_mol": 5.4,
+      "zero_enthalpy_records": []
+    },
+    "ZnCl2": {
+      "delta_h_kj_per_mol": 37,
+      "source_delta_h_kj_per_mol": 37,
+      "zero_enthalpy_records": []
+    },
+    "ZnCl3-": {
+      "delta_h_kj_per_mol": 39.999,
+      "source_delta_h_kj_per_mol": 39.999,
+      "zero_enthalpy_records": []
+    },
+    "ZnCl4-2": {
+      "delta_h_kj_per_mol": 45.8566,
+      "source_delta_h_kj_per_mol": 45.8566,
+      "zero_enthalpy_records": []
+    },
+    "ZnOHCl": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "ZnOHCl"
+      ]
+    },
+    "CuCl+": {
+      "delta_h_kj_per_mol": 8.3,
+      "source_delta_h_kj_per_mol": 8.3,
+      "zero_enthalpy_records": []
+    },
+    "CuCl2": {
+      "delta_h_kj_per_mol": 44.183,
+      "source_delta_h_kj_per_mol": 44.183,
+      "zero_enthalpy_records": []
+    },
+    "CuCl3-": {
+      "delta_h_kj_per_mol": 57.279,
+      "source_delta_h_kj_per_mol": 57.279,
+      "zero_enthalpy_records": []
+    },
+    "CuCl4-2": {
+      "delta_h_kj_per_mol": 32.5515,
+      "source_delta_h_kj_per_mol": 32.5515,
+      "zero_enthalpy_records": []
+    },
+    "FeCl+2": {
+      "delta_h_kj_per_mol": 23,
+      "source_delta_h_kj_per_mol": 23,
+      "zero_enthalpy_records": []
+    },
+    "FeCl2+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeCl2+"
+      ]
+    },
+    "FeCl3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeCl3"
+      ]
+    },
+    "MnCl+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnCl+"
+      ]
+    },
+    "MnCl2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnCl2"
+      ]
+    },
+    "MnCl3-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnCl3-"
+      ]
+    },
+    "HSO4-": {
+      "delta_h_kj_per_mol": 22,
+      "source_delta_h_kj_per_mol": 22,
+      "zero_enthalpy_records": []
+    },
+    "NH4SO4-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "NH4SO4-"
+      ]
+    },
+    "ZnSO4": {
+      "delta_h_kj_per_mol": 6.2,
+      "source_delta_h_kj_per_mol": 6.2,
+      "zero_enthalpy_records": []
+    },
+    "Zn(SO4)2-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn(SO4)2-2"
+      ]
+    },
+    "CuSO4": {
+      "delta_h_kj_per_mol": 8.7,
+      "source_delta_h_kj_per_mol": 8.7,
+      "zero_enthalpy_records": []
+    },
+    "FeSO4": {
+      "delta_h_kj_per_mol": 8,
+      "source_delta_h_kj_per_mol": 8,
+      "zero_enthalpy_records": []
+    },
+    "FeSO4+": {
+      "delta_h_kj_per_mol": 25,
+      "source_delta_h_kj_per_mol": 25,
+      "zero_enthalpy_records": []
+    },
+    "Fe(SO4)2-": {
+      "delta_h_kj_per_mol": 19.2,
+      "source_delta_h_kj_per_mol": 19.2,
+      "zero_enthalpy_records": []
+    },
+    "MnSO4": {
+      "delta_h_kj_per_mol": 8.7,
+      "source_delta_h_kj_per_mol": 8.7,
+      "zero_enthalpy_records": []
+    },
+    "MgSO4": {
+      "delta_h_kj_per_mol": 5.8,
+      "source_delta_h_kj_per_mol": 5.8,
+      "zero_enthalpy_records": []
+    },
+    "CaSO4": {
+      "delta_h_kj_per_mol": 7.1,
+      "source_delta_h_kj_per_mol": 7.1,
+      "zero_enthalpy_records": []
+    },
+    "NaSO4-": {
+      "delta_h_kj_per_mol": 1,
+      "source_delta_h_kj_per_mol": 1,
+      "zero_enthalpy_records": []
+    },
+    "KSO4-": {
+      "delta_h_kj_per_mol": 4.1,
+      "source_delta_h_kj_per_mol": 4.1,
+      "zero_enthalpy_records": []
+    },
+    "NH3": {
+      "delta_h_kj_per_mol": 52,
+      "source_delta_h_kj_per_mol": 52,
+      "zero_enthalpy_records": []
+    },
+    "CuNH3+2": {
+      "delta_h_kj_per_mol": -72,
+      "source_delta_h_kj_per_mol": -72,
+      "zero_enthalpy_records": []
+    },
+    "CaNH3+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CaNH3+2"
+      ]
+    },
+    "Ca(NH3)2+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Ca(NH3)2+2"
+      ]
+    },
+    "CuNO3+": {
+      "delta_h_kj_per_mol": -4.1,
+      "source_delta_h_kj_per_mol": -4.1,
+      "zero_enthalpy_records": []
+    },
+    "Cu(NO3)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(NO3)2"
+      ]
+    },
+    "ZnNO3+": {
+      "delta_h_kj_per_mol": -4.6,
+      "source_delta_h_kj_per_mol": -4.6,
+      "zero_enthalpy_records": []
+    },
+    "Zn(NO3)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn(NO3)2"
+      ]
+    },
+    "FeNO3+2": {
+      "delta_h_kj_per_mol": -37,
+      "source_delta_h_kj_per_mol": -37,
+      "zero_enthalpy_records": []
+    },
+    "MnNO3+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnNO3+"
+      ]
+    },
+    "Mn(NO3)2": {
+      "delta_h_kj_per_mol": -1.6569,
+      "source_delta_h_kj_per_mol": -1.6569,
+      "zero_enthalpy_records": []
+    },
+    "CaNO3+": {
+      "delta_h_kj_per_mol": -5.4,
+      "source_delta_h_kj_per_mol": -5.4,
+      "zero_enthalpy_records": []
+    },
+    "HPO4-2": {
+      "delta_h_kj_per_mol": -15,
+      "source_delta_h_kj_per_mol": -15,
+      "zero_enthalpy_records": []
+    },
+    "H2PO4-": {
+      "delta_h_kj_per_mol": -18,
+      "source_delta_h_kj_per_mol": -18,
+      "zero_enthalpy_records": []
+    },
+    "H3PO4": {
+      "delta_h_kj_per_mol": -10.1,
+      "source_delta_h_kj_per_mol": -10.1,
+      "zero_enthalpy_records": []
+    },
+    "FeH2PO4+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeH2PO4+"
+      ]
+    },
+    "FeHPO4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeHPO4"
+      ]
+    },
+    "FeH2PO4+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeH2PO4+2"
+      ]
+    },
+    "FeHPO4+": {
+      "delta_h_kj_per_mol": -30.5432,
+      "source_delta_h_kj_per_mol": -30.5432,
+      "zero_enthalpy_records": []
+    },
+    "MgPO4-": {
+      "delta_h_kj_per_mol": 12.9704,
+      "source_delta_h_kj_per_mol": 12.9704,
+      "zero_enthalpy_records": []
+    },
+    "MgH2PO4+": {
+      "delta_h_kj_per_mol": -4.6861,
+      "source_delta_h_kj_per_mol": -4.6861,
+      "zero_enthalpy_records": []
+    },
+    "MgHPO4": {
+      "delta_h_kj_per_mol": -3,
+      "source_delta_h_kj_per_mol": -3,
+      "zero_enthalpy_records": []
+    },
+    "CaHPO4": {
+      "delta_h_kj_per_mol": -3,
+      "source_delta_h_kj_per_mol": -3,
+      "zero_enthalpy_records": []
+    },
+    "CaPO4-": {
+      "delta_h_kj_per_mol": 12.9704,
+      "source_delta_h_kj_per_mol": 12.9704,
+      "zero_enthalpy_records": []
+    },
+    "CaH2PO4+": {
+      "delta_h_kj_per_mol": -6,
+      "source_delta_h_kj_per_mol": -6,
+      "zero_enthalpy_records": []
+    },
+    "NaHPO4-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "NaHPO4-"
+      ]
+    },
+    "KHPO4-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "KHPO4-"
+      ]
+    },
+    "HCO3-": {
+      "delta_h_kj_per_mol": -14.6,
+      "source_delta_h_kj_per_mol": -14.6,
+      "zero_enthalpy_records": []
+    },
+    "H2CO3": {
+      "delta_h_kj_per_mol": -23.76,
+      "source_delta_h_kj_per_mol": -23.76,
+      "zero_enthalpy_records": []
+    },
+    "ZnCO3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "ZnCO3"
+      ]
+    },
+    "ZnHCO3+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "ZnHCO3+"
+      ]
+    },
+    "CuCO3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CuCO3"
+      ]
+    },
+    "CuHCO3+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CuHCO3+"
+      ]
+    },
+    "Cu(CO3)2-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(CO3)2-2"
+      ]
+    },
+    "FeHCO3+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeHCO3+"
+      ]
+    },
+    "MnHCO3+": {
+      "delta_h_kj_per_mol": -10.6,
+      "source_delta_h_kj_per_mol": -10.6,
+      "zero_enthalpy_records": []
+    },
+    "MgCO3": {
+      "delta_h_kj_per_mol": 12,
+      "source_delta_h_kj_per_mol": 12,
+      "zero_enthalpy_records": []
+    },
+    "MgHCO3+": {
+      "delta_h_kj_per_mol": -10.6,
+      "source_delta_h_kj_per_mol": -10.6,
+      "zero_enthalpy_records": []
+    },
+    "CaHCO3+": {
+      "delta_h_kj_per_mol": 5.4,
+      "source_delta_h_kj_per_mol": 5.4,
+      "zero_enthalpy_records": []
+    },
+    "CaCO3": {
+      "delta_h_kj_per_mol": 16,
+      "source_delta_h_kj_per_mol": 16,
+      "zero_enthalpy_records": []
+    },
+    "NaCO3-": {
+      "delta_h_kj_per_mol": -20.35,
+      "source_delta_h_kj_per_mol": -20.35,
+      "zero_enthalpy_records": []
+    },
+    "NaHCO3": {
+      "delta_h_kj_per_mol": -28.3301,
+      "source_delta_h_kj_per_mol": -28.3301,
+      "zero_enthalpy_records": []
+    },
+    "H2BO3-": {
+      "delta_h_kj_per_mol": 13,
+      "source_delta_h_kj_per_mol": 13,
+      "zero_enthalpy_records": []
+    },
+    "H5(BO3)2-": {
+      "delta_h_kj_per_mol": 8.4,
+      "source_delta_h_kj_per_mol": 8.4,
+      "zero_enthalpy_records": []
+    },
+    "H8(BO3)3-": {
+      "delta_h_kj_per_mol": 29.4,
+      "source_delta_h_kj_per_mol": 29.4,
+      "zero_enthalpy_records": []
+    },
+    "MgH2BO3+": {
+      "delta_h_kj_per_mol": 13,
+      "source_delta_h_kj_per_mol": 13,
+      "zero_enthalpy_records": []
+    },
+    "CaH2BO3+": {
+      "delta_h_kj_per_mol": 17,
+      "source_delta_h_kj_per_mol": 17,
+      "zero_enthalpy_records": []
+    },
+    "NaH2BO3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "NaH2BO3"
+      ]
+    },
+    "HMoO4-": {
+      "delta_h_kj_per_mol": 20,
+      "source_delta_h_kj_per_mol": 20,
+      "zero_enthalpy_records": []
+    },
+    "H2MoO4": {
+      "delta_h_kj_per_mol": -26,
+      "source_delta_h_kj_per_mol": -26,
+      "zero_enthalpy_records": []
+    },
+    "Mo7O24-6": {
+      "delta_h_kj_per_mol": -228,
+      "source_delta_h_kj_per_mol": -228,
+      "zero_enthalpy_records": []
+    },
+    "HMo7O24-5": {
+      "delta_h_kj_per_mol": -218,
+      "source_delta_h_kj_per_mol": -218,
+      "zero_enthalpy_records": []
+    },
+    "H2Mo7O24-4": {
+      "delta_h_kj_per_mol": -215,
+      "source_delta_h_kj_per_mol": -215,
+      "zero_enthalpy_records": []
+    },
+    "H3Mo7O24-3": {
+      "delta_h_kj_per_mol": -217,
+      "source_delta_h_kj_per_mol": -217,
+      "zero_enthalpy_records": []
+    },
+    "H(Citrate)-2": {
+      "delta_h_kj_per_mol": 3.3472,
+      "source_delta_h_kj_per_mol": 3.3472,
+      "zero_enthalpy_records": []
+    },
+    "H2(Citrate)-": {
+      "delta_h_kj_per_mol": 1.297,
+      "source_delta_h_kj_per_mol": 1.297,
+      "zero_enthalpy_records": []
+    },
+    "H3(Citrate)": {
+      "delta_h_kj_per_mol": -2.7614,
+      "source_delta_h_kj_per_mol": -2.7614,
+      "zero_enthalpy_records": []
+    },
+    "Zn(Citrate)-": {
+      "delta_h_kj_per_mol": 8.368,
+      "source_delta_h_kj_per_mol": 8.368,
+      "zero_enthalpy_records": []
+    },
+    "Zn(Citrate)2-4": {
+      "delta_h_kj_per_mol": 25.104,
+      "source_delta_h_kj_per_mol": 25.104,
+      "zero_enthalpy_records": []
+    },
+    "ZnH(Citrate)": {
+      "delta_h_kj_per_mol": 3.3472,
+      "source_delta_h_kj_per_mol": 3.3472,
+      "zero_enthalpy_records": []
+    },
+    "ZnH2(Citrate)+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "ZnH2(Citrate)+"
+      ]
+    },
+    "Cu(Citrate)-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(Citrate)-"
+      ]
+    },
+    "Cu(Citrate)2-4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu(Citrate)2-4"
+      ]
+    },
+    "CuH(Citrate)": {
+      "delta_h_kj_per_mol": 11.7152,
+      "source_delta_h_kj_per_mol": 11.7152,
+      "zero_enthalpy_records": []
+    },
+    "CuH2(Citrate)+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CuH2(Citrate)+"
+      ]
+    },
+    "Cu2(Citrate)2-2": {
+      "delta_h_kj_per_mol": 41.84,
+      "source_delta_h_kj_per_mol": 41.84,
+      "zero_enthalpy_records": []
+    },
+    "Fe(Citrate)-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(Citrate)-"
+      ]
+    },
+    "FeH(Citrate)": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeH(Citrate)"
+      ]
+    },
+    "Fe(Citrate)": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(Citrate)"
+      ]
+    },
+    "FeH(Citrate)+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeH(Citrate)+"
+      ]
+    },
+    "Mn(Citrate)-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Mn(Citrate)-"
+      ]
+    },
+    "MnH(Citrate)": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnH(Citrate)"
+      ]
+    },
+    "Ca(Citrate)-": {
+      "delta_h_kj_per_mol": -8.368,
+      "source_delta_h_kj_per_mol": -8.368,
+      "zero_enthalpy_records": []
+    },
+    "CaH(Citrate)": {
+      "delta_h_kj_per_mol": -0.8368,
+      "source_delta_h_kj_per_mol": -0.8368,
+      "zero_enthalpy_records": []
+    },
+    "CaH2(Citrate)+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CaH2(Citrate)+"
+      ]
+    },
+    "Mg(Citrate)-": {
+      "delta_h_kj_per_mol": 8.368,
+      "source_delta_h_kj_per_mol": 8.368,
+      "zero_enthalpy_records": []
+    },
+    "MgH(Citrate)": {
+      "delta_h_kj_per_mol": 3.3472,
+      "source_delta_h_kj_per_mol": 3.3472,
+      "zero_enthalpy_records": []
+    },
+    "MgH2(Citrate)+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MgH2(Citrate)+"
+      ]
+    },
+    "Na(Citrate)-2": {
+      "delta_h_kj_per_mol": -2.8033,
+      "source_delta_h_kj_per_mol": -2.8033,
+      "zero_enthalpy_records": []
+    },
+    "Na2(Citrate)-": {
+      "delta_h_kj_per_mol": -5.1045,
+      "source_delta_h_kj_per_mol": -5.1045,
+      "zero_enthalpy_records": []
+    },
+    "NaH(Citrate)-": {
+      "delta_h_kj_per_mol": -3.5982,
+      "source_delta_h_kj_per_mol": -3.5982,
+      "zero_enthalpy_records": []
+    },
+    "K(Citrate)-2": {
+      "delta_h_kj_per_mol": 5.4392,
+      "source_delta_h_kj_per_mol": 5.4392,
+      "zero_enthalpy_records": []
+    },
+    "H(Edta)-3": {
+      "delta_h_kj_per_mol": -23.4304,
+      "source_delta_h_kj_per_mol": -23.4304,
+      "zero_enthalpy_records": []
+    },
+    "H2(Edta)-2": {
+      "delta_h_kj_per_mol": -41.0032,
+      "source_delta_h_kj_per_mol": -41.0032,
+      "zero_enthalpy_records": []
+    },
+    "H3(Edta)-": {
+      "delta_h_kj_per_mol": -35.564,
+      "source_delta_h_kj_per_mol": -35.564,
+      "zero_enthalpy_records": []
+    },
+    "H4(Edta)": {
+      "delta_h_kj_per_mol": -34.3088,
+      "source_delta_h_kj_per_mol": -34.3088,
+      "zero_enthalpy_records": []
+    },
+    "H5(Edta)+": {
+      "delta_h_kj_per_mol": -32.2168,
+      "source_delta_h_kj_per_mol": -32.2168,
+      "zero_enthalpy_records": []
+    },
+    "Zn(Edta)-2": {
+      "delta_h_kj_per_mol": -19.2464,
+      "source_delta_h_kj_per_mol": -19.2464,
+      "zero_enthalpy_records": []
+    },
+    "ZnH(Edta)-": {
+      "delta_h_kj_per_mol": -28.4512,
+      "source_delta_h_kj_per_mol": -28.4512,
+      "zero_enthalpy_records": []
+    },
+    "ZnOH(Edta)-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "ZnOH(Edta)-3"
+      ]
+    },
+    "Cu(Edta)-2": {
+      "delta_h_kj_per_mol": -34.7272,
+      "source_delta_h_kj_per_mol": -34.7272,
+      "zero_enthalpy_records": []
+    },
+    "CuH(Edta)-": {
+      "delta_h_kj_per_mol": -43.0952,
+      "source_delta_h_kj_per_mol": -43.0952,
+      "zero_enthalpy_records": []
+    },
+    "CuH2(Edta)": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CuH2(Edta)"
+      ]
+    },
+    "CuOH(Edta)-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CuOH(Edta)-3"
+      ]
+    },
+    "Fe(Edta)-2": {
+      "delta_h_kj_per_mol": -16.736,
+      "source_delta_h_kj_per_mol": -16.736,
+      "zero_enthalpy_records": []
+    },
+    "FeH(Edta)-": {
+      "delta_h_kj_per_mol": -27.6144,
+      "source_delta_h_kj_per_mol": -27.6144,
+      "zero_enthalpy_records": []
+    },
+    "FeOH(Edta)-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeOH(Edta)-3"
+      ]
+    },
+    "Fe(OH)2(Edta)-4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(OH)2(Edta)-4"
+      ]
+    },
+    "Fe(Edta)-": {
+      "delta_h_kj_per_mol": -11.2968,
+      "source_delta_h_kj_per_mol": -11.2968,
+      "zero_enthalpy_records": []
+    },
+    "FeH(Edta)": {
+      "delta_h_kj_per_mol": -11.7152,
+      "source_delta_h_kj_per_mol": -11.7152,
+      "zero_enthalpy_records": []
+    },
+    "FeOH(Edta)-2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "FeOH(Edta)-2"
+      ]
+    },
+    "Fe(OH)2(Edta)-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(OH)2(Edta)-3"
+      ]
+    },
+    "Mn(Edta)-2": {
+      "delta_h_kj_per_mol": -19.2464,
+      "source_delta_h_kj_per_mol": -19.2464,
+      "zero_enthalpy_records": []
+    },
+    "MnH(Edta)-": {
+      "delta_h_kj_per_mol": -24.2672,
+      "source_delta_h_kj_per_mol": -24.2672,
+      "zero_enthalpy_records": []
+    },
+    "Mg(Edta)-2": {
+      "delta_h_kj_per_mol": 13.8072,
+      "source_delta_h_kj_per_mol": 13.8072,
+      "zero_enthalpy_records": []
+    },
+    "MgH(Edta)-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MgH(Edta)-"
+      ]
+    },
+    "Ca(Edta)-2": {
+      "delta_h_kj_per_mol": -25.5224,
+      "source_delta_h_kj_per_mol": -25.5224,
+      "zero_enthalpy_records": []
+    },
+    "CaH(Edta)-": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "CaH(Edta)-"
+      ]
+    },
+    "Na(Edta)-3": {
+      "delta_h_kj_per_mol": -5.8576,
+      "source_delta_h_kj_per_mol": -5.8576,
+      "zero_enthalpy_records": []
+    },
+    "K(Edta)-3": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "K(Edta)-3"
+      ]
+    },
+    "Dtp-5": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "HDtp-4": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H2Dtp-3": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H3Dtp-2": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H4Dtp-": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H5Dtp": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "FeDtp-2": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "Edd-4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "HEdd-3": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H2Edd-2": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H3Edd-": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "H4Edd": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "FeEdd-": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "Ure": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "NH4+": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Fe+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    },
+    "Mn+2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": []
+    }
+  },
+  "phases": {
+    "Zincite": {
+      "delta_h_kj_per_mol": -89.62,
+      "source_delta_h_kj_per_mol": -89.62,
+      "zero_enthalpy_records": []
+    },
+    "Cu(OH)2": {
+      "delta_h_kj_per_mol": -56.42,
+      "source_delta_h_kj_per_mol": -56.42,
+      "zero_enthalpy_records": []
+    },
+    "Tenorite": {
+      "delta_h_kj_per_mol": -64.867,
+      "source_delta_h_kj_per_mol": -64.867,
+      "zero_enthalpy_records": []
+    },
+    "Fe(OH)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Fe(OH)2"
+      ]
+    },
+    "Ferrihydrite": {
+      "delta_h_kj_per_mol": -73.374,
+      "source_delta_h_kj_per_mol": -73.374,
+      "zero_enthalpy_records": []
+    },
+    "Goethite": {
+      "delta_h_kj_per_mol": -60.5843,
+      "source_delta_h_kj_per_mol": -60.5843,
+      "zero_enthalpy_records": []
+    },
+    "Pyrochroite": {
+      "delta_h_kj_per_mol": -97.0099,
+      "source_delta_h_kj_per_mol": -97.0099,
+      "zero_enthalpy_records": []
+    },
+    "Halite": {
+      "delta_h_kj_per_mol": 3.7,
+      "source_delta_h_kj_per_mol": 3.7,
+      "zero_enthalpy_records": []
+    },
+    "Smithsonite": {
+      "delta_h_kj_per_mol": -15.84,
+      "source_delta_h_kj_per_mol": -15.84,
+      "zero_enthalpy_records": []
+    },
+    "Malachite": {
+      "delta_h_kj_per_mol": 76.38,
+      "source_delta_h_kj_per_mol": 76.38,
+      "zero_enthalpy_records": []
+    },
+    "Siderite": {
+      "delta_h_kj_per_mol": -16,
+      "source_delta_h_kj_per_mol": -16,
+      "zero_enthalpy_records": []
+    },
+    "Rhodochrosite": {
+      "delta_h_kj_per_mol": -1.88,
+      "source_delta_h_kj_per_mol": -1.88,
+      "zero_enthalpy_records": []
+    },
+    "Calcite": {
+      "delta_h_kj_per_mol": -8,
+      "source_delta_h_kj_per_mol": -8,
+      "zero_enthalpy_records": []
+    },
+    "Epsomite": {
+      "delta_h_kj_per_mol": 11.5601,
+      "source_delta_h_kj_per_mol": 11.5601,
+      "zero_enthalpy_records": []
+    },
+    "Anhydrite": {
+      "delta_h_kj_per_mol": -7.2,
+      "source_delta_h_kj_per_mol": -7.2,
+      "zero_enthalpy_records": []
+    },
+    "Gypsum": {
+      "delta_h_kj_per_mol": 1,
+      "source_delta_h_kj_per_mol": 1,
+      "zero_enthalpy_records": []
+    },
+    "Zn3(PO4)2:4H2O": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Zn3(PO4)2:4H2O"
+      ]
+    },
+    "Cu3(PO4)2": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Cu3(PO4)2"
+      ]
+    },
+    "Vivianite": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Vivianite"
+      ]
+    },
+    "Strengite": {
+      "delta_h_kj_per_mol": -9.3601,
+      "source_delta_h_kj_per_mol": -9.3601,
+      "zero_enthalpy_records": []
+    },
+    "Mn3(PO4)2": {
+      "delta_h_kj_per_mol": 8.8701,
+      "source_delta_h_kj_per_mol": 8.8701,
+      "zero_enthalpy_records": []
+    },
+    "MnHPO4": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "MnHPO4"
+      ]
+    },
+    "Hydroxylapatite": {
+      "delta_h_kj_per_mol": 0,
+      "source_delta_h_kj_per_mol": 0,
+      "zero_enthalpy_records": [
+        "Hydroxylapatite"
+      ]
+    },
+    "CaHPO4:2H2O": {
+      "delta_h_kj_per_mol": 23,
+      "source_delta_h_kj_per_mol": 23,
+      "zero_enthalpy_records": []
+    },
+    "CaHPO4": {
+      "delta_h_kj_per_mol": 31,
+      "source_delta_h_kj_per_mol": 31,
+      "zero_enthalpy_records": []
+    },
+    "Sylvite": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "Struvite": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    },
+    "Kieserite": {
+      "delta_h_kj_per_mol": null,
+      "source_delta_h_kj_per_mol": null,
+      "zero_enthalpy_records": []
+    }
+  }
+}

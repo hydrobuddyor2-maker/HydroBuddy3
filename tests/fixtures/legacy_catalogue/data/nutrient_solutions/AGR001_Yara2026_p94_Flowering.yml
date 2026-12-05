@@ -1,0 +1,21 @@
+{
+  "name": "Orchid Phalaenopsis | Bark | Flowering | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 94, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 84,
+    "N_NH4": 6,
+    "N_total": 160,
+    "P": 31,
+    "K": 180,
+    "Ca": 68,
+    "Mg": 29,
+    "S": 61,
+    "Fe": 1.677,
+    "Mn": 0.824,
+    "Zn": 0.262,
+    "B": 0.162,
+    "Cu": 0.032,
+    "Mo": 0.048,
+    "N_UREA": 70
+  }
+}

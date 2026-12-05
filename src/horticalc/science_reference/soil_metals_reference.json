@@ -1,0 +1,94 @@
+{
+  "profile": "CCME agricultural land screening (Canada, not Iranian law or food limits)",
+  "lead_note": "61 is conservative provisional multi-media screening; 70 is soil-only provisional value.",
+  "rules": {
+    "As_total": {
+      "name_fa": "آرسنیک کل",
+      "name_en": "Total arsenic",
+      "limit_mg_kg_dry_soil": 12,
+      "year": 1997,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Cd_total": {
+      "name_fa": "کادمیم کل",
+      "name_en": "Total cadmium",
+      "limit_mg_kg_dry_soil": 1.4,
+      "year": 1999,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Pb_total": {
+      "name_fa": "سرب کل",
+      "name_en": "Total lead",
+      "limit_mg_kg_dry_soil": 61,
+      "year": 2025,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/chemical/124"
+    },
+    "Hg_total": {
+      "name_fa": "جیوه کل",
+      "name_en": "Total mercury",
+      "limit_mg_kg_dry_soil": 6.6,
+      "year": 1999,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Cr_total": {
+      "name_fa": "کروم کل",
+      "name_en": "Total chromium",
+      "limit_mg_kg_dry_soil": 64,
+      "year": 1997,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Cr_VI": {
+      "name_fa": "کروم شش ظرفیتی",
+      "name_en": "Hexavalent chromium",
+      "limit_mg_kg_dry_soil": 0.4,
+      "year": 1999,
+      "method": "validated_cr_vi",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Ni_total": {
+      "name_fa": "نیکل کل",
+      "name_en": "Total nickel",
+      "limit_mg_kg_dry_soil": 45,
+      "year": 2015,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Cu_total": {
+      "name_fa": "مس کل",
+      "name_en": "Total copper",
+      "limit_mg_kg_dry_soil": 63,
+      "year": 1999,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Zn_total": {
+      "name_fa": "روی کل",
+      "name_en": "Total zinc",
+      "limit_mg_kg_dry_soil": 250,
+      "year": 2018,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/4%2C5%2C8%2C9%2C12%2C15%2C16%2C20%2C21%2C28%2C194%2C61%2C63%2C62%2C65%2C71%2C73%2C154%2C97%2C123%2C124%2C127%2C129%2C131%2C138%2C139%2C140%2C141%2C143%2C144%2C162%2C167%2C197%2C198%2C204%2C207%2C211%2C213%2C225%2C226%2C229/ch/4/print"
+    },
+    "Co_total": {
+      "name_fa": "کبالت کل",
+      "name_en": "Total cobalt",
+      "limit_mg_kg_dry_soil": 40,
+      "year": 1991,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/229%2C20%2C71%2C65%2C61%2C9%2C139%2C124%2C70%2C162/ch/4"
+    },
+    "Ba_total": {
+      "name_fa": "باریم کل",
+      "name_en": "Total barium",
+      "limit_mg_kg_dry_soil": 750,
+      "year": 2013,
+      "method": "validated_total_soil",
+      "source": "https://ccme.ca/en/results/123%2C9%2C12%2C71%2C124%2C139%2C229%2C61%2C129/ch/4/print"
+    }
+  }
+}

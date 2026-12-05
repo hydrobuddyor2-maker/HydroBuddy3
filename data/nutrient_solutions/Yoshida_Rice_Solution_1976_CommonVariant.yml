@@ -1,0 +1,21 @@
+name: Yoshida Rice Solution 1976
+source: Yoshida et al. (1976), 3rd ed., ISBN 978-9711040352
+note: Elemental mg/L calculated from source mmol/L values; reported trace nutrients retained as mg/L.
+targets_mg_per_l:
+  N_total: 39.984965
+  N_NO3: 19.992483
+  N_NH4: 19.992483
+  N_UREA: 0.0
+  P: 10.001459
+  K: 40.049803
+  Ca: 39.995661
+  Mg: 39.937286
+  Na: 7.423419
+  S: 69.110967
+  Cl: 70.754339
+  Fe: 2.0
+  Mn: 0.5
+  Zn: 0.01
+  Cu: 0.01
+  B: 0.2
+  Mo: 0.05

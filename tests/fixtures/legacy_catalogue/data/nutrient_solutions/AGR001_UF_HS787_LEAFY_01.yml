@@ -1,0 +1,18 @@
+{
+  "name": "general hydroponic | aqueous | leafy vegetables | UF/IFAS",
+  "source": "University of Florida IFAS; Fertilizer Management for Greenhouse Vegetables, Vol 3; Table 5; https://edis.ifas.ufl.edu/publication/CV265/pdf",
+  "targets_mg_per_l": {
+    "N_total": 200,
+    "P": 62,
+    "K": 150,
+    "Ca": 210,
+    "Mg": 50,
+    "S": 70,
+    "Fe": 2.5,
+    "B": 0.44,
+    "Cu": 0.05,
+    "Mn": 0.62,
+    "Zn": 0.09,
+    "Mo": 0.03
+  }
+}

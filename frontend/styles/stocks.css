@@ -1,0 +1,147 @@
+.is-stock-view > section:not(#stockSolutionPanel) {
+  display: none;
+}
+
+.stock-panel {
+  min-width: 0;
+}
+
+.stock-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.stock-controls label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.stock-controls input {
+  width: 9rem;
+  min-width: 0;
+}
+
+.stock-input,
+.stock-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stock-checkbox {
+  margin-block: var(--space-3);
+}
+
+.stock-tank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-4);
+}
+
+.stock-tank {
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.stock-panel li {
+  margin-block: var(--space-2);
+}
+
+.stock-panel details {
+  margin-block: var(--space-4);
+}
+
+.stock-panel summary {
+  cursor: pointer;
+}
+
+#stockIngredients td:first-child {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+#stockIngredients td:nth-child(2) {
+  min-width: 10rem;
+}
+
+#stockIngredients td:last-child {
+  white-space: nowrap;
+}
+
+#stockIngredients select {
+  width: 100%;
+}
+
+.stock-findings [data-severity="review"] {
+  border-inline-start: 3px solid var(--app-red, #d66f5e);
+  padding-inline-start: var(--space-3);
+  font-weight: 700;
+}
+
+#stockOutput[hidden],
+#stockTankSettings[hidden] {
+  display: none;
+}
+
+#stockPrintableSheet { display: none; }
+
+@media print {
+  body:has(> #stockPrintableSheet) {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+  body:has(> #stockPrintableSheet) > :not(#stockPrintableSheet) { display: none !important; }
+
+  #stockPrintableSheet {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+    color: black;
+    background: white;
+    font: 10pt/1.55 var(--app-locale-font, monospace);
+    border: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+#stockSessionPreview fieldset {
+  min-inline-size: 0;
+  margin-block: .75rem;
+  padding: .75rem;
+}
+
+#stockSessionPreview fieldset label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+  margin: .35rem;
+  max-inline-size: 100%;
+}
+
+#stockSessionPreview fieldset input:not([type="checkbox"]) {
+  inline-size: 11rem;
+  max-inline-size: 100%;
+}
+
+#stockInjectionModeControls [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem;
+}
+
+#stockInjectionModeControls button[aria-pressed="true"] {
+  outline: 2px solid currentcolor;
+  outline-offset: -3px;
+  font-weight: bold;
+}
+#stockSessionFeedback { overflow-x: auto; }

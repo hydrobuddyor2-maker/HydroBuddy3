@@ -1,0 +1,20 @@
+{
+  "name": "Strawberry | Inert | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 60, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 168,
+    "N_NH4": 14,
+    "N_total": 182,
+    "P": 31,
+    "K": 188,
+    "Ca": 144,
+    "Mg": 36,
+    "S": 48,
+    "Fe": 1.68,
+    "Mn": 0.55,
+    "Zn": 0.458,
+    "B": 0.108,
+    "Cu": 0.048,
+    "Mo": 0.048
+  }
+}

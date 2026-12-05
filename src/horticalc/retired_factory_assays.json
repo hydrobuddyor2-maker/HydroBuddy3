@@ -1,0 +1,802 @@
+{
+  "baseline": "019daa49b7db0416fd359daeba8537bf1380ae62",
+  "assay_sha256": {
+    "Agrolution pHLow 114 10-10-40+TE": [
+      "e25a8bbdbd20c9deb70c10c4625720ef4ba104f43f3e3eca2e42752f602d237d"
+    ],
+    "Agrolution pHLow 222 20-20-20+TE": [
+      "aa5f2e93ddc2b661ac25d799af833f12a96f863293f0dfff8e50a3e96c3e62fb"
+    ],
+    "Agrolution Special 313 14-7-14+14CaO+TE": [
+      "2ea3b21b5903515064365c36d84e2db374ffac7b0ffca8e7c07c1d42b4351865"
+    ],
+    "Agrolution Special 316 13-5-28+2CaO+2.5MgO+TE": [
+      "fffa308989a45c3c68ffb86806902a7f2dd64cce2d58ac33e7de3960d397b1da"
+    ],
+    "Agrolution Special 324 14-8-22+5CaO+2MgO+TE": [
+      "e3b33defc227818aeccdf3380d276db6b2f6b27ff3635e01bd72693915135684"
+    ],
+    "Aptus Cal Mag Boost": [
+      "4b1bc7d3828ec1c9caa099587f826c7f7a9e691833dc1642d64b4e67f20ee78a"
+    ],
+    "Athena Bloom A": [
+      "c998fed4b90a1081d227a0edfd9ed682e624e9961e6156b45e0eebd9289be010"
+    ],
+    "Athena Bloom B": [
+      "59d05997026cc7398ad195d4a8c9bdc35aac9a199e28076fb9142430fa231459"
+    ],
+    "Athena CaMg": [
+      "33b051c8e735b52400da5630c89121e803ffa3e4f129d987ad3d45128a9a1117"
+    ],
+    "Athena Cleanse": [
+      "654f300ca9ad2d5ed23346964834fcedcd460c462cd70024baefd733f4075153"
+    ],
+    "Athena Grow A": [
+      "efc3e861ac45dbefa869550e5ff37000e2742e476f5d76547d7be1c827a062c6"
+    ],
+    "Athena Grow B": [
+      "ebd5581304f025b2fea020bd02321e7e3a2987601e79f32a379510401d79b077"
+    ],
+    "Athena PK": [
+      "976e9b0fdd9c89a6395bb6c61aaf16cedde666b0e6daf1dc0418f0db8e9de801"
+    ],
+    "Athena Pro Bloom 0-12-24": [
+      "c26cc99b824f7703728eeeb92dd903e3bbfcbbd6fb18631c5befc943ec2bbeb9"
+    ],
+    "Athena Pro Core 14-0-0": [
+      "debeb0e93b199bf1d83ff792e8ba22e339a120e34b31d70008e2fc5562243065"
+    ],
+    "Athena Pro Fade (Finisher)": [
+      "241bb0097d90708ffbfeb92a50e038decde18b1e4a26813f6c6bbb419b515f31"
+    ],
+    "Athena Pro Grow 2-8-20": [
+      "a2ec0638874edd53c71d42983c24377e670523ea4fe74bb78a73a43eff7dd452"
+    ],
+    "Australian Canna Calmag": [
+      "de6eddf95b43785e3d7f6461168270d7f10abbb4b7a3a3505683f0fe59e3b2e6"
+    ],
+    "Australian[EmeraldHarvest]Cal-Mag": [
+      "740c554c61bce4d57258869b3efb1cd9cfb5faa8b2cf97acfc99eb2f8d981ace"
+    ],
+    "Biobizz Calmag": [
+      "e7b2164887abee09105735e2545080bd4fc19c2b72937655f585ebb6ae540232"
+    ],
+    "Biolchim Gold Dry": [
+      "3e714a78292fcc287f16fd4fe4d3f9fede70ff502acf4dd353bc1bf72fa3f2c1"
+    ],
+    "Biolchim Green-Go 12-12-36": [
+      "1fb3fb430059e823a5c2835b34808bac87244b714e9cfc508fa5bd5b741158d0"
+    ],
+    "Biolchim Green-Go 12-8-24+10CaO": [
+      "ebd512d58596b0393bf3e97568e0d1a196781bb14485935bed9b1ed791d0287b"
+    ],
+    "Biolchim Green-Go 19-19-19": [
+      "bdab90426ea6807beef939d69239f58183ba444ff2c8e57e4c7cfa622cd02ff2"
+    ],
+    "Biolchim Green-Go 19-6-20": [
+      "d935aeafb941d443c1b20159ad52b04aeb823de2702f01ca9d754a5cdd6fdc16"
+    ],
+    "Biolchim Green-Go 21-7-21": [
+      "245ae7bf9a6dc0ab02fef116b8679208d32d962982a6c944993dad793951d414"
+    ],
+    "Biolchim Green-Go 6-12-36": [
+      "bee175e868cbc2a0c27a1e433ad8cfcb4608425f78cd7fac2e17126d98513ea0"
+    ],
+    "Biolchim Green-Go 6-48-18": [
+      "84f7585b124359c68086dc9f8b6e95e33d1f3a6dc7757eb7105e2cc3210cd81b"
+    ],
+    "Biolchim Green-Go 8-16-24+10CaO": [
+      "8c0cc54642169de2d0ff0c4dde0bee1f0772f94ea8a80fc63fb74b8cbf2a01ee"
+    ],
+    "Biolchim Green-Go 8-24-16+10CaO": [
+      "e8a599783754c6c150eaaea6e5bfc2ffbf9da5c3d8fd4ce5b1923d0774f8869f"
+    ],
+    "Biolchim K-Bomber 56": [
+      "c79f5404e55724f437472e53dae82b82ca539cad0585c7b4f1884efd59c9bf03"
+    ],
+    "Biolchim Microfol Combi": [
+      "fbbc397296b7a546b6cde89d3cd7e0bab385f3a4f60206005edb6f0a7f45a8f7"
+    ],
+    "Biolchim Schwefel gepresst": [
+      "1fbc3e1c5a4d213944818881db5d0b24cec92eec84169596b75afc2b261a20b3"
+    ],
+    "Calciumcarbonat CaCO3": [
+      "076a6b224b7d604bf782dbcf731d98b29fa87d0670e641ee3806ac07f33857bd"
+    ],
+    "Canna Calmag Agent": [
+      "4c041407b1908a0c44398ce0bb76dc1403405a5ff6ca3750047a8392972066c0"
+    ],
+    "Canna Coco": [
+      "880bc08ed0ed23f15978306827e985f7512afaf70235d4ccd2788a6787f8112f"
+    ],
+    "Compo Basafer Plus": [
+      "ed9af31cda5a5899e252502f3bb3015923428173e68bf8815624e47d942e9537"
+    ],
+    "Compo Basfoliar Aktiv SL": [
+      "ab29a43a10c7f369ca203ea059da49df1c16cc4fe88462a9dafe53b320134b12"
+    ],
+    "Compo Basfoliar Bor SL": [
+      "46564f3b6246487b0ae0b2a43e39bdf5a9329511afcb00a175dd9341e666ad65"
+    ],
+    "Compo Basfoliar Combi Stipp SL": [
+      "ac002fcd64f2fcdc47edc455330433590d758763efb0d989d4bc4e066bf5da70"
+    ],
+    "Compo Basfoliar Ferro Top SL 15+0+0(+4+8)": [
+      "8ea5518008ae624de57dcc27ac2ad668581d5f460f68853d2eaaa5bb201065dd",
+      "972151b98c1b9a9dcd7b191f4f7136d8d92b7a2281450d529678d09f8f5b06b9"
+    ],
+    "Compo Basfoliar Fruits SL": [
+      "8f1bf65fc2b2c3dd7ee47a1e6b58d7e1886887ab516a0799b8f1ffcb6f4bff81"
+    ],
+    "Compo Basfoliar Root Boster SL": [
+      "e0fc2335a21c507819c150a0b2faa18ea4a3c1f262b2ec486ad60c5e85ff5433"
+    ],
+    "Compo Basfoliar Top-N SL": [
+      "449a6ddf452d1d37fa8959995b2a90ccb6d82c45c35991418484e13736df8c7b"
+    ],
+    "Compo Basfoliar Turf Complete SL": [
+      "70529a4c5afede9c7fe61b4f19da8cfba28eb28d06c32d0dbeca394028942042"
+    ],
+    "Compo Blattgrün-Turbo Eisenchelat Fe-EDTA 13%": [
+      "3517a27d8ea51c476f17bc78668a0a82ed345b0f6916149ab53661ae4e598f30"
+    ],
+    "Compo Complete Pflanzendünger 6-4-6(+1.3CaO+2MgO+TE)": [
+      "c0026e07c9ce854fb6da5deef46401e58bf2fad6f6586bb16937954172d8f9ce"
+    ],
+    "Compo Easy Start TE-Max": [
+      "4b3ac95f09edb850a5e29f663fa2e504d4ea03d10ba31807ed606ea6735e130c"
+    ],
+    "Compo Hakaphos Amarillo 17-5-19(+1,5)": [
+      "db8c51e41bf2daae8eb4a77d733d85d43824a667e083180ca77e15f2243e9fae",
+      "caff394d8cc076052f9cf2dcc447130e4f059fba7f41bed1899a657f5923b7c9"
+    ],
+    "Compo Hakaphos Azerka 20-7-10(+3)": [
+      "4318732fd3d81931c927c2ae84814b530bcb8dcfabdd78ed389d690863c4d3ca"
+    ],
+    "Compo Hakaphos Basis3 3-15-36(+4)": [
+      "4b26d423b48c1ee577ef5ec2a99ba8308f416b56d387ef5eb4adac4a824569e3",
+      "0987292482ce5a7acb4c5c18d4b53ad2887257f0f22355f332b6d972c8d2ea8e"
+    ],
+    "Compo Hakaphos Basis5 5-20-30(+5)": [
+      "d58878dda520aa11a38ff27feca4107c0cbc0df29e465087c72a78f7b0194e48",
+      "7768493e52d5fca046d31b1cb5a8930271829a864d354d739442ac70d9e454ed"
+    ],
+    "Compo Hakaphos Blau 15-10-15(+2)": [
+      "7a92f5aaae7bc446e9ad56e5d77f9b6a9a024fb9354bd94050cdca5aa404d7dc",
+      "ec55831107bc5a9049e698dd5db8ef04138390cdd8ec43683a3574f87b9f74b5"
+    ],
+    "Compo Hakaphos Blumenprofi 11-14-17(+2MgO+TE)": [
+      "d8f5f891ae16fe40a34d086b8ef96d0bf3e55ac5737b2bd58352218b381ec282"
+    ],
+    "Compo Hakaphos Gelb20-0-16(+1)": [
+      "839c1505ae8af9064e3c9851907ed13af1ef09b43e4f0858063bf9725e09fdbb"
+    ],
+    "Compo Hakaphos Grün 20-5-10(+2)": [
+      "a041dfd5edce32810f45b48bfd2edc38e7a086661006b14b9b39c5afc39030b8",
+      "3e221d57f9911792001ebe95de7813b51edef4966753f56d8e50b58aaf389ef1"
+    ],
+    "Compo Hakaphos Rot 8-12-24(+4)": [
+      "479b6df2b4767eba4715ead1b47b7b333b2989fbc1ca6c9b6a42c9ab988c3268",
+      "e79d2639725ac8e5860cadd71d8d2d2a857787b64d5427e39b0f9ca4a1ba19cc"
+    ],
+    "Compo Hakaphos Soft Elite 24-6-12(+2)": [
+      "3356a40de3165f18f506690f198bba487bd8b64a57d6b25c248161fe23c047ee",
+      "62c889f19ef22372af0481e0f9b81edc0e704194408bb7aff6ecc22f26b8c5ce"
+    ],
+    "Compo Hakaphos Soft Naranja 15-5-30(+2)": [
+      "661cdf460b2ac1aea8bf619bf035a1eb517a300b5b157117650aa2cc5a8c2306",
+      "17321c411e801a1c4485d949b8ce98c18f20b393500c0b20bd4e8d8b3add4f2d"
+    ],
+    "Compo Hakaphos Soft Novell 11-11-30(+3)": [
+      "44d897d8390e6f54cedf0249d6878f3b8ed6f2c3bb61a545022197c0b6dd60c8",
+      "8727c9c1a952c9978558759077155630ce232e37f8600eefd5e5ca81b39abbbc"
+    ],
+    "Compo Hakaphos Soft Plus 14-6-24(+3)": [
+      "9dd70619eade27f5428237e12e76ffbf31fcfa34ab6634111ac29e21b71085c1"
+    ],
+    "Compo Hakaphos Soft16-8-22(+3) Spezial": [
+      "08faa165a19be9f828912638150b782eff45ae2916af274947d90241e5b81ec3",
+      "1c93b2b90025b545b8c85a0749e58adb3d456868ff5d44096ef7dd8258a391e1"
+    ],
+    "Compo Kamasol brillant Blau": [
+      "21f1be600bf015aad3d3045d5cd5b8d6b6769a82f141fa9ee2c42430a31b7bec"
+    ],
+    "Compo Kamasol brillant Grün": [
+      "2058e8c5a04f8b1c654056bf096e3078973c1dfee72bf104781eaafe3e18b39e"
+    ],
+    "Compo NovaTec 18 fluid": [
+      "5ba2926bb39c869e57de5556a6e9b3103101e2c56b085ec508d65438b30f8c18"
+    ],
+    "Compo NovaTec Solub K-Max10-5-30(+2)": [
+      "0585d20a184e42df4c683b7769d0d2099fbcbd643bf25e01fefa53d84fe30b0e"
+    ],
+    "Compo NovaTec Solub N-Max 19-5-5(+2)": [
+      "59869ddd29636ff27933429986ceeca71c80a8c6cc505ea16187c4499bf83da7"
+    ],
+    "Compo NovaTec Solub NK-Max16-8-16(+2)": [
+      "0667df1a564c840ec67ffc0e159a1aa288431cfca64d90d339299543dd059afe"
+    ],
+    "Compo NovaTec Solub P-Max 13-33-13(+2,5)": [
+      "735d4faaff120efc6691f7a2fb7d1cc194ddd65c9a9056a1a51e6a729c1bf0b3"
+    ],
+    "Compo Nutribor": [
+      "c3f16d2cd4ca348c1176876cdf78ff91b65ba0195d9d9ac5bad3df89f4269f96"
+    ],
+    "Compo Vitanica MC": [
+      "c387574a9080f74b2612151995490a695e1ca574567077c7358d392d0794c93a"
+    ],
+    "Compo Vitanica P3": [
+      "ab7d2efe47f14e9a52ff497faabd70b2df6adecc83676c4aa1cf1d1d1b108dec"
+    ],
+    "Compo Vitanica RZ": [
+      "466c92d846c0a7cf7b244ca011e231fd890780c926df44c7350710c8d0229ad7"
+    ],
+    "Compo Vitanica Si": [
+      "5941c87162defaa210a9d7adde7f6112d09cb5bc144a75583ecde0a97003d153"
+    ],
+    "T.A. (GHE) Cal Mag Supplement": [
+      "6d2f7a1fa1ce24fc8dbcc4d90128d7637560ee8e16185640098f4caf2c3b34d7"
+    ],
+    "T.A. (GHE) Flora Bloom 0-5-4": [
+      "13d3f18c302037b6c33821c76ce887b52144c773dae29c1b1d562c412bc55c67"
+    ],
+    "T.A. (GHE) Flora Grow 3-1-6": [
+      "47d42ce1740f908d40321e73f35ef95716eb5847ae1c7dce24d738578c21bd0a"
+    ],
+    "T.A. (GHE) Flora Micro 5-0-1 Hard": [
+      "4854bad58e979ffe0f57b3d30a9bfa9e6d14fc1ed22a450a8dacda231aa183b7"
+    ],
+    "T.A. (GHE) Flora Micro 5-0-1 Soft": [
+      "b69f5b1b24c6aad5eda5c89bbf8ccd1f348b091ccdb3da3bbd71bfd01b040e87"
+    ],
+    "T.A. (GHE) Maxibloom": [
+      "b8a9ff9c407656a82759ad74b43a3294105b3e2f263c2c419fbf95953a7a8bc1"
+    ],
+    "T.A. (GHE) Maxigrow": [
+      "a430edc0b340c850ca9ae01f31631d952dd6acba45b5e135d662d3e7f8b026ee"
+    ],
+    "T.A. (GHE) Ripen": [
+      "f76bbb41b2eb8de4e4e5e05f1abd530e8ca1938e112f9cd146908c8ce60e88f2"
+    ],
+    "Green House Feeding Booster PK+": [
+      "e704d8d8b961a1dae2b0803369f3dbe22a79c85e3ca011008f7090e1dc3c846b"
+    ],
+    "Green House Feeding Hybrids": [
+      "70438e5ff782fe9da29ba7f4578213153ede0c39f23cd470caa325e1b7189e21"
+    ],
+    "Green House Feeding Short Flowering": [
+      "94f65e08e3f20245d670f4194ba12eb619f2daa2525b9ad3d0baf402d117a49d"
+    ],
+    "HaifaStim Calmaster Kalziumduenger": [
+      "c98212e5248355632856740681e981d36ad4e31debe3f29d819c9cf613dcace0"
+    ],
+    "Haifa DUO 3-0-9+34CaO": [
+      "a3cac13e271ee257943b6fffc937a55dcef3e7cdbaad9864ec8eeeb8af410944"
+    ],
+    "Haifa GrowClean - Natriumfreier Polyphosphatdünger 5-31-40 mit Reinigungseffekt": [
+      "6169c39e73011de552815e4438b74056d1bd32a281da9d5909c3d913c0245bca"
+    ],
+    "Haifa Poly-Feed Allegro 20-5-10(+2)+ME": [
+      "bf7fd051d0bc169bde68cc33d8adc60f1b66f007c7c5f2db44e28e38e5291071"
+    ],
+    "Haifa Poly-Feed Aria 23-5-11(+2)+ME": [
+      "8dd2819b7b34680ad6e96f13858a89491428e173d7b1c7fa99491873d71be3c8"
+    ],
+    "Haifa Poly-Feed Ballade 12-12-36(+1)+ME": [
+      "2b1ec97125bb3e114734ae2001484f4457d162c5f3fceb854894e69904be2add"
+    ],
+    "Haifa Poly-Feed Concerto 18-18-18+(2)+ME": [
+      "e96f61f96265d3af4ec7d6f9d85d679341505d8c03685150bb0221050fa138c3"
+    ],
+    "Haifa Poly-Feed Libretto 15-10-15(+2)+ME": [
+      "cf1a223b07b4a90cd72a656fde6183f6bc694f1a9fa3cc48ff56f9e538222fd7"
+    ],
+    "Haifa Poly-Feed Polka 9-10-38(+3)+ME": [
+      "ed413e1da4a05fea001578bc4a487991c558aad69370adf289fcd3d96e4d03c9"
+    ],
+    "Haifa Poly-Feed Sonate 15-5-30(+3)+ME": [
+      "918e289a2a10bb6b1ff918e244412021128da5a6fcc400496138b0b6e07615e3"
+    ],
+    "Haifa Poly-Feed Tardo 8-12-24(+4)+ME": [
+      "b55c53513e4525b5606208d705f8ac1e524cdcde3352e7246d183f8362562740"
+    ],
+    "Haifa Vitaphos-K 4-31-49": [
+      "7b8e80237ad360bad279f7057176226ed1804ebf71d889fc2104547b26fe0356"
+    ],
+    "Compo Hakaphos Basis 2 3-6-40(+4)": [
+      "95d1a6b921881bc7ad672ac3c4bd8a2c8d4e3fc62328b756c69f8cb8df5160f5",
+      "637e97a2d5efe72169c28ddd2828a27ab46f0c8fb29361c1bc9775e47a6a701a"
+    ],
+    "Compo Hakaphos Soft Ultra 18-8-18(+3)": [
+      "434ae56f35d390f19d7cbd8f2e5a1bd708ff7f1ef0700a8c448da7bad814ce97",
+      "73888c0f76c00bf093e5260a78e5a4c50dd9209efb5b5eb1edaa3b50a1285451"
+    ],
+    "Harnstoffphosphat 17-44-0": [
+      "c898d9cd5eabed08b90e9a998c326c51c98b882936c74b16c3a8002e23fbbd7c"
+    ],
+    "HESI Hydro Bloom (incomplete)": [
+      "5e96073e770bffda13613ef2a1ae8337e64297586e43a3ec5afca8616564ec21"
+    ],
+    "HESI Hydro Grow (incomplete)": [
+      "81ac796d4ced5e29132c94eb0d4425b7f1a0f5b627a4a697363aae70204c309c"
+    ],
+    "hesi pk1314": [
+      "84346f398f0b8fddadbec5f56b778d1df1f6ba2de9b4bfae7a3ce1fab5a25070"
+    ],
+    "HuminTech AMINO POWER Plus Liquid": [
+      "1b9a562df3ff3ac98dbcbeb8d092e24614106cd1c67562810f400b7b6e941656"
+    ],
+    "HuminTech Fulvital Plus Liquid": [
+      "d6cf40629e691514639f90752d8d894ad6ece6e66339afccf339f8e5342c2070"
+    ],
+    "K+S EPSO Bortop Bittersalz+Bor 12,6-": [
+      "24ade52d0c4c5dffcfac7f57844668df391d53a36b755c617d84c60c82a11be2"
+    ],
+    "K+S EPSO Combitop Bittersalz+Spuren 13-41": [
+      "5d43759bcab8c042a02db28a69be7048637f9a4cc680d70b39b888e9a33f74ca"
+    ],
+    "K+S EPSO Microtop Bittersalz+Spuren 15-37": [
+      "098d59058d3a41d7db80f774d8625214f8b91ef5c9b5104ca84c80c197e6b1a6"
+    ],
+    "Magnesiumcarbonat MgCO3 100%rein": [
+      "ca0d1f8a68637cb2714986e2dda005c8384ee635584be03a6fb95a7e8a507122"
+    ],
+    "Magnesiumcitrat": [
+      "f8a77192253261499a8e0d3dadd724c642c0487a3f488f2cad94d06d99188ecd"
+    ],
+    "Mills Basis A": [
+      "4d96ee4044de3643eb648abb5135372dd73bebf87dcaaf3143e4ee120360026f"
+    ],
+    "Mills Basis B": [
+      "993c13a0ab801f3657926940ff5b886259141e1f69a4dfee54c96d56596cd7a1"
+    ],
+    "Natriumcarbonat Na2CO3 100%rein": [
+      "6ed84e9ae56d75778f4e9e91d648b915b2f998596821abbb285e50a35aa3bc7f"
+    ],
+    "Compo NovaTec Solub 21": [
+      "b39e11942db77869a8b253b102d9062da7529630d187cf3b233f2dd6b9eff008"
+    ],
+    "Peters Professional Allrounder 20-20-20+TE": [
+      "82140f8b63ccd6393df6271d940450f8f4c3b6ed387b857225e267d5b269298f"
+    ],
+    "Peters Excel Calmag Finisher 14-5-21+7CaO+2MgO+TE": [
+      "aacff70023bd573f5b96d779bbebd0366ca203ea7421562332a04036770db6ee"
+    ],
+    "Peters Excel Extra Acidifier 15-14-25+TE": [
+      "65fb394f6e7f4284db22ae24ba94d44e9c2889c303110b1052d49d59bb23e39e"
+    ],
+    "Peters Excel Hard Water Finisher 15-10-26+2MgO+TE": [
+      "aea1a2b671f98e4486c3c350df830ce2eab86703b6ad9b23cfe9ebd0df0b3c79"
+    ],
+    "Peters Excel Hard Water Grow Special 18-10-18+2MgO+TE": [
+      "6d97520bc4df615e2145d88a978b09369565564783286ad57a500a52333076e1"
+    ],
+    "Peters Excel Soft Water CalMag Grower 15-5-15+7CaO+3MgO+TE": [
+      "dfc9a050876e67e4668d47173d0a67e13df8eae4df0527aae1ab41795defd60b"
+    ],
+    "Peters Professional Blossom Booster 10-30-20+2MgO+TE": [
+      "49cfb9fca45dcee681fe616a435ef5b3895596318b33e5e31c296be97e9d827d"
+    ],
+    "Peters Professional Combi Sol 6-18-36+3MgO+TE": [
+      "3b3ce029f924e8f0f7160d7fdd53e0609ef37d14c8759d1a447bd360e0be95d3"
+    ],
+    "Peters Professional Foliar Feed 27-15-12+TE": [
+      "061dbbfeeeb9976ad8f6f0883ab28ef694605265995a2b536752ba4ccc05a1fd"
+    ],
+    "Peters Professional Grow-Mix 21-7-21+3MgO+TE": [
+      "45664bfbc3b1e6486286472da3f4a4108f65ab8864166807f0fdc04c1c3fc1f2"
+    ],
+    "Peters Professional Plant Starter 10-52-10+TE": [
+      "fd56ac4afafd64da9f07b410caa605be3f8527ee634ffb690289e147b2461b87"
+    ],
+    "Peters Professional Pot Plant Special 16-11-32+TE": [
+      "fd1611e6b319a91f7abe32d1ba1086a2eebecdacf199564ffc6dab6d4262965a"
+    ],
+    "Ph- Plagron Universal": [
+      "d1000c45b7c407b4f1ff697d14c476b2911627829fea5d27c86b4e01e2c0f2e9"
+    ],
+    "Plagron CalMag Pro": [
+      "1fcb33fc547ade89087c0a8c56fab3dbcbcf970bd433fa6cbd4b409276758816"
+    ],
+    "Plagron Cocos A": [
+      "df6e0e6c122f328df7be42ea6789e7f86e4db7b86b151738d9c12c25437518b6"
+    ],
+    "Plagron Cocos B": [
+      "b418874ecfb90b7dfdf01bf2eb83d39608c93f80038bc265b0e2891e779029bb"
+    ],
+    "Plagron Green Sensation": [
+      "3ddebdc4a7931d1e8b2f98b01131d3d23caf5d5e0407af3cfdbff17f7b755c96"
+    ],
+    "Plagron Hydro A": [
+      "a25e08290786721cffb113d43599a2ca04f1c21c4005118bbfb4930746a932fe"
+    ],
+    "Plagron Hydro B": [
+      "4dfb27dee2bfc75e7befffd17429d50b621c3e39b04b4c23cd355afb01525610"
+    ],
+    "Plagron PK 13-14": [
+      "e80c1a1b33ab7a07be2670b47f5f82872ca8266a68a65648a32373a2e2643366"
+    ],
+    "Plagron Terra Bloom": [
+      "17cc1c4dbd736e9e94789762c9d29845858dd2259fb464debb0e1906fa37675d"
+    ],
+    "Plagron Terra Grow": [
+      "1f827e8b400f32bef83a8e0347570b061d909132bd9ed3bdd00d0a71c01ee560"
+    ],
+    "Planta Ferty 1 MEGA": [
+      "717919c65d892d5e31151bfc91aa6d5c7b98de7681da3382f4bee3e06dfbd0df"
+    ],
+    "Planta Ferty 2 MEGA": [
+      "084acd28c5d7e00671a7bc11d46f31df1913dfce5371f3b0f696d2e772a3b0af"
+    ],
+    "Planta Ferty 3 MEGA": [
+      "416fd5fcc8d3ffb5782384d2fc4eba241af33422e03a650073c654399208b129"
+    ],
+    "Planta Ferty 4 MEGA": [
+      "4bf55d96e1a315355e9ae0c12e284fec33f1757e9617b23b2649afc2b70bef00"
+    ],
+    "Planta Ferty 6 MEGA": [
+      "ab53d2693f0055e2ae0a15980393ffe7e3512b9d2efc00b0002b1204795a6ea5"
+    ],
+    "Planta Ferty 8 MEGA": [
+      "305b5c9873f870e08ec4800c5179b8ade588e57e94eb317928331b36642c4f87"
+    ],
+    "Planta Ferty Primula": [
+      "db438910bac903e99c33ab51ccbf925fb84df359d0cdf923a2ccf7d25e15ebce"
+    ],
+    "S3 Kaliwasser 28 Be": [
+      "4fc5d5a34466605c459c44ddb3c31547f54c6fe0393f61b4c155f06cef7e7958"
+    ],
+    "Solinure BLAU 19-7-20+2MgO+TE": [
+      "66875a95cb382d3b16ee0f084c4cc5f3b17ba2bb5c2bc6fa202c7ca1fb44c1f5"
+    ],
+    "Solinure GT 2 7-19-38+2MgO+TE": [
+      "5c7320c90679da3804ce629ef53d9ec86c92696e070766192255a9e23cca050e"
+    ],
+    "Solinure GT 3 12-5-35+2MgO+TE": [
+      "a5c7a4eed12318e3e8c30583b5f09c21d975094584928eceea868a650950d1f9"
+    ],
+    "Solinure GT 4 14-6-23+2MgO+TE": [
+      "da479f28eb56a8640eedf753fbbb3ffe4352fe15b0f0fe99d57237acf90bcbd7"
+    ],
+    "Solinure GT 5 20-20-20+TE": [
+      "e48a93d651342482546ce3df49161d1a87940bd4f25beafe3efc4479cd0551a8"
+    ],
+    "Solinure GTR 9-0-41+2MgO+TE": [
+      "8e733979337ca6986a20a7ffb5284b6cf7fdec6eeefe12129aeb9d90f3c38ccd"
+    ],
+    "Solinure Orange 6-12-36+3MgO+TE": [
+      "679217cabdfd6c52079d41a0f4a271aacdc7fe74ed8e7f139519522336c944e6"
+    ],
+    "Solinure ROT 12-12-36+TE": [
+      "2bd7acd1888febab9f6fa6a1c68ba7f19a94dcbbc8dc7e8350be8286a6b21785"
+    ],
+    "Solinure Weiß 15-5-30+3MgO+TE": [
+      "565c428c6d7f874562b7223ec27004db3fde6e8fb2a10d3bc7ae71e04db53afa"
+    ],
+    "Superphosphat 18 %": [
+      "9b5a6484a7b4706ea02d93349a82285f9db917b6522902916308400adff1cfcd"
+    ],
+    "TNC Calmag": [
+      "703254df65166a0822b5981cf82c40904313748e171b477425aac74d2e025d90"
+    ],
+    "Toom Balkon und Kübelpflanzendünger": [
+      "093f8ff2cb79cd7962c4b7b09e5a24000ca85c3354f35f9d5658ac5b381c4bf2"
+    ],
+    "Universol Basis 4-19-35+4.1MgO+TE": [
+      "2d84afed4bd6013042a3fb823090fe66ca9d70f4bbec43e312af738cc50beaa8",
+      "b256a528da73a65244b5a4f9b045211c50aa56dd43d1b3c90ef6e10ece16a571"
+    ],
+    "Universol Blau 18-11-18+2.5MgO+TE": [
+      "672a3b626ace30ba8fda29cc583b8e2d23f187a0ee16bd74108c34bb04f1edd1",
+      "9033c409e116bf4f77a3f3f5f742e1fe7f12ebef4a6da8ef5046bdd323b21fdd"
+    ],
+    "Universol Grün 23-6-10+2.7MgO+TE": [
+      "425b37afc3bb45c5cfeaa49ba0a9b36114418cb93ead1d2ebc6645b23aa0a9a9",
+      "64796507ad825e72dab60f6504b7a070f7f4abc8b1cea9144a6aa03ad8aabfab"
+    ],
+    "Universol Hard Water 211 23-10-10+2MgO+TE": [
+      "a5121dc1d6fb161d94118fbc908a6aae3a3200cfb42168563aae2bc0ad984174",
+      "c304933a5e3a4d70d2f4f8cd9e5b2a41e58cbc40b71960943f60083f53278872"
+    ],
+    "Universol Hard Water 225 11-10-28+2MgO+TE": [
+      "932aa56b11c4b935a3bf016981fe8ac42d9d843b359c134588cd6aefdbc91c1f",
+      "cbe0721a6eaad574b808329fa0e18356fd96df4782ced9469f33bc179d738f3a"
+    ],
+    "Universol Jade 8-10-26+4MgO+TE": [
+      "5aed1845ce57f1377708e50a230bbb576a69aee1eb5b88d2e15a19f5b5394f52"
+    ],
+    "Universol Lime 23-5-11+3MgO+TE": [
+      "35055726a2ab2eb6f6b0577001b3d78e855214f61cdafffe6fcbea079222f18e"
+    ],
+    "Universol Opal 20-6-10+2MgO+TE": [
+      "62611741e5b6275f424fb59824190366adc9c886c049c2f12d3a333f7f3b1560"
+    ],
+    "Universol Orange 16-5-25+3.4MgO+TE": [
+      "a14d0e5a9775607fdd19fa948da125db62ab90304e125df175229150d0108fb5",
+      "7d9e334bbf53b0eaad16e5e7a71e8be53f1f08e812bf8c221232f5fd1665c30a"
+    ],
+    "Universol Saphir 15-11-15+2MgO+TE": [
+      "bc6ace7dae11515a0e99136f4c79da2420d1ec22eddf68d5f2d936b60ac204b6"
+    ],
+    "Universol Soft Water 113R 11-11-31+2CaO+2MgO+TE": [
+      "d53477dcd42c9f98c7ac3e300cef00e325eb8fca253ce8d3087af9312f9764d9"
+    ],
+    "Universol Soft Water 213R 14-7-22+5CaO+2MgO+TE": [
+      "9b4afd92aa2ec264f9e387bf3b7bdfef44ca7f38a83212ff842f0bb76ccaacf9"
+    ],
+    "Universol Soft Water 312R 18-7-12+6CaO+2MgO+TE": [
+      "6d3b3f630bc3b1475fad38f67936320750a29bc675ade77cdc8f33c3888ed5c9"
+    ],
+    "Universol Special 127 5-10-36+5MgO+TE": [
+      "b08170ed62444182b9b313d75f544d3f623564f34d80ea0c0acfb7594bbbfeb1",
+      "6e5730573e3ac19fdbbafea9d022c406f7cbd9e2c868411e90ff6c6865974b54"
+    ],
+    "Universol Violett 10-10-31+3.3MgO+TE": [
+      "eb2f00799f9ebaf69d06b3cc5038700ca853586769e2306aa952a1478c53939d",
+      "d41416e4a42bc1dd9a5e2428a8d7ae67da1381b67ef72ccb16f0090b95ddd9de"
+    ],
+    "Universol White 15-0-19+9CaO+2MgO+TE": [
+      "d4c2da04ae6828be6077a91476f6d704d9bcd915e5fa043f150cb6f654eaa22b"
+    ],
+    "Universol Yellow 12-30-12+2.2MgO+TE": [
+      "6a7531683aab772784c89d7698269c4ee1995da3237c4b756a858d2dc7c70c37",
+      "e100c62c58fcbdb4f2eda1d7eaf2c4b0c4c0ec2492745a99ba672f71c2cd7cec"
+    ],
+    "Kalisop Kaliumsulfat granuliert 50 (+53.9)": [
+      "95e6046c920dc8767d9cd299c647becfa917b85a442842fe8fe62c39e4a46737"
+    ],
+    "Yara FRUITCAL": [
+      "6aaa777437d835692d52fa3838154659470378325e8bb98826d974943cc4c3b0"
+    ],
+    "Yara Magnitra-L Magnesiumnitrat": [
+      "673db5347a0ac696069d0bb4df6d9db8c314ccf2252c6c071d8d748af5ab3fe9"
+    ],
+    "Yara Tera FERTICARE CHICORÉE": [
+      "73654e0c919758ccea665f48cd534a37877e44f40adbae32af2282b68cab3f4d"
+    ],
+    "Yara Tera KRISTALON AZUR": [
+      "c376a6c67135616e0221cf4320a929ffcd4bab0643e0473ea75247098ded69a4"
+    ],
+    "Yara Tera KRISTALON AZUR SPEZIAL": [
+      "ecc3be9433559a16512e9ce56b46e06636ccfacd6a832ed0afe0f59ea3f4ff3e"
+    ],
+    "Yara Tera KRISTALON BLAUMARKE": [
+      "9a9d223e63f16c041e53a009115ce14e45d03d63721e18191c44f1d8de663c23"
+    ],
+    "Yara Tera KRISTALON BRAUN": [
+      "6a72d289aa0462e5e3713741ca9a464b41cf873b1296238168ecf268d72dc24c"
+    ],
+    "Yara Tera KRISTALON GELB": [
+      "2e54af121571c16028db8a7fd713c2e232eb69fd1318bdeca26cf53d84f62f69"
+    ],
+    "Yara Tera KRISTALON GRUEN CAL": [
+      "f7d3962133c2b62efaf012b6312ff46ef68bb7a5c50b550c9f37eb7fd82e3b10"
+    ],
+    "Yara Tera KRISTALON GRÜNMARKE": [
+      "f2a7fc8057dcba07158c8f5f9784e1a2b189b73eb350d8d6131ae4c51c2e18b4"
+    ],
+    "Yara Tera KRISTALON ORANGE": [
+      "106574fac7944c297a9bdb5ea0bb0aa0414f925dcfad359c2047b99ed100cf43"
+    ],
+    "Yara Tera KRISTALON ROT": [
+      "804b1486a82329a7c2a213d20b462aa5958a036bcf95904afc164cdbbe4d054a"
+    ],
+    "Yara Tera KRISTALON ROT CALCIUM": [
+      "6eeb92485bc7c4fc848edb742ad50e2fc630e35e68b1264864183a87744458f1"
+    ],
+    "Yara Tera KRISTALON SCARLET": [
+      "4a6afa258c1efbf69ecba8e12c9df8481003859f1d97e45122dc1288db2bf685"
+    ],
+    "Yara Tera KRISTALON SUPER Rot (GENA)": [
+      "153adb20089d3edb84c6fc7d961910a11812da0e358d8e6ec24026228058c987"
+    ],
+    "Yara Tera KRISTALON SUPER Weiß (VEGA)": [
+      "9909d023735b1457faab2d5b38f552729f631bec66f63473f2eb1201a7ad2c2b"
+    ],
+    "Yara Tera KRISTALON WEIßMARKE": [
+      "fa41900e5be0dc8e8a9d8d7aa7baac4440fafbbc08a622a067bbe4a29c02738d"
+    ],
+    "Yara Tera TENSO IRON 58": [
+      "ed9af31cda5a5899e252502f3bb3015923428173e68bf8815624e47d942e9537"
+    ],
+    "Yara TRACER": [
+      "57b388b3e0540d30f361ceee272c8a16c0413c914d1b623515f46d4d9dd49591"
+    ],
+    "Yara UNIKA CALCIUM": [
+      "2e6e71847b7dd8c8e3e55e1c72013d1db86b86ab8e17da9de4934643f8a8b329"
+    ],
+    "Yara UNIKA PLUS": [
+      "aca6e44b608bb3dda9c72c2df16a41b79e6c8e3b58ff85701bf82688d7936e3d"
+    ],
+    "Yara Vita ACTISIL": [
+      "beabd004f943cf89faca9ad2d0c1f38803906586744e3b9fe8ad2dbaa61be47d"
+    ],
+    "CaSO₄·2H₂O": [
+      "d791c0f3c40475d7c2d0576705a1d2e5bc77f63afb5e88eaa1ede6ee46a2d821"
+    ],
+    "Green House Feeding Grow (UK-AU 2019)": [
+      "f43e4ecace065274f52adff1c8135ca7fdeb1fc7643963425f59e2c7163434e2"
+    ],
+    "Green House Feeding Hybrids (UK-AU 2019)": [
+      "0e72f9f1d6ec447eac70c0c0b7f06b3cca4d5ce685b72bcdbd3b36d2182145ae"
+    ],
+    "Green House Feeding Long Flowering (UK-AU 2019)": [
+      "d581cfdf692f619359c7ca5b731638deaecf70fabda788461910e2c8e01a905c"
+    ],
+    "Green House Feeding Short Flowering (UK-AU 2019)": [
+      "3df27d8658cb9db5717de76c910babe6ae9e368c6dd46bf0810e1698dc57f81a"
+    ],
+    "Plagron Hydro Roots": [
+      "4dbdbe8bdb674ee8dbcfca3d63b109a4dd10511484e7b9be25a580068e8d42bc"
+    ],
+    "FloraFlex B1 (US label)": [
+      "42c40e4e15aaaac2c99e61a5f9aadd9c06410ac032e59e07e4e20fed1ae948c3",
+      "8eb217d2d567ded6f5c6b9d6c0bc951a9f140828d04fb807947831422d8bc30d"
+    ],
+    "FloraFlex B2 (US label)": [
+      "a66745afcb257580837589f58783d13f87f129cf49ec710d5c4793efd7bdf6d8",
+      "0cdaaca382c06545997f9434172641cc5f3fc4565e2c5101a4e264c5da4051b3"
+    ],
+    "FloraFlex Bulky B (US label)": [
+      "4271032bf4213ea82afb7399a145816934cc5ca3a5f9596e6c049e9eb527b99a",
+      "10886dfcdb1a0fed2199abd22dba4999df46b4a66bdc8e9ebc1873bfd5eb897a"
+    ],
+    "FloraFlex Full Tilt (US label)": [
+      "8317366e7327f2ef9472e5f4bf9a9a21c7d79f56458a92fa5030d66ad2e2f933"
+    ],
+    "FloraFlex V1 (US label)": [
+      "c4a6050651cfa8df3c44f7995ef757712a83de324cf209683c4a493b7dfa0e11",
+      "bdc65d1306f0ca12f26b7f55fcf18268d6efccccb593aedcb3d0cae27c61169c"
+    ],
+    "FloraFlex V2 (US label)": [
+      "e0fa44608e16f1a12aa237ed38e488c2f4cd0f0a532f53e9ad5e5674785df7d4",
+      "8632200a1e0798edb0acec9cc9e8fd36a0f121db8b176a74f1215d5b8dc78bf5"
+    ],
+    "T.A. DryPart Grow FR FREN70102": [
+      "ffdeb70dd4be212090bb1f19a3368e1160cac33f6d7bb072cf3baa93aa3b1443",
+      "1f169b466c3a5366bb7c8e2be4da1294e26da79587fe011c68eab46d75496e2c"
+    ],
+    "BAC 1 Component Bloom (EN SDS)": [
+      "05f502dee0bea58fa085d90bd440100c7c6688534bb0a4964e3c6272e95d269a"
+    ],
+    "BAC 1 Component Grow (EN SDS)": [
+      "63f3057d989f2e8286624c1a4625eef5acfe38743818c63a34857b6c6da1b4ea"
+    ],
+    "BAC Coco Bloom B (EN SDS)": [
+      "4bbd71d9efdc07912ac49dcdfefdd3196a960b3f0cb932cd1453793ed3ed3a64"
+    ],
+    "BAC Coco Grow A (EN SDS)": [
+      "af4482aa378d5fe23c3903b6c63940cbdf9d13f581a9b3b397ef93c23089e49b"
+    ],
+    "BAC Coco Grow B (EN SDS)": [
+      "7138d02441b3208e2dafb231e3974cc17b1bda28ac740e2784872a68eaaa86b6"
+    ],
+    "BAC F1 Extreme Booster (EN SDS)": [
+      "2c466c8603e8d7b51cf686bb78cf0c486d8caaf72055ad59ad32d7d0b6e8e0f1"
+    ],
+    "BAC Hydro Bloom A (EN SDS)": [
+      "2d465082438794bd4e9827f7d686657a93173018974f3c45718b8d932df90c5a"
+    ],
+    "BAC Hydro Bloom B (EN SDS)": [
+      "557727fecc408898403440c3b8b7f5310300676dc653feba49995e1d7f29d399"
+    ],
+    "BAC Hydro Grow A (EN SDS)": [
+      "3f41eb5568d467fa01c4f5b706b36e7bcff0f914de609f7cd7029c26fec88f3c"
+    ],
+    "BAC Hydro Grow B (EN SDS)": [
+      "bdaddeb930c9902b18726e13b50c7d33e4bbed6b5ff6ce00bf7a82d19254729c"
+    ],
+    "T.A. HyperBloom FR FREN72111 (guaranteed analysis)": [
+      "efd596f4d39a4f98e1d6957c7a0552dae91b8faf6ef3580d7fb245307a74109d",
+      "df8b8983039008cde72c7439056abcd7d2d94c70e8516a55f050375e6d134038"
+    ],
+    "Athena Bloom A (US label)": [
+      "e2f1a69d23ce6ae80a04e6f28e8c1625cd40329a9ef2f8aa28e78d601bcfb5a4",
+      "e03e2e885ad38890b60f4704b6e41d70ee83e96bb55eeba4f4012dd4779d5199"
+    ],
+    "Athena Bloom B (US label)": [
+      "05e82de423ff32054c6c8a627fb436c69437bc62b384dcf38b1f0a9f5e6add48",
+      "6c67af474570355e897aa8919af20baf1be0a3dea2eb40af97f039d15864f244"
+    ],
+    "Athena CaMg (US label)": [
+      "b19461eee006bdbf802b4ee38bd0abcac9572e627a8e214a0ead6a508c5b7668",
+      "6839303b97c039a796af4c0fa39796e6c4fa6f68ea1f8dc7181bd37a5434e555"
+    ],
+    "Athena Fade (US label)": [
+      "90147189de3038abb4c00ab9ef003d91e23750053d51e00f426873e81cb2f494",
+      "4c9347225757643d04d2c5316b13a844b4ef98bab1bb9a0194a0ebab610a87d2"
+    ],
+    "Athena Grow A (US label)": [
+      "0697b8b5ca0762c1ab6ed6c844e40c38b42ce71d269ebd434bff47d663a72757",
+      "0b6dbd5c28607f6cf1cbb02136d8c63a39510dc04b15e258e36d9b80ea674d44"
+    ],
+    "Athena Grow B (US label)": [
+      "8758d64d159f48989e345dd59379b2d796b23d0d65f47456ea06df002fb532f4",
+      "0c30faa17056cb405d9549c047ad59891627cccab4dd127dd22780fc261f4be8"
+    ],
+    "Athena PK (US label)": [
+      "5282f6b58e9beb1f3de646b343db1aa0ff76b40da4a9b521b9d06f4a09488f1d",
+      "4a96aadfdc2272ed2c0bc5925f8a302ecd948840dd7bd3b00124ce9f4bfa7d78"
+    ],
+    "Atami WSP A": [
+      "7158bab28494d1f2c0ff621a3e1c8f6802903a11437c1c250a10146a2dd293bd"
+    ],
+    "Atami WSP B": [
+      "a8472752757bd03f3b0feac04142a75cfd56b07154deb6ec1818dbbb1cd8e3ca",
+      "b5594889bed4cd411a6c65742f9d13741f6234be255ecaa214d62989161452ff"
+    ],
+    "Atami WSP C": [
+      "c80c1c7e60fe7cbcb9e3a52c76bf1dee9875b0f16bc9f32b1dd544282f76c758",
+      "1e3d736e7bc3f9d4b6a4b2396f22a9466ddeefe8151a84461b9bd03ea70a7672"
+    ],
+    "BAC Calmag 2.0 (EN SDS)": [
+      "729b6a79aaabd4eb5d1c317ee7e2a476d3ffad20c4fac2915d95987697b8977e",
+      "8a937afbfa9293bafd057ad4473fdfa55de7a0a8e9e82298a6446d264593fd8b"
+    ],
+    "Mills Start": [
+      "53235ce3d12c15c167cb006bcfc72c47269acd53bd84e1a1749a2debd99706e0"
+    ],
+    "Mills Ultimate PK": [
+      "bed51f8e356713d70e0343fad46f8497de1ba4e652df1a99d91d7775ddf6b4c5"
+    ],
+    "Mills Vitalize": [
+      "8831cdd3082e50c8c202c81e5a4d9755c1a4237d0d4f52e6805e85b3c8190c8b"
+    ],
+    "T.A. DryPart Bloom FR FREN71102": [
+      "31a2a408530cdedd967df0094e0deb358cf1d5b3ee5a1820b4c4a19fe2e52f8d",
+      "44b506e25db38f65412284ee0dff7c94cb0534ccdadb66bbad330d6a771e1514"
+    ],
+    "Atami ATA PK 13-14": [
+      "654744e97ece36637a702079fd2c960c00c0f706a09ffb48bc88473191ca4d37"
+    ],
+    "Atami Bloombastic": [
+      "5e3ea7d3a09ac13073a32b64573dbad7ab67bd3325a6e763662e46a4e3bc6a8d"
+    ],
+    "Atami Rokzbastic": [
+      "dc20667a56ebe6364bbcf5579ac77bdf32f0c04abc07a8f5e4d78d7b12b30597"
+    ],
+    "Atami B’cuzz Hydro B": [
+      "a108e60025f0c6bd009caa40e627bd9e482f6c48dc2410a9224a09268650dfc3"
+    ],
+    "Atami B’cuzz Soil B": [
+      "149e8dc2f45486906b8e73ae9f81839706843b356e3abd302cd8cb87baf9bff9"
+    ],
+    "Atami B’cuzz Blossom Builder Liquid": [
+      "c4aa6171d8a0f58e2ecbbf84d5136da5589b0c3879c7bd50adc94a156ecd7799"
+    ],
+    "Atami B’cuzz Blossom Builder Tabzz": [
+      "943707fbcf537ba28ee86c23cb33cd493c8efb6f37afc3786c99b16dc7b1a630"
+    ],
+    "Dutchpro Massive Powder Shot EU": [
+      "b4ac1fb00ccf70bee58e5a0b2cef84e4530c43993e01565b649c3d18d2f4843a"
+    ],
+    "Plagron Power Buds": [
+      "c3f3887a386d4c88059abdb87a5dd9c8196288443eb753ffb8424a285b2f594c"
+    ],
+    "Plagron Silic Rock": [
+      "b990163aac23121f203ddbc3eefb8315f045ca28147737167a01be6100b3f9e5"
+    ],
+    "T.A. Silicate FR (declared total contents)": [
+      "95a7b5f9b09e1add63754a14bd888548e5510fb6694303aeeb11786063debf2b"
+    ],
+    "BAC Organic Bloom (EN SDS)": [
+      "ce6a44ba70e18eabac7e4db4e5f213ae444dd8f000de65387551c79086206f0e"
+    ],
+    "BAC Organic Grow (EN SDS)": [
+      "86b33bdfa4ee0468eca9899787ec4180f8bdc2c5bcb92778e847229ac61d611a"
+    ],
+    "BAC Organic PK Booster (EN SDS)": [
+      "defc7de81bd20b3db30764dd6e3631cab3b2b56c860f15c7ff7eecc3413a50b3"
+    ],
+    "NaNO3": [
+      "ab6b9fce027e92a656e18d9145d05a945b30d5122df7a12f5827c3f6372e78c0"
+    ],
+    "Ca(H2PO4)2·H2O": [
+      "b60d94df88a3b4ff0bb5e619a213e9297d619af6c7e1036c5a09ae04934073a4"
+    ],
+    "Fe(NO3)3·9H2O": [
+      "da5b1bf7b6d85b456dc56ca9cb16bca81ad29942fe08db0d934bc25b5e105518",
+      "f7ff7d988bd9753c964d7b65d0b2890dd3f32879773c576bd65515c3493292aa"
+    ]
+  }
+}

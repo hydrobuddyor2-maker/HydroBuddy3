@@ -1,0 +1,319 @@
+import { parseAssayInput } from "./formatting.js";
+
+const macro = ["N", "P", "K", "Mg", "Ca", "S", "Si"];
+const trace = ["Fe", "Mn", "Zn", "B", "Cu", "Mo", "Na", "Cl"];
+const commercial = ["N_NO3", "N_NH4", "P", "K", "Mg", "Ca", "S", "Fe", "Mn", "Zn", "B", "Cu", "Si", "Mo", "Na", "Cl"];
+const storageKey = "horticalc.tissue.profiles.v1";
+
+export function mountPlantTissue({ api, i18n }) {
+  const q = (id) => document.getElementById(id);
+  const t = (key) => i18n.t("tissue." + key);
+  const dialog = q("plantTissueDialog");
+  const mode = q("tissueMode");
+  const profile = q("tissueProfile");
+  const name = q("tissueName");
+  const table = q("tissueTable").querySelector("tbody");
+  const inputs = new Map();
+  const cells = new Map();
+  let factory = [];
+  let diagnosisRefs = [];
+  const diagnosisSelect = q("tissueDiagnosisReference");
+  let custom = [];
+  let result = null;
+  let comparisons = [];
+  let generation = 0;
+  let opened = false;
+
+  function status(message) { q("tissueStatus").textContent = message; }
+  function invalidate() {
+    generation += 1;
+    result = null;
+    cells.forEach((cell) => { cell.textContent = ""; });
+    for (const id of ["tissueCompare", "tissueExport"]) q(id).disabled = true;
+    q("tissueDiagnosisReport").replaceChildren();
+    status("");
+  }
+  function activeKeys() { return mode.value === "commercial" ? commercial : [...macro, ...trace]; }
+  function drawRows() {
+    table.replaceChildren();
+    inputs.clear();
+    cells.clear();
+    for (const key of activeKeys()) {
+      const row = table.insertRow();
+      const label = row.insertCell();
+      label.textContent = key + (mode.value !== "commercial" && !macro.includes(key) ? " (mg/kg)" : " (%)");
+      const input = document.createElement("input");
+      input.inputMode = "decimal";
+      input.dataset.tissueElement = key;
+      input.setAttribute("aria-label", label.textContent);
+      input.addEventListener("input", invalidate);
+      row.insertCell().append(input);
+      inputs.set(key, input);
+      cells.set(key, row.insertCell());
+    }
+    invalidate();
+  }
+  function option(label, value) {
+    const item = document.createElement("option");
+    item.textContent = label;
+    item.value = value;
+    return item;
+  }
+  function options(selected = "") {
+    profile.replaceChildren(option(t("manual"), ""));
+    factory.forEach((item, index) => profile.add(option(item.name, "f:" + index)));
+    custom.forEach((item, index) => profile.add(option(item.name, "u:" + index)));
+    profile.value = selected;
+    const editable = profile.value.startsWith("u:");
+    q("tissueUpdate").disabled = !editable;
+    q("tissueDelete").disabled = !editable;
+  }
+  function choose() {
+    const [kind, index] = profile.value.split(":");
+    const selected = kind === "f" ? factory[Number(index)] : custom[Number(index)];
+    inputs.forEach((input, key) => {
+      const value = selected?.composition?.[key];
+      input.value = value == null || (kind === "f" && value === 0) ? "" : String(value);
+    });
+    name.value = selected?.name || "";
+    q("tissueWue").value = selected?.wue == null ? "" : String(selected.wue);
+    options(profile.value);
+    invalidate();
+  }
+  function readNumber(id, optional = false) {
+    const value = parseAssayInput(q(id).value);
+    if ((value === null && !optional) || Number.isNaN(value)) throw new Error(t("invalid"));
+    return value;
+  }
+  function assays() {
+    return Object.fromEntries([...inputs].map(([key, input]) => {
+      const value = parseAssayInput(input.value);
+      if (Number.isNaN(value)) throw new Error(t("invalid"));
+      return [key, value];
+    }));
+  }
+  function requestData() {
+    if (mode.value === "diagnosis") {
+      const ref = diagnosisRefs.find((item) => item.id === diagnosisSelect.value);
+      if (!ref) throw new Error(t("invalid"));
+      return { composition: assays(), reference_id: ref.id, cultivar: q("tissueCultivar").value.trim() || null,
+        crop: ref.crop, stage: ref.stage, organ: ref.organ, sample_basis: ref.sample_basis,
+        sample_matches_reference: q("tissueSampleMatch").checked, possible_spray_contamination: q("tissueSprayed").checked };
+    }
+    if (mode.value === "tissue") {
+      return { composition: assays(), wue_g_dry_per_l: readNumber("tissueWue") };
+    }
+    return {
+      assay_percent: assays(),
+      dose: readNumber("tissueDose"),
+      volume_l: readNumber("tissueVolume") * Number(q("tissueVolumeUnit").value),
+      dose_unit: q("tissueDoseUnit").value,
+      assay_basis: q("tissueBasis").value,
+      density_g_ml: readNumber("tissueDensity", true),
+    };
+  }
+  function errorMessage(error) {
+    status(t("invalid") + (typeof error?.detail === "string" ? ": " + error.detail : ""));
+  }
+  function formatDiagnosticNumber(value) {
+    return Number.isFinite(value) ? new Intl.NumberFormat(i18n.getLocale(), { maximumFractionDigits: 2 }).format(value) : "—";
+  }
+  function reportLine(root, value, tag = "p") {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    root.append(node);
+  }
+  function showBalance(root, label, balance) {
+    reportLine(root, label, "h3");
+    if (!balance.available) {
+      reportLine(root, t(balance.reason));
+      return;
+    }
+    if (balance.preliminary) reportLine(root, t("preliminary"));
+    reportLine(root, Object.entries(balance.indices).map(([key, value]) => key + ": " + formatDiagnosticNumber(value)).join(" | "));
+    reportLine(root, (label === "DRIS" ? "NBI: " : "CND D²: ") + formatDiagnosticNumber(balance.nbi ?? balance.distance_squared));
+    reportLine(root, t("relativeRanking") + ": " + balance.ranking.join(" → "));
+    reportLine(root, balance.source);
+  }
+  function renderDiagnosis(data) {
+    const root = q("tissueDiagnosisReport");
+    root.replaceChildren();
+    for (const row of data.rows) {
+      const range = row.rule ? " (" + row.rule[1] + "–" + row.rule[2] + ")" : "";
+      const delta = Number.isFinite(row.deviation_percent) ? " | Δ " + formatDiagnosticNumber(row.deviation_percent) + "%" : "";
+      cells.get(row.element).textContent = t(row.status) + range + delta;
+    }
+    reportLine(root, t("priorityTitle"), "h3");
+    const rows = new Map(data.rows.map((row) => [row.element, row]));
+    for (const key of data.priorities) {
+      const row = rows.get(key);
+      reportLine(root, row.priority + ". " + key + " — " + t(row.status) + " | Δ " + formatDiagnosticNumber(row.deviation) + " " + row.unit + " (" + formatDiagnosticNumber(row.deviation_percent) + "%) — " + t(row.action));
+    }
+    for (const row of data.rows.filter((item) => item.action === "resample")) {
+      reportLine(root, row.element + " — " + t(row.action));
+    }
+    reportLine(root, t("noDoseInference"));
+    showBalance(root, "DRIS", data.dris);
+    showBalance(root, "CND", data.cnd);
+  }
+  async function calculate() {
+    const version = ++generation;
+    result = null;
+    cells.forEach((cell) => { cell.textContent = ""; });
+    for (const id of ["tissueCompare", "tissueExport"]) q(id).disabled = true;
+    try {
+      const tissue = mode.value === "tissue";
+      const endpoint = mode.value === "diagnosis" ? "/plant-tissue/diagnose" : tissue ? "/plant-tissue/calculate" : "/plant-tissue/commercial";
+      const data = await api.postJson(endpoint, requestData(), t("invalid"));
+      if (version !== generation) return null;
+      result = data;
+      if (data.rows) {
+        renderDiagnosis(data);
+        q("tissueExport").disabled = false;
+        status(t("done"));
+        return data;
+      }
+      cells.forEach((cell, key) => {
+        const value = data.targets_mg_per_l[tissue && key === "N" ? "N_total" : key];
+        cell.textContent = value == null ? "—" : String(value);
+      });
+      q("tissueCompare").disabled = false;
+      q("tissueExport").disabled = false;
+      status(t("done"));
+      return data;
+    } catch (error) {
+      if (version === generation) errorMessage(error);
+      return null;
+    }
+  }
+  function persist(next) {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    custom = next;
+  }
+  async function save(update) {
+    try {
+      const label = name.value.trim();
+      if (!label || label.length > 160) throw new Error(t("invalid"));
+      const input = requestData();
+      const index = update && profile.value.startsWith("u:") ? Number(profile.value.slice(2)) : -1;
+      if (factory.some((item) => item.name === label) || custom.some((item, i) => i !== index && item.name === label)) {
+        status(t("duplicate")); return;
+      }
+      const version = generation;
+      const data = await api.postJson("/plant-tissue/calculate", input, t("invalid"));
+      if (version !== generation || data.method !== "hydrobuddy-tissue-wue-dry-mass") return;
+      const next = [...custom];
+      const entry = { name: label, composition: input.composition, wue: input.wue_g_dry_per_l };
+      if (index >= 0) next[index] = entry; else next.push(entry);
+      persist(next);
+      options("u:" + (index < 0 ? next.length - 1 : index));
+      status(t("saved"));
+    } catch (error) { errorMessage(error); }
+  }
+  function reset() {
+    profile.value = "";
+    name.value = "";
+    for (const id of ["tissueWue", "tissueDose", "tissueDensity"]) q(id).value = "";
+    q("tissueVolume").value = "1";
+    q("tissueVolumeUnit").value = "1";
+    q("tissueDoseUnit").value = "g";
+    q("tissueBasis").value = "w/w";
+    options();
+    drawRows();
+  }
+  function changeMode() {
+    q("tissueProfilePanel").hidden = mode.value !== "tissue";
+    q("tissueCommercialPanel").hidden = mode.value !== "commercial";
+    q("tissueDiagnosisPanel").hidden = mode.value !== "diagnosis";
+    q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L";
+    q("tissueSampleMatch").checked = false;
+    q("tissueSprayed").checked = false;
+    reset();
+  }
+  function comparisonRows() {
+    const root = q("tissueComparisons");
+    root.replaceChildren();
+    if (!comparisons.length) return;
+    const grid = document.createElement("table");
+    const head = grid.createTHead().insertRow();
+    head.insertCell().textContent = "mg/L";
+    comparisons.forEach((item) => { head.insertCell().textContent = item.name; });
+    const body = grid.createTBody();
+    for (const key of [...new Set(comparisons.flatMap((item) => Object.keys(item.targets)))]) {
+      const row = body.insertRow();
+      row.insertCell().textContent = key;
+      comparisons.forEach((item) => { row.insertCell().textContent = item.targets[key] ?? "—"; });
+    }
+    root.append(grid);
+  }
+  function exportCsv() {
+    if (!result) return;
+    const rows = result.rows
+      ? [["element", "value", "unit", "status", "deviation", "deviation_percent", "priority", "action", "DRIS", "CND", "source"],
+        ...result.rows.map((row) => [row.element, row.value, row.unit, row.status, row.deviation, row.deviation_percent, row.priority, row.action, result.dris.indices?.[row.element], result.cnd.indices?.[row.element], result.source])]
+      : [["element", "mg/L"], ...Object.entries(result.targets_mg_per_l)];
+    const file = new Blob([rows.map((row) => row.map((value) => value ?? "").join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "horticalc-plant-tissue.csv";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  q("openPlantTissue").addEventListener("click", async () => {
+    dialog.showModal();
+    if (opened) return;
+    try {
+      const [bank, diagnoses] = await Promise.all([api.getJson("/plant-tissue/profiles", t("invalid")), api.getJson("/plant-tissue/diagnosis-references", t("invalid"))]);
+      factory = bank.profiles;
+      diagnosisRefs = diagnoses.references;
+      diagnosisOptions();
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      if (!Array.isArray(saved)) throw new Error(t("invalid"));
+      custom = saved;
+      options();
+      drawRows();
+      opened = true;
+    } catch (error) { errorMessage(error); }
+  });
+  function showReference() {
+    const selected = diagnosisRefs.find((ref) => ref.id === diagnosisSelect.value);
+    q("tissueReferenceScope").textContent = selected ? t(selected.scope_key) + " — " + selected.source : "";
+    q("tissueContextDetails").textContent = selected ? [t(selected.crop), t(selected.stage), t(selected.organ), selected.cultivar || t("pooledCultivar")].join(" | ") : "";
+    q("tissueSampleMatch").checked = false;
+    invalidate();
+  }
+  function diagnosisOptions() {
+    const selected = diagnosisSelect.value;
+    diagnosisSelect.replaceChildren(...diagnosisRefs.map((ref) => option(t(ref.label_key), ref.id)));
+    if (diagnosisRefs.some((ref) => ref.id === selected)) diagnosisSelect.value = selected;
+    showReference();
+  }
+  diagnosisSelect.addEventListener("change", showReference);
+  q("tissueCultivar").addEventListener("input", invalidate);
+  for (const id of ["tissueSampleMatch", "tissueSprayed"]) q(id).addEventListener("change", invalidate);
+  profile.addEventListener("change", choose);
+  mode.addEventListener("change", changeMode);
+  for (const id of ["tissueWue", "tissueDose", "tissueVolume", "tissueVolumeUnit", "tissueDoseUnit", "tissueBasis", "tissueDensity"]) q(id).addEventListener("input", invalidate);
+  q("tissueCalculate").addEventListener("click", calculate);
+  q("tissueSave").addEventListener("click", () => save(false));
+  q("tissueUpdate").addEventListener("click", () => save(true));
+  q("tissueDelete").addEventListener("click", () => {
+    if (!profile.value.startsWith("u:") || !window.confirm(t("deleteConfirm"))) return;
+    try {
+      const index = Number(profile.value.slice(2));
+      persist(custom.filter((_, i) => i !== index));
+      reset();
+    } catch (error) { errorMessage(error); }
+  });
+  q("tissueReset").addEventListener("click", reset);
+  q("tissueCompare").addEventListener("click", () => {
+    if (!result?.targets_mg_per_l) return;
+    if (comparisons.length >= 12) { status(t("limit")); return; }
+    comparisons.push({ name: mode.value === "tissue" ? name.value || t("manual") : t("commercialName"), targets: { ...result.targets_mg_per_l } });
+    comparisonRows();
+  });
+  q("tissueClearCompare").addEventListener("click", () => { comparisons = []; comparisonRows(); });
+  q("tissueExport").addEventListener("click", exportCsv);
+  i18n.onLocaleChange(() => { options(profile.value); diagnosisOptions(); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; });
+}

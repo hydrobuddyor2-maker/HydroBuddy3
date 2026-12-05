@@ -1,0 +1,21 @@
+{
+  "source_repository": "luxynohome-commits/agrinest2",
+  "source_commit": "74ea5fe794bfa1595cf661dc75c3917427201153",
+  "source_path": "source/AgrinesRO/science-tools/",
+  "files": {
+    "soil_interpreter.py": "c795811d2f9707667688f8a7a1b92c4b1b0dac4f",
+    "soil_threshold_engine.py": "c22a733ccb7d700a84260b28d215c0a1783245f5",
+    "soil_consultation.py": "8f9dcbd73b3baa6c2ea24793f92ea54da75f8e92",
+    "soil_expert_report.py": "23ffc3d5055c523a6221133cb492ee4c908562b0",
+    "soil_threshold_bank.json": "43a80bd7d34993c43748ec6849445373417ca863",
+    "soil_consultation_bank.json": "5e1aa7634e18b42b566ea3d50945a9273371db4d",
+    "soil_expert_bank.json": "d35ffe610ca3a554e63c6ae1624bcc8782f97520",
+    "soil_metals_reference.json": "d3d6c14b06531e20672b6b93e9f5dcd1f41eadc5",
+    "climate_core/__init__.py": "3ec45cce51cc15886cfa3ebd2af5071e0de9b1e7",
+    "climate_core/climate.py": "92a9834d912994ddb55f08f381ac2c654932de32",
+    "climate_core/climate_monitor.py": "5060b7f5092e24e3f8699577510669d76e5ccc3b",
+    "climate_core/manual_entry.py": "7beddcd499644f82660141d761bc95001358a84c",
+    "climate_core/manual_advice.py": "bab4f1e3930507f2c498f2389aaded46946a4f53",
+    "climate_core/vpd_chart.py": "6a1c15ed880dca59cc4f78e87d932081ddb98dad"
+  }
+}

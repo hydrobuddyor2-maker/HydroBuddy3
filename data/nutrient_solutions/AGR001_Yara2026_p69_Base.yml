@@ -1,0 +1,20 @@
+{
+  "name": "Microgreens | Water hydroponic | Base | Yara 2026",
+  "source": "Van der Lugt et al., Nutrient Solutions for Greenhouse Crops, 5th ed. January 2026, p. 69, fertigation column (not root-zone), Yara/SQM/Nouryon/Eurofins Agro. https://www.yara.be/contentassets/8845374c86734386b7362c263ab25d43/nutrient-solutions-for-greenhouse-crops-v5.pdf",
+  "targets_mg_per_l": {
+    "N_NO3": 203,
+    "N_NH4": 12,
+    "N_total": 215,
+    "P": 39,
+    "K": 211,
+    "Ca": 170,
+    "Mg": 67,
+    "S": 72,
+    "Fe": 1.96,
+    "Mn": 0.55,
+    "Zn": 0.327,
+    "B": 0.378,
+    "Cu": 0.064,
+    "Mo": 0.096
+  }
+}
