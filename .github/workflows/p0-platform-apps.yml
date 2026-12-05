@@ -1,0 +1,221 @@
+name: P0 complete local web and mobile applications
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p0-platform-apps.yml'
+      - 'api/**'
+      - 'src/horticalc/**'
+      - 'frontend/**'
+      - 'assets/horticalc.*'
+      - 'data/**'
+      - 'recipes/**'
+      - 'pyproject.toml'
+      - 'constraints-release.txt'
+      - 'scripts/build_offline_web.py'
+      - 'scripts/offline_service_worker.js'
+      - 'scripts/p0_web_app.cjs'
+      - 'scripts/p0_native_app.js'
+      - 'scripts/p0_ui_scenario.js'
+      - 'scripts/p0_stock_parity.mjs'
+      - 'scripts/stock_smoke.cjs'
+      - 'scripts/p0_mobile/**'
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Validate mobile shell scripts before building packages
+        shell: bash
+        run: |
+          for script in scripts/p0_mobile/*.sh; do
+            echo "Syntax check: $script"
+            bash -n "$script"
+          done
+      - name: Stage locked browser runtime and API dependencies
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p p0-platform/distribution p0-platform/wheels p0-platform/results
+          curl --fail --location --retry 3 https://github.com/pyodide/pyodide/releases/download/314.0.1/pyodide-314.0.1.tar.bz2 -o p0-platform/runtime.tar.bz2
+          tar -xjf p0-platform/runtime.tar.bz2 -C p0-platform/distribution --strip-components=1
+          python -m pip download --only-binary=:all: --platform pyemscripten_2026_0_wasm32 --python-version 314 --implementation cp --abi cp314 --dest p0-platform/wheels \
+            pydantic_core==2.50.4 pydantic==2.14.3 fastapi==0.162.5 starlette==1.7.0 \
+            anyio==4.16.0 annotated-doc==0.0.6 annotated-types==0.8.0 idna==3.19 \
+            typing-inspection==0.4.5 typing_extensions==4.16.0 opentelemetry-api==1.45.3
+          python scripts/build_offline_web.py --distribution p0-platform/distribution --wheelhouse p0-platform/wheels --output p0-platform/web
+          python scripts/prepare_lab_fixture.py > p0-platform/fixture.json
+          npm ci
+      - name: Store web distribution
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: horticalc-web
+          path: p0-platform/web
+          if-no-files-found: error
+      - name: Store reference fixture
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: p0-fixture
+          path: p0-platform/fixture.json
+          if-no-files-found: error
+  web:
+    needs: bundle
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: horticalc-web
+          path: p0-platform/web
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: p0-fixture
+          path: p0-platform
+      - name: Install existing frontend test dependencies
+        run: npm ci
+      - name: Test full original UI and API across network loss and cold reload
+        shell: bash
+        run: |
+          mkdir -p p0-platform/results
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory p0-platform/web &
+          server=$!
+          trap "kill $server 2>/dev/null || true" EXIT
+          for i in {1..30}; do curl -fs http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node scripts/p0_web_app.cjs
+      - name: Store browser results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: p0-web-results
+          path: p0-platform/results
+          if-no-files-found: warn
+  android:
+    needs: bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: horticalc-web
+          path: p0-platform/web
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: p0-fixture
+          path: p0-platform
+      - name: Build original UI and engine as actual Android packages
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          # Resolve Maven Central artifacts through Google's Central mirror on
+          # hosted CI. Preserve Google's Android repository and plugin sources.
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/p0-central.gradle" <<'GRADLE'
+          // Repository callbacks during creation can run before mavenCentral()
+          // has assigned its URL. Rewrite configured repositories before runtime
+          // classpath resolution, including Capacitor's library subprojects.
+          def redirectCentral = { repositories ->
+              repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).each { repository ->
+                  if (repository.url?.host == 'repo.maven.apache.org') {
+                      repository.url = URI.create('https://maven-central.storage-download.googleapis.com/maven2/')
+                      println("P0 Maven Central mirror: " + repository.url)
+                  }
+              }
+          }
+          gradle.settingsEvaluated { settings ->
+              redirectCentral(settings.dependencyResolutionManagement.repositories)
+          }
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects { project ->
+                  redirectCentral(project.repositories)
+              }
+          }
+          GRADLE
+          bash scripts/p0_mobile/build-android.sh p0-platform/web p0-platform/android p0-platform/packages
+      - name: Install test variant and exercise actual Android WebView
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          bash scripts/p0_mobile/inject-smoke.sh android p0-platform/android p0-platform/fixture.json
+          (cd p0-platform/android/android && ./gradlew --no-daemon assembleDebug)
+          bash scripts/p0_mobile/android-smoke.sh p0-platform/android/android/app/build/outputs/apk/debug/app-debug.apk p0-platform/android-results
+      - name: Save actual Android packages and test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: horticalc-android
+          path: |
+            p0-platform/packages
+            p0-platform/android-results
+          if-no-files-found: warn
+  ios:
+    needs: bundle
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: horticalc-web
+          path: p0-platform/web
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: p0-fixture
+          path: p0-platform
+      - name: Build actual native iOS simulator application
+        shell: bash
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          xcodebuild -version
+          xcrun simctl list runtimes
+          bash scripts/p0_mobile/prepare.sh ios p0-platform/web p0-platform/ios
+          mkdir -p p0-platform/packages
+          xcodebuild -project p0-platform/ios/ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath p0-platform/ios-build CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --sequesterRsrc --keepParent p0-platform/ios-build/Build/Products/Debug-iphonesimulator/App.app p0-platform/packages/HortiCalc-iOS-simulator.zip
+          cp p0-platform/ios/package-lock.json p0-platform/packages/ios-package-lock.json
+      - name: Install and test actual WKWebView on iOS simulator
+        shell: bash
+        run: |
+          bash scripts/p0_mobile/inject-smoke.sh ios p0-platform/ios p0-platform/fixture.json
+          xcodebuild -project p0-platform/ios/ios/App/App.xcodeproj -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath p0-platform/ios-build CODE_SIGNING_ALLOWED=NO build
+          bash scripts/p0_mobile/ios-smoke.sh p0-platform/ios-build/Build/Products/Debug-iphonesimulator/App.app p0-platform/ios-results
+      - name: Build unsigned device binary
+        shell: bash
+        run: |
+          # Restore the clean web distribution before compiling the device variant.
+          rm -rf p0-platform/ios/www
+          cp -R p0-platform/web p0-platform/ios/www
+          (cd p0-platform/ios && npm uninstall @capacitor/filesystem && npx cap sync ios)
+          xcodebuild -project p0-platform/ios/ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath p0-platform/ios-device CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --sequesterRsrc --keepParent p0-platform/ios-device/Build/Products/Release-iphoneos/App.app p0-platform/packages/HortiCalc-iOS-device-unsigned.zip
+      - name: Save native iOS packages and simulator evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: horticalc-ios
+          path: |
+            p0-platform/packages
+            p0-platform/ios-results
+          if-no-files-found: warn

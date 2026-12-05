@@ -1,0 +1,34 @@
+name: Plant tissue scientific acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/horticalc/tissue*'
+      - 'src/horticalc/plant_tissue.py'
+      - 'api/plant_tissue.py'
+      - 'frontend/app/plant_tissue.js'
+      - 'frontend/i18n/tissue_messages.js'
+      - 'tests/test_tissue*'
+      - 'tests/test_plant_tissue.py'
+      - '.github/workflows/plant-tissue-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy>=1.26' 'scipy>=1.11' 'PyYAML>=6' fastapi uvicorn httpx pytest 'ruff==0.17.1' 'cryptography==47.0.0' pyserial==3.5
+      - name: Execute all actual tissue regression tests
+        run: python -m pytest -ra tests/test_plant_tissue.py tests/test_tissue_diagnosis.py tests/test_tissue_balance.py
+      - name: Check production and test source formatting and lint
+        run: |
+          python -m ruff format --check src/horticalc/plant_tissue.py src/horticalc/tissue_diagnosis.py src/horticalc/tissue_balance.py api/plant_tissue.py tests/test_plant_tissue.py tests/test_tissue_diagnosis.py tests/test_tissue_balance.py
+          python -m ruff check src/horticalc/plant_tissue.py src/horticalc/tissue_diagnosis.py src/horticalc/tissue_balance.py api/plant_tissue.py tests/test_plant_tissue.py tests/test_tissue_diagnosis.py tests/test_tissue_balance.py

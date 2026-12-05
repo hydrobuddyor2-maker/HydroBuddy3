@@ -1,0 +1,27 @@
+name: AGR002 nutrient diagnostics acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agr002-diagnostics.yml'
+      - 'src/horticalc/**'
+      - 'api/app.py'
+      - 'tests/test_nutrient_diagnostics.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy>=1.26' 'scipy>=1.11' 'PyYAML>=6' fastapi uvicorn httpx pytest 'ruff==0.17.1' 'cryptography==47.0.0'
+      - run: python -m pytest -s -q tests/test_nutrient_diagnostics.py tests/test_solver_osmosis_consistency.py
+      - run: python -m ruff format --check src/horticalc/nutrient_diagnostics.py src/horticalc/core.py src/horticalc/solver.py api/app.py tests/test_nutrient_diagnostics.py
+      - run: python -m ruff check src/horticalc/nutrient_diagnostics.py src/horticalc/core.py src/horticalc/solver.py api/app.py tests/test_nutrient_diagnostics.py

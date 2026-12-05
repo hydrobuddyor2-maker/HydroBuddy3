@@ -1,0 +1,28 @@
+name: AGR-001 active bank acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/nutrient_solutions/**'
+      - 'data/fertilizers.csv'
+      - 'data/agr001_bank_manifest.json'
+      - 'tests/test_agr001_bank.py'
+      - '.github/workflows/agr001-bank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy>=1.26' 'scipy>=1.11' 'PyYAML>=6' fastapi uvicorn httpx pytest 'cryptography==47.0.0'
+      - env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -s -q tests/test_agr001_bank.py tests/test_nutrient_solution_profiles.py tests/test_agrinest_lab_21666.py

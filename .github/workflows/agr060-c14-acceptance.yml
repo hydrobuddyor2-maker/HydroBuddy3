@@ -1,0 +1,49 @@
+name: AGR060 C14 independent acceptance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/agr060-c14-acceptance.yml'
+      - 'src/horticalc/injection_*.py'
+      - 'src/horticalc/industrial_*.py'
+      - 'src/horticalc/stock_solutions.py'
+      - 'api/app.py'
+      - 'tests/test_injection_session.py'
+      - 'tests/test_industrial_runner.py'
+      - 'tests/test_industrial_modbus.py'
+
+permissions:
+  contents: read
+
+jobs:
+  criteria:
+    name: ${{ matrix.criterion }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - criterion: "C14.1"
+            tests: tests/test_injection_session.py::test_c14_1_no_carrier_flow_cancels_proposal_and_latches tests/test_injection_session.py::test_c14_inventory_exhaustion_removes_active_targets tests/test_injection_session.py::test_c14_idle_channel_counter_must_not_show_delivery
+          - criterion: "C14.2"
+            tests: tests/test_injection_session.py::test_c14_2_faults_cancel_proposals_and_prevent_restart tests/test_industrial_runner.py::test_rtu_observation_session_reuses_stock_service tests/test_industrial_runner.py::test_c14_default_watchdog_latches_before_next_scan tests/test_industrial_runner.py::test_c14_bound_early_stop_persists_across_restart tests/test_industrial_runner.py::test_c14_scan_deadline_rejects_before_any_observed_record tests/test_industrial_modbus.py::test_c14_dispatcher_unexpected_interruption_latches
+          - criterion: "C14.3 additional interlocks"
+            tests: tests/test_injection_session.py::test_c14_3_declared_interlock_requires_coherent_valid_evidence tests/test_industrial_runner.py::test_c14_terminal_clock_regression_preserves_verified_journal tests/test_injection_session.py::test_c14_counter_time_coherence_is_separate_from_flow_time
+          - criterion: "C14 integrated"
+            tests: tests/test_injection_session.py::test_c14_integrated_stop_does_not_change_recipe_or_rearm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.13"
+      - name: Install existing GTK test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes build-essential gir1.2-gtk-3.0 gir1.2-webkit2-4.1 libcairo2-dev libgirepository1.0-dev pkg-config python3-dev python3-gi python3-gi-cairo
+      - name: Run independent acceptance using existing test entrypoint
+        run: python scripts/test.py --pytest-only -q ${{ matrix.tests }}

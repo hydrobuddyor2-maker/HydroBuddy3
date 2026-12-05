@@ -1,0 +1,43 @@
+name: AGR017 relative minimax acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/horticalc/solver.py'
+      - 'src/horticalc/solver_config.py'
+      - 'src/horticalc/priority_solver.py'
+      - 'tests/test_relative_minimax.py'
+      - 'tests/test_relative_minimax_bank.py'
+      - '.github/workflows/agr017-relative-minimax.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  staged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.11'
+      - name: Install existing scientific dependencies
+        run: python -m pip install 'numpy>=1.26' 'scipy>=1.11' 'PyYAML>=6' fastapi uvicorn httpx2 httpx pytest ruff 'cryptography==47.0.0'
+      - name: HiGHS and existing solver regression
+        env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -q tests/test_solver_hierarchical.py tests/test_balanced_nutrients.py tests/test_solver_n_total_governor.py tests/test_nutrient_diagnostics.py
+      - name: Actual new API and dose reconstruction
+        env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -s -q tests/test_relative_minimax.py
+      - name: All active formula profiles with two water cases
+        env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -s -q tests/test_relative_minimax_bank.py
+      - name: Formatting and lint
+        run: |
+          python -m ruff format --check src/horticalc/solver.py src/horticalc/solver_config.py src/horticalc/priority_solver.py tests/test_relative_minimax.py tests/test_relative_minimax_bank.py
+          python -m ruff check src/horticalc/solver.py src/horticalc/solver_config.py src/horticalc/priority_solver.py tests/test_relative_minimax.py tests/test_relative_minimax_bank.py

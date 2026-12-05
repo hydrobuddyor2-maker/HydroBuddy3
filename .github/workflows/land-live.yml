@@ -1,0 +1,31 @@
+name: Live satellite land assessment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/app/land_*.js'
+      - 'tests/frontend/land*.test.mjs'
+      - 'scripts/land_live.mjs'
+      - 'scripts/land_farmer_live.mjs'
+      - '.github/workflows/land-live.yml'
+permissions:
+  contents: read
+jobs:
+  real-providers:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Offline geometry and provider validation
+        run: node --test tests/frontend/land*.test.mjs
+      - name: Real Sentinel-2 and ISRIC network requests
+        run: node scripts/land_live.mjs
+      - name: Real historical maps, uncertainty and EOPF statistics
+        if: always()
+        run: node scripts/land_farmer_live.mjs

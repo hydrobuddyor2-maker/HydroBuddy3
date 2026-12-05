@@ -1,0 +1,56 @@
+name: AGR017 focused regression repair
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/test_fixed_preparation_temperature.py'
+      - 'tests/test_stock_temperature_range.py'
+      - 'scripts/state_smoke.cjs'
+      - 'src/horticalc/data_io.py'
+      - 'src/horticalc/fertilizer_migration.py'
+      - 'api/app.py'
+      - 'tests/test_resource_catalogue_performance.py'
+      - 'frontend/app/**'
+      - '.github/workflows/agr017-regression-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          python -m pip install 'numpy>=1.26' 'scipy>=1.11' 'PyYAML>=6' fastapi uvicorn httpx2 httpx pytest ruff 'cryptography==47.0.0'
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify temperature policy
+        env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -q tests/test_fixed_preparation_temperature.py tests/test_stock_temperature_range.py tests/test_extended_stock_delivery.py
+      - name: Verify resource catalogue read counts and migrations
+        env:
+          PYTHONPATH: 'src:.'
+        run: python -m pytest -q tests/test_resource_catalogue_performance.py tests/test_browser_catalogue_migration.py tests/test_catalogue_evidence_rename.py
+      - name: Browser state regression (three independent executions)
+        env:
+          PYTHONPATH: 'src:.'
+        run: |
+          status=0
+          for trial in 1 2 3; do
+            echo "BROWSER_TRIAL=$trial"
+            python -m pytest -s -q tests/test_frontend_browser_smoke.py -k state_smoke || status=1
+          done
+          exit "$status"

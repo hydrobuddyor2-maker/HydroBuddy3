@@ -1,0 +1,20 @@
+name: AGR017 relative minimax UI acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'tests/frontend/**'
+      - '.github/workflows/agr017-relative-ui.yml'
+  workflow_dispatch:
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run test:unit
