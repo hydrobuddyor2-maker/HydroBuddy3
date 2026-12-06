@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { URL } = require("node:url");
 const { chromium } = require("playwright");
 
 const candidates = process.platform === "win32"
