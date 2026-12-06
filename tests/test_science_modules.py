@@ -200,8 +200,8 @@ def test_soil_ph_and_carbon_numeric_screening(api_client):
             [
                 "moderate_salinity",
                 "alkaline",
-                "high",
-                "high",
+                "adequate",
+                "adequate",
                 "high",
                 "high",
                 "high",
@@ -276,3 +276,37 @@ def test_iran_lab_cadmium_limits(api_client, ph, limit, status):
     assert row["status"] == status
     assert row["bands"][0]["upper"] == limit
     assert result["metal_assessments"]["Cd_total"]["limit"] == limit
+
+
+@pytest.mark.parametrize("profile", [None, "iran_lab_general", "iran_calcareous_olsen", "fao_mediterranean_greenhouse"])
+@pytest.mark.parametrize(
+    "oc,nitrogen,oc_status,n_status",
+    [
+        (0.39, 0.04, "very_low", "very_low"),
+        (0.43, 0.04, "low", "very_low"),
+        (1.49, 0.099, "low", "low"),
+        (1.5, 0.1, "adequate", "adequate"),
+        (2.0, 0.2, "adequate", "adequate"),
+        (3.74, 0.37, "adequate", "adequate"),
+    ],
+)
+def test_shared_lab_reserve_ratings(api_client, profile, oc, nitrogen, oc_status, n_status):
+    data = {
+        "measurements": {
+            "OC": measurement(oc, "walkley_black", "%"),
+            "N_total": measurement(nitrogen, "kjeldahl", "%"),
+            "P": measurement(48.16, "olsen"),
+        }
+    }
+    if profile is not None:
+        data["profile"] = profile
+    response = api_client.post("/soil-test/diagnose", json={"data": data})
+    assert response.status_code == 200, response.text
+    rows = {row["key"]: row for row in response.json()["laboratory_report"]["rows"]}
+    assert rows["OC"]["status"] == oc_status
+    assert rows["N_total"]["status"] == n_status
+    assert rows["P"]["status"] == "adequate"
+    assert rows["OC"]["value"] == oc
+    assert rows["N_total"]["value"] == nitrogen
+    assert not rows["OC"]["toxicity_confirmed"]
+    assert not rows["N_total"]["toxicity_confirmed"]
