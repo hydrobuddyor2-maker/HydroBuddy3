@@ -504,10 +504,25 @@ async function assertStockReviewAndScaling(page) {
   const repeatedPlan = await (await repeated).json();
   assert.equal(repeatedPlan.settings.material_fingerprints[material], oldFingerprint);
   assert.equal(repeatedPlan.exportable, false);
+  const reviewResponse = page.waitForResponse((response) =>
+    response.url().endsWith("/stock-solutions/plan") &&
+    response.request().postDataJSON().settings.material_fingerprints[material] !== oldFingerprint);
   await page.locator("#stockFindings button", { hasText: "Assignment reviewed" }).click();
+  const reviewedResponse = await reviewResponse;
+  assert.equal(reviewedResponse.status(), 200);
+  const reviewedPlan = await reviewedResponse.json();
+  const reviewedFingerprint = reviewedPlan.settings.material_fingerprints[material];
+  assert.match(reviewedFingerprint, /^[a-f0-9]{64}$/);
+  assert.notEqual(reviewedFingerprint, oldFingerprint);
+  assert.equal(reviewedPlan.exportable, true);
   await page.waitForFunction(() => !document.querySelector("#copyStocks").disabled);
   assert.equal(await page.locator("#stockFindings button").count(), 0);
-  assert.notEqual(await page.evaluate((name) => JSON.parse(globalThis.localStorage.getItem("last_solution_calculated")).stock_solution.material_fingerprints[name], material), oldFingerprint);
+  // Snapshot writes are serialized and await the catalogue conversion API.
+  // Wait for the actual persisted fingerprint, not just the rendered plan.
+  await page.waitForFunction(({ name, fingerprint }) => {
+    const saved = JSON.parse(globalThis.localStorage.getItem("last_solution_calculated"));
+    return saved?.stock_solution?.material_fingerprints?.[name] === fingerprint;
+  }, { name: material, fingerprint: reviewedFingerprint });
 
   const scaled = page.waitForResponse((response) => response.url().endsWith("/stock-solutions/plan") && response.request().postDataJSON().recipe.liters === 20);
   await page.locator("#configLiters").fill("20");
