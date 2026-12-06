@@ -161,3 +161,30 @@ def test_source_water_ph_without_matching_temperature_cannot_supply_final_chemis
     assert linked["carrier"]["samples"][0]["status"] == "insufficient_evidence"
     assert linked["fully_mixed_final"]["samples"][0]["status"] == "insufficient_evidence"
     assert not linked["physical_approval"]
+
+
+def test_research_range_uses_source_ph_at_its_declared_temperature(api_client):
+    response = api_client.post(
+        "/stock-solutions/plan",
+        json={
+            "recipe": {"liters": 1000, "fertilizers": [], "water_mg_l": {}, "osmosis_percent": 100},
+            "settings": {
+                "mode": "direct",
+                "temperature_policy": "research_range",
+                "carrier_temperature": {
+                    "temperature_c": 20,
+                    "chemistry_evidence": {"measured_ph": 7, "inorganic_carbon_mmol_per_l": 0},
+                },
+                "final_temperature": {"temperature_c": 20},
+            },
+        },
+    )
+    assert response.status_code == 200, response.text
+    linked = response.json()["precipitation_chemistry"]["recipe_linked"]
+    balance = linked["carrier"]["source_water_balance"]
+    assert balance["status"] == "calculated", balance
+    assert balance["temperature_c"] == 20
+    assert balance["measured_ph"] == 7
+    assert balance["derived_evidence"]["inorganic_carbon_mmol_per_l"] == 0
+    assert linked["carrier"]["samples"][0]["ph"] == 7
+    assert not linked["physical_approval"]

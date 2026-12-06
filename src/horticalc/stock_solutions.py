@@ -2083,8 +2083,10 @@ def _recipe_linked_chemistry(
         ro_water_mg_l=source_water.ro_mg_per_l,
     )
     carrier_balance = {}
-    if carrier.get("temperature_c") == PREPARATION_TEMPERATURE_C:
-        carrier_balance = source_water_chemistry(carrier_calc, mm, carrier.get("chemistry_evidence") or {})
+    if carrier.get("temperature_c") is not None:
+        carrier_balance = source_water_chemistry(
+            carrier_calc, mm, carrier.get("chemistry_evidence") or {}, temperature_c=carrier["temperature_c"]
+        )
     carrier_derived = carrier_balance.get("derived_evidence", {})
     carrier_report = assess_recipe_inventory(
         carrier_calc, mm, carrier, derived_evidence=carrier_derived, provisional_water=bool(carrier_derived)
