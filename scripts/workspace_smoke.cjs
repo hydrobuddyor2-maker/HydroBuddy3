@@ -1,9 +1,26 @@
 const assert = require("node:assert/strict");
 
 async function assertAdaptivePresentation(page) {
-  const plannedTools = page.locator(".context-tool-grid button");
-  assert.equal(await plannedTools.count(), 3);
-  for (const button of await plannedTools.all()) assert.equal(await button.isDisabled(), true);
+  const tools = page.locator(".context-tool-grid button");
+  assert.equal(await tools.count(), 4);
+  for (const id of ["openPlantTissue", "openSoilTest", "openClimate", "openLandAssessment"]) {
+    assert.equal(await page.locator("#" + id).isEnabled(), true);
+  }
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#plantTissueDialog").waitFor({ state: "visible" });
+  await page.locator("#tissueCalculate:not([disabled])").waitFor();
+  await page.locator("#openSoilTest").click();
+  await page.locator("#soilTestDialog").waitFor({ state: "visible" });
+  await page.locator("#soilCalculate:not([disabled])").waitFor();
+  assert.equal(await page.locator("#plantTissueDialog").isVisible(), false);
+  await page.locator("#openClimate").click();
+  await page.locator("#climateDialog[open]").waitFor();
+  await page.locator('#climateDialog form[method="dialog"] button').click();
+  await page.locator("#climateDialog").waitFor({ state: "hidden" });
+  await page.locator("#openLandAssessment").click();
+  await page.locator("#landAssessmentDialog[open]").waitFor();
+  await page.locator('#landAssessmentDialog form[method="dialog"] button').click();
+  await page.locator("#landAssessmentDialog").waitFor({ state: "hidden" });
   assert.match(await page.locator("#contextToolsClimate").innerText(), /VPD/);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.locator("[data-shell-view='solver']").click();

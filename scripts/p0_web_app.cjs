@@ -104,7 +104,7 @@ async function exerciseScientificForms(page, label) {
   await q("#soilDepthStart").fill("۰");
   await q("#soilDepthEnd").fill("۳۰");
   await phosphorus.fill("۵");
-  await q("#soilMeasurements tr").filter({ has: phosphorus }).locator("select").selectOption("olsen");
+  await q('#soilMeasurements tr:has(input[aria-label="P"]) select').selectOption("olsen");
   await q("#soilCalculate").click();
   await q("#soilReportDownload:not([disabled])").waitFor({ timeout: 180000 });
   assert.equal(await q("#soilReportPrint").isEnabled(), true);

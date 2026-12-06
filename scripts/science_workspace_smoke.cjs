@@ -31,7 +31,7 @@ async function verifySoil(page) {
   await page.locator("#soilDepthStart").fill("0");
   await page.locator("#soilDepthEnd").fill("30");
   await field.fill("5");
-  await page.locator("#soilMeasurements tr").filter({ has: field }).locator("select").selectOption("olsen");
+  await page.locator('#soilMeasurements tr:has(input[aria-label="P"]) select').selectOption("olsen");
   await page.locator("#soilCalculate").click();
   await page.locator("#soilReportDownload:not([disabled])").waitFor();
   assert.match(await downloadText(page, "#soilReportDownload"), /5 mg\/kg_dry_soil/);
@@ -150,7 +150,7 @@ async function verifyTissue(page) {
     await page.locator("#openSoilTest").click();
     const phosphorus = page.locator('#soilMeasurements input[aria-label="P"]');
     await phosphorus.fill("5");
-    await page.locator("#soilMeasurements tr").filter({ has: phosphorus }).locator("select").selectOption("olsen");
+    await page.locator('#soilMeasurements tr:has(input[aria-label="P"]) select').selectOption("olsen");
     await page.locator("#soilCalculate").click();
     await page.locator("#soilReportDownload:not([disabled])").waitFor();
     assert.match(await downloadText(page, "#soilReportDownload"), /Phosphordüngung nach Pflanzenbedarf planen/);
