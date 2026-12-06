@@ -38,6 +38,10 @@ ION_SIMPLE_RE = re.compile(r"^(?P<formula>[A-Za-z0-9]+)(?P<sign>[+-])(?P<charge>
 
 
 def parse_ion_key(label: str) -> tuple[str, int]:
+    # Known canonical forms are unambiguous. Do not interpret the 2 in
+    # Ca2+ or Mg2+ as a molecular subscript (or the 4 in NH4+ as charge).
+    if label in MCCLESKEY_PARAMS:
+        return label, MCCLESKEY_PARAMS[label].z
     match = ION_CARET_RE.match(label)
     if match:
         formula = match.group("formula")
@@ -51,6 +55,8 @@ def parse_ion_key(label: str) -> tuple[str, int]:
         charge = int(match.group("charge") or "1")
         sign = match.group("sign")
 
+    if charge <= 0:
+        raise ValueError(f"Unknown ion format: {label}")
     signed_charge = charge if sign == "+" else -charge
 
     if charge == 1:
@@ -122,6 +128,8 @@ def compute_ec(
         mol_per_l = mmol_per_l / 1000.0
         molality = mol_per_l / density_kg_per_l
         molalities[canonical] = molalities.get(canonical, 0.0) + molality
+        if not math.isfinite(molalities[canonical]):
+            raise ValueError("EC molality must be finite")
         charges[canonical] = charge
 
     for ion in molalities:
@@ -132,6 +140,7 @@ def compute_ec(
                 warnings.append(
                     f"Ion '{ion}' has charge {charges[ion]}, expected {expected_charge}; using tabulated charge."
                 )
+                charges[ion] = expected_charge
         elif ion in FALLBACK_LAMBDA_25:
             fallback_ions.add(ion)
         else:
@@ -139,6 +148,8 @@ def compute_ec(
             warnings.append(f"Ion '{ion}' has no McCleskey or fallback parameters and was ignored.")
 
     ionic_strength = _ionic_strength(molalities, charges) if molalities else 0.0
+    if not math.isfinite(ionic_strength):
+        raise ValueError("EC ionic strength must be finite")
 
     contrib_mS_per_cm: Dict[str, Dict[str, float]] = {}
     transport_numbers: Dict[str, Dict[str, float]] = {}
@@ -165,11 +176,15 @@ def compute_ec(
                 contrib = lambda_t * mol_per_l
             else:
                 continue
+            if not math.isfinite(contrib):
+                raise ValueError("EC ion contribution must be finite")
             if contrib < 0:
                 warnings.append(f"Negative EC contribution for '{ion}' at {temp_key}°C ({contrib:.6g} mS/cm).")
             contributions[ion] = contrib
             total += contrib
 
+        if not math.isfinite(total * 1000.0):
+            raise ValueError("EC result must be finite")
         ec_mS_per_cm[temp_key] = total
         ec_uS_per_cm[temp_key] = total * 1000.0
         if include_breakdown:

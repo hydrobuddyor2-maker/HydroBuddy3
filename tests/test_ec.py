@@ -16,6 +16,9 @@ from horticalc.ec import (
 
 def test_parse_ion_key() -> None:
     assert parse_ion_key("Ca+2") == ("Ca2+", 2)
+    assert parse_ion_key("Ca2+") == ("Ca2+", 2)
+    assert parse_ion_key("Mg2+") == ("Mg2+", 2)
+    assert parse_ion_key("Mg+2") == ("Mg2+", 2)
     assert parse_ion_key("SO4^2-") == ("SO4^2-", -2)
     assert parse_ion_key("NH4+") == ("NH4+", 1)
     assert parse_ion_key("NO3-") == ("NO3-", -1)
@@ -128,3 +131,32 @@ def test_ec_fertilizer_increases_with_declared_dose() -> None:
     high_result = compute_solution(_recipe_for_grams(4.0), ferts, molar_masses, {}).to_dict()
 
     assert _fertilizer_ec_25c(high_result) > _fertilizer_ec_25c(low_result)
+
+
+@pytest.mark.parametrize("ion", ["Ca", "Mg"])
+def test_divalent_cation_aliases_have_exact_charge_and_identical_ec(ion):
+    forms = [f"{ion}2+", f"{ion}+2", f"{ion}^2+"]
+    expected_strength = 0.003
+    reference = compute_ec({forms[0]: 1, "Cl-": 2}, temps_c=(25.0,))
+    assert reference["ionic_strength_mol_per_kg"] == pytest.approx(expected_strength, abs=1e-12)
+    expected_ec = _mccleskey_k(MCCLESKEY_PARAMS[forms[0]], 25.0, expected_strength) * 0.001
+    expected_ec += _mccleskey_k(MCCLESKEY_PARAMS["Cl-"], 25.0, expected_strength) * 0.002
+    assert reference["ec_mS_per_cm"]["25.0"] == pytest.approx(expected_ec, abs=1e-12)
+    for form in forms[1:]:
+        assert compute_ec({form: 1, "Cl-": 2}, temps_c=(25.0,)) == reference
+    for first, second in [(forms[0], forms[1]), (forms[1], forms[0])]:
+        combined = compute_ec({first: 0.5, second: 0.5, "Cl-": 2}, temps_c=(25.0,))
+        assert combined == reference
+
+
+@pytest.mark.parametrize("label", ["Ca+0", "SO4^0-"])
+def test_zero_charge_is_not_an_ion(label):
+    with pytest.raises(ValueError, match="Unknown ion format"):
+        parse_ion_key(label)
+
+
+def test_ec_rejects_nonfinite_derived_quantities_before_serialization():
+    with pytest.raises(ValueError, match="EC molality must be finite"):
+        compute_ec({"Ca2+": 1e308}, density_kg_per_l=1e-308)
+    with pytest.raises(ValueError, match="EC ionic strength must be finite"):
+        compute_ec({"Ca2+": 1e308}, density_kg_per_l=0.001)
