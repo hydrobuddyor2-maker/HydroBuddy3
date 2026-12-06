@@ -1,5 +1,13 @@
 export default {
   "en": {
+    "tissue.uf_pepper_pre": "Pepper — before flowering",
+    "tissue.uf_pepper_fl": "Pepper — first open flowers",
+    "tissue.uf_pepper_fruit": "Pepper — early fruit set",
+    "tissue.uf_cucumber_fl": "Cucumber — early bloom",
+    "tissue.uf_tomato_fl": "Tomato — first flower",
+    "tissue.uf_tomato_fruit": "Tomato — early fruit set",
+    "tissue.uf_eggplant_fruit": "Eggplant — early fruit set",
+    "tissue.ufVegetableScope": "Florida vegetable reference: most recently matured whole leaf including petiole; verify sampling stage. Not local calibration.",
     "tissue.reportTitle": "Farmer advisory report",
     "tissue.reportDownload": "Download report",
     "tissue.reportPrint": "Print report",
@@ -126,6 +134,14 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blueberry — UF/IFAS"
   },
   "fa": {
+    "tissue.uf_pepper_pre": "فلفل — پیش از گلدهی",
+    "tissue.uf_pepper_fl": "فلفل — باز شدن نخستین گل‌ها",
+    "tissue.uf_pepper_fruit": "فلفل — ابتدای تشکیل میوه",
+    "tissue.uf_cucumber_fl": "خیار — آغاز گلدهی",
+    "tissue.uf_tomato_fl": "گوجه‌فرنگی — نخستین گل",
+    "tissue.uf_tomato_fruit": "گوجه‌فرنگی — ابتدای تشکیل میوه",
+    "tissue.uf_eggplant_fruit": "بادمجان — ابتدای تشکیل میوه",
+    "tissue.ufVegetableScope": "آخرین برگ کامل بالغ همراه دمبرگ؛ مرحله نمونه‌برداری باید مطابق باشد. مرجع سبزیجات فلوریدا، نه کالیبراسیون محلی.",
     "tissue.reportTitle": "گزارش مشاوره کشاورز",
     "tissue.reportDownload": "دانلود گزارش",
     "tissue.reportPrint": "چاپ گزارش",
@@ -252,6 +268,14 @@ export default {
     "tissue.uf_blueberry_highbush": "بلوبری های‌بوش — دانشگاه فلوریدا"
   },
   "de": {
+    "tissue.uf_pepper_pre": "Paprika — vor der Blüte",
+    "tissue.uf_pepper_fl": "Paprika — erste offene Blüten",
+    "tissue.uf_pepper_fruit": "Paprika — früher Fruchtansatz",
+    "tissue.uf_cucumber_fl": "Gurke — frühe Blüte",
+    "tissue.uf_tomato_fl": "Tomate — erste Blüte",
+    "tissue.uf_tomato_fruit": "Tomate — früher Fruchtansatz",
+    "tissue.uf_eggplant_fruit": "Aubergine — früher Fruchtansatz",
+    "tissue.ufVegetableScope": "Florida-Gemüsereferenz: jüngstes ausgereiftes Blatt mit Stiel; Probenstadium prüfen. Keine lokale Kalibrierung.",
     "tissue.reportTitle": "Beratungsbericht für Anbauende",
     "tissue.reportDownload": "Bericht herunterladen",
     "tissue.reportPrint": "Bericht drucken",
@@ -378,6 +402,14 @@ export default {
     "tissue.uf_blueberry_highbush": "Kulturheidelbeere — UF/IFAS"
   },
   "es": {
+    "tissue.uf_pepper_pre": "Pimiento — antes de floración",
+    "tissue.uf_pepper_fl": "Pimiento — primeras flores abiertas",
+    "tissue.uf_pepper_fruit": "Pimiento — cuajado temprano",
+    "tissue.uf_cucumber_fl": "Pepino — floración inicial",
+    "tissue.uf_tomato_fl": "Tomate — primera flor",
+    "tissue.uf_tomato_fruit": "Tomate — cuajado temprano",
+    "tissue.uf_eggplant_fruit": "Berenjena — cuajado temprano",
+    "tissue.ufVegetableScope": "Referencia de Florida: hoja madura reciente con pecíolo; comprobar etapa. Sin calibración local.",
     "tissue.reportTitle": "Informe de asesoramiento agrícola",
     "tissue.reportDownload": "Descargar informe",
     "tissue.reportPrint": "Imprimir informe",
@@ -504,6 +536,14 @@ export default {
     "tissue.uf_blueberry_highbush": "Arándano highbush — UF/IFAS"
   },
   "nl": {
+    "tissue.uf_pepper_pre": "Paprika — vóór bloei",
+    "tissue.uf_pepper_fl": "Paprika — eerste open bloemen",
+    "tissue.uf_pepper_fruit": "Paprika — vroege vruchtzetting",
+    "tissue.uf_cucumber_fl": "Komkommer — vroege bloei",
+    "tissue.uf_tomato_fl": "Tomaat — eerste bloem",
+    "tissue.uf_tomato_fruit": "Tomaat — vroege vruchtzetting",
+    "tissue.uf_eggplant_fruit": "Aubergine — vroege vruchtzetting",
+    "tissue.ufVegetableScope": "Florida-referentie: jongste volledig rijpe blad met bladsteel; controleer monsterstadium. Geen lokale kalibratie.",
     "tissue.reportTitle": "Adviesrapport voor de teler",
     "tissue.reportDownload": "Rapport downloaden",
     "tissue.reportPrint": "Rapport afdrukken",
@@ -630,6 +670,14 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blauwe bes — UF/IFAS"
   },
   "zh": {
+    "tissue.uf_pepper_pre": "甜椒 — 开花前",
+    "tissue.uf_pepper_fl": "甜椒 — 初花开放",
+    "tissue.uf_pepper_fruit": "甜椒 — 初期坐果",
+    "tissue.uf_cucumber_fl": "黄瓜 — 初花期",
+    "tissue.uf_tomato_fl": "番茄 — 首花期",
+    "tissue.uf_tomato_fruit": "番茄 — 初期坐果",
+    "tissue.uf_eggplant_fruit": "茄子 — 初期坐果",
+    "tissue.ufVegetableScope": "佛罗里达蔬菜参考：最近成熟的全叶含叶柄；核实采样阶段。非本地校准。",
     "tissue.reportTitle": "种植者咨询报告",
     "tissue.reportDownload": "下载报告",
     "tissue.reportPrint": "打印报告",

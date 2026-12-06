@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "rule_fields": [
     "deficient_below",
     "sufficient_min",
@@ -1661,6 +1661,601 @@
           30,
           70,
           200
+        ]
+      }
+    },
+    {
+      "id": "uf_pepper_pre",
+      "label_key": "uf_pepper_pre",
+      "scope_key": "ufVegetableScope",
+      "crop": "bell_pepper",
+      "cultivar": null,
+      "stage": "vegetative",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          4,
+          4,
+          5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          5,
+          5,
+          6,
+          null
+        ],
+        "Ca": [
+          0.9,
+          0.9,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.35,
+          0.35,
+          0.6,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          150,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Zn": [
+          25,
+          25,
+          80,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          50,
+          null,
+          350
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_pepper_fl",
+      "label_key": "uf_pepper_fl",
+      "scope_key": "ufVegetableScope",
+      "crop": "bell_pepper",
+      "cultivar": null,
+      "stage": "flowering",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2.5,
+          2.5,
+          5,
+          null
+        ],
+        "Ca": [
+          0.9,
+          0.9,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          150,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null,
+          1000
+        ],
+        "Zn": [
+          25,
+          25,
+          80,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          50,
+          null,
+          350
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_pepper_fruit",
+      "label_key": "uf_pepper_fruit",
+      "scope_key": "ufVegetableScope",
+      "crop": "bell_pepper",
+      "cultivar": null,
+      "stage": "fruit_set",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          2.9,
+          2.9,
+          4,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.4,
+          null
+        ],
+        "K": [
+          2.5,
+          2.5,
+          4,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.3,
+          0.3,
+          0.4,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.4,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          150,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Zn": [
+          25,
+          25,
+          80,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          50,
+          null,
+          350
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_cucumber_fl",
+      "label_key": "uf_cucumber_fl",
+      "scope_key": "ufVegetableScope",
+      "crop": "cucumber",
+      "cultivar": null,
+      "stage": "early_flowering",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          2.5,
+          2.5,
+          5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "K": [
+          1.6,
+          1.6,
+          3,
+          null
+        ],
+        "Ca": [
+          1.3,
+          1.3,
+          3.5,
+          null
+        ],
+        "Mg": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.8,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          100,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null,
+          900
+        ],
+        "Zn": [
+          20,
+          20,
+          50,
+          null,
+          950
+        ],
+        "B": [
+          20,
+          20,
+          60,
+          null,
+          150
+        ],
+        "Cu": [
+          5,
+          5,
+          20,
+          null
+        ],
+        "Mo": [
+          0.2,
+          0.3,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "uf_tomato_fl",
+      "label_key": "uf_tomato_fl",
+      "scope_key": "ufVegetableScope",
+      "crop": "tomato",
+      "cultivar": null,
+      "stage": "flowering",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          2.8,
+          2.8,
+          4,
+          null
+        ],
+        "P": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "K": [
+          2.5,
+          2.5,
+          4,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.8,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          100,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null,
+          1500
+        ],
+        "Zn": [
+          25,
+          25,
+          40,
+          null,
+          300
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null,
+          250
+        ],
+        "Cu": [
+          5,
+          5,
+          15,
+          null
+        ],
+        "Mo": [
+          0.2,
+          0.2,
+          0.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_tomato_fruit",
+      "label_key": "uf_tomato_fruit",
+      "scope_key": "ufVegetableScope",
+      "crop": "tomato",
+      "cultivar": null,
+      "stage": "fruit_set",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          2.5,
+          2.5,
+          4,
+          null
+        ],
+        "P": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "K": [
+          2.5,
+          2.5,
+          4,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.5,
+          null
+        ],
+        "S": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          100,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null,
+          250
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ],
+        "Mo": [
+          0.2,
+          0.2,
+          0.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_eggplant_fruit",
+      "label_key": "uf_eggplant_fruit",
+      "scope_key": "ufVegetableScope",
+      "crop": "eggplant",
+      "cultivar": null,
+      "stage": "fruit_set",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, paired macro/micronutrient tables for the stated sampling stage. Florida vegetable reference; not locally calibrated greenhouse threshold. Toxicity only when explicitly published. Ambiguous high or deficiency rows not inferred.",
+      "rules": {
+        "N": [
+          4.2,
+          4.2,
+          5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "K": [
+          3.5,
+          3.5,
+          5,
+          null
+        ],
+        "Ca": [
+          0.8,
+          0.8,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.6,
+          null
+        ],
+        "S": [
+          0.4,
+          0.4,
+          0.6,
+          null
+        ],
+        "Fe": [
+          50,
+          50,
+          100,
+          null
+        ],
+        "Mn": [
+          50,
+          50,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ],
+        "Mo": [
+          0.5,
+          0.5,
+          0.8,
+          null
         ]
       }
     }
