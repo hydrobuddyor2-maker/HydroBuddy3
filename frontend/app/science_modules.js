@@ -134,11 +134,13 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     try {
       soilSchema = await api.getJson("/soil-test/schema", t("invalid"));
       drawSoil();
+      q("soilCalculate").disabled = false;
     } catch (error) { soilSchema = null; q("soilStatus").textContent = t("invalid") + ": " + error.message; }
     finally { opening = false; }
   }
   for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).addEventListener("input", () => invalidate());
   q("soilCalculate").addEventListener("click", async () => {
+    if (!soilSchema) return;
     invalidate();
     const revision = soilRevision;
     try {
@@ -151,7 +153,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       syncNutrition();
       q("soilExport").disabled = false;
       q("soilStatus").textContent = t("done");
-    } catch (error) { if (revision === soilRevision) q("soilStatus").textContent = t("invalid") + ": " + error.message; }
+    } catch (error) { if (revision === soilRevision) { invalidate(); q("soilStatus").textContent = t("invalid") + ": " + error.message; } }
   });
   q("soilReset").addEventListener("click", resetSoil);
 

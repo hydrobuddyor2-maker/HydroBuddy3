@@ -3,7 +3,7 @@ export function soilNutritionContext(enabled, input, result) {
   return JSON.parse(JSON.stringify({ input, result }));
 }
 
-export function createTissueContextView(t) {
+export function createTissueContextView(t, getLocale) {
 let tissueContext = null;
 const tissueContextPanel = document.querySelector("#solverTissueContext");
 const tissueContextRows = document.querySelector("#solverTissueContextRows");
@@ -22,7 +22,7 @@ function renderTissueContext() {
   if (mode === "diagnosis") {
     append(result.reference_id + " — " + result.source);
     for (const row of result.rows) {
-      append(row.element + ": " + (row.value ?? "—") + " " + row.unit + " — " + t("tissue." + row.status));
+      append(row.element + ": " + (row.value ?? "—") + " " + row.unit + " — " + t("tissue." + row.status) + (row.action ? " — " + t("tissue." + row.action) : ""));
     }
   } else {
     append("WUE: " + tissueContext.input.wue_g_dry_per_l + " g/L");
@@ -55,8 +55,12 @@ function renderSoilContext() {
   for (const [key, row] of Object.entries(input.measurements || {})) {
     append(key + ": " + row.value + " " + row.unit + " | " + row.method);
   }
-  for (const row of result.report_en?.actions || []) {
-    append(row.element + " — " + row.status + " — " + row.action);
+  if (getLocale() === "fa") {
+    for (const row of result.operational_assessment || []) append(row.key + " — " + row.status_fa + " — " + row.action_fa);
+    for (const task of result.professional_report?.tasks || []) append([task.when, task.title_fa, task.do_fa, task.avoid_fa, task.check_fa].filter(Boolean).join(" | "));
+  } else {
+    for (const row of result.report_en?.actions || []) append(row.element + " — " + row.status + " — " + row.action);
+    for (const task of result.report_en?.tasks || []) append([task.when, task.action].join(" | "));
   }
 }
 function setSoilContext(context) {

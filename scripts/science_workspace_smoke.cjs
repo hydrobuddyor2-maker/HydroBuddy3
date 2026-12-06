@@ -86,7 +86,8 @@ async function verifyTissue(page) {
   await page.locator("#openPlantTissue").click();
   await page.locator("#tissueMode").selectOption("tissue");
   await page.locator("#tissueProfile").selectOption("f:0");
-  assert.ok(await page.locator("#tissueWue").inputValue());
+  assert.ok(await page.locator('[data-tissue-element="N"]').inputValue());
+  await page.locator("#tissueWue").fill("3");
   await page.locator("#tissueCalculate").click();
   await page.locator("#tissueReportDownload:not([disabled])").waitFor();
   assert.match(await downloadText(page, "#tissueReportDownload"), /WUE/);
@@ -117,6 +118,17 @@ async function verifyTissue(page) {
       assert.equal(await page.locator("#plantTissueDialog").isVisible(), true);
       assert.equal(await page.locator("#soilTestDialog").isVisible(), false);
     }
+    await page.locator(".rail-settings").evaluate(element => { element.open = true; });
+    const translated = new Set();
+    for (const locale of ["en", "fa", "de", "es", "nl", "zh"]) {
+      await page.locator("#languageSelect").selectOption(locale);
+      await page.waitForFunction(value => document.documentElement.lang === value, locale);
+      const label = await page.locator("#tissueReportDownload").innerText();
+      assert.ok(label && label !== "tissue.reportDownload");
+      translated.add(label);
+      assert.equal(await page.locator("html").getAttribute("dir"), locale === "fa" ? "rtl" : "ltr");
+    }
+    assert.equal(translated.size, 6);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

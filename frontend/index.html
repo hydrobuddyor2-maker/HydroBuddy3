@@ -958,7 +958,7 @@
       <label><span data-i18n="science.depth">Sample depth (cm)</span> <input id="soilDepthStart" inputmode="decimal" /> — <input id="soilDepthEnd" inputmode="decimal" /></label>
       <p data-i18n="science.blank">Blank = unknown; enter zero only if measured.</p>
       <table id="soilMeasurements"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="science.value">Value</th><th data-i18n="science.method">Method</th></tr></thead><tbody></tbody></table>
-      <button type="button" id="soilCalculate" data-i18n="tissue.calculate">Calculate</button>
+      <button type="button" id="soilCalculate" disabled data-i18n="tissue.calculate">Calculate</button>
       <button type="button" id="soilReset" data-i18n="tissue.reset">Reset</button>
       <button type="button" id="soilExport" disabled data-i18n="science.export">Export report (JSON)</button>
       <p id="soilStatus" role="status"></p><div id="soilResult" aria-live="polite"></div>
@@ -970,7 +970,7 @@
     </section>
     <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">
       <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>
-      <p data-i18n="tissue.scope">Reference composition and dry matter WUE; not a deficiency diagnosis.</p>
+      <p id="tissueScope" data-i18n="tissue.scope">Reference composition and dry matter WUE; not a deficiency diagnosis.</p>
       <label><span data-i18n="tissue.mode">Calculation mode</span>
         <select id="tissueMode"><option value="tissue" data-i18n="contextTools.tissue">Plant tissue</option><option value="commercial" data-i18n="tissue.commercial">Commercial fertilizer</option><option value="diagnosis" data-i18n="tissue.diagnosis">Leaf diagnosis</option></select>
       </label>
@@ -1003,7 +1003,7 @@
       <p data-i18n="tissue.unknown">Blank means unknown; enter zero only if documented. Assays must be elemental, not oxides.</p>
       <table id="tissueTable"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="tissue.assay">Assay</th><th id="tissueResultHeading">mg/L</th></tr></thead><tbody></tbody></table>
       <div>
-        <button type="button" id="tissueCalculate" data-i18n="tissue.calculate">Calculate</button>
+        <button type="button" id="tissueCalculate" disabled data-i18n="tissue.calculate">Calculate</button>
         <button type="button" id="tissueReset" data-i18n="tissue.reset">Reset</button>
         <button type="button" id="tissueCompare" data-i18n="tissue.compare" disabled>Add comparison</button>
         <button type="button" id="tissueClearCompare" data-i18n="tissue.clearCompare">Clear comparison</button>

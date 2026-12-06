@@ -200,6 +200,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     farmerReport.ready();
   }
   async function calculate() {
+    if (!opened) return null;
     const version = ++generation;
     farmerReport.clear();
     result = null;
@@ -215,9 +216,9 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       if (version !== generation) return null;
       result = data;
       resultInput = input;
-      syncNutrition();
       if (data.rows) {
         renderDiagnosis(data);
+        syncNutrition();
         q("tissueExport").disabled = false;
         status(t("done"));
         return data;
@@ -227,12 +228,13 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
         cell.textContent = value == null ? "—" : String(value);
       });
       renderCalculationReport(data);
+      syncNutrition();
       q("tissueCompare").disabled = false;
       q("tissueExport").disabled = false;
       status(t("done"));
       return data;
     } catch (error) {
-      if (version === generation) errorMessage(error);
+      if (version === generation) { invalidate(); errorMessage(error); }
       return null;
     }
   }
@@ -272,6 +274,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     drawRows();
   }
   function changeMode() {
+    q("tissueScope").hidden = mode.value !== "tissue";
     q("tissueProfilePanel").hidden = mode.value !== "tissue";
     q("tissueCommercialPanel").hidden = mode.value !== "commercial";
     q("tissueDiagnosisPanel").hidden = mode.value !== "diagnosis";
@@ -324,6 +327,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       options();
       drawRows();
       opened = true;
+      q("tissueCalculate").disabled = false;
     } catch (error) { errorMessage(error); }
     finally { opening = false; }
   }

@@ -123,7 +123,7 @@ const invalidFixedAmounts = new Map();
 const solverAdjusters = new Set();
 const solveRequests = createLatestRequestGate();
 const t = (key, params) => i18n.t(key, params);
-const tissueContextView = createTissueContextView(t);
+const tissueContextView = createTissueContextView(t, i18n.getLocale);
 const nutrientFormatter = NUTRIENT_FORMATTER;
 const inventory = createInventoryControls({
   panel: qs("#solverInventory"),
