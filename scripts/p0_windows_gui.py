@@ -25,7 +25,7 @@ def visible_window(pid):
         user32.GetWindowThreadProcessId(hwnd, ctypes.byref(process_id))
         title = ctypes.create_unicode_buffer(256)
         user32.GetWindowTextW(hwnd, title, len(title))
-        if process_id.value == pid and user32.IsWindowVisible(hwnd) and "Horticalc" in title.value:
+        if process_id.value == pid and user32.IsWindowVisible(hwnd) and title.value == "Agrinest NutriLab GUI":
             handles.append(int(hwnd))
         return True
 
