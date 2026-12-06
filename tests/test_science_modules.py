@@ -157,3 +157,36 @@ def test_soil_ph_and_carbon_numeric_screening(api_client):
     assert "7.5" in findings["ph"]
     assert "خیلی کم" in findings["oc_screen"]
     assert result["numeric_fertilizer_recommendation"] is None
+
+# Anonymized numerical regression cases from three actual laboratory reports.
+@pytest.mark.parametrize("values,expected", [
+    ([2.85,7.44,.39,.04,48.16,300,4.89,3.18,.84,5.77,3,82,12,6], ["slight_salinity","slightly_alkaline","very_low","very_low","adequate","adequate","high","low","adequate","low","lime_low"]),
+    ([2.38,7.52,.43,.04,49.74,355,3.96,8.32,1.04,3.12,7.5,76,14,10], ["slight_salinity","alkaline","low","very_low","adequate","adequate","adequate","low","adequate","low","lime_low"]),
+    ([7.92,8,3.74,.37,202.67,800,6.55,14.85,3.94,25.22,24.5,66,24,10], ["moderate_salinity","alkaline","high","high","high","high","high","high","high","high","lime_high"]),
+])
+def test_iran_laboratory_report_real_samples(api_client, values, expected):
+    keys = ["EC","pH","OC","N_total","P","K","Zn","Fe","Cu","Mn","TNV","sand","silt","clay"]
+    methods = ["saturated_paste_extract_25c","saturated_paste_extract","walkley_black","kjeldahl","olsen","lab_reported_flame_photometry",*["lab_reported_atomic_absorption"]*4,"back_titration",*["hydrometer"]*3]
+    units = ["dS/m","pH","%","%",*["mg/kg_dry_soil"]*6,*["%"]*4]
+    data = {"profile":"iran_lab_general","sample_depth_cm":[0,30],"measurements":{k:measurement(v,m,u) for k,v,m,u in zip(keys,values,methods,units)}}
+    response = api_client.post("/soil-test/diagnose",json={"data":data})
+    assert response.status_code == 200,response.text
+    result = response.json()
+    rows = {r["key"]:r for r in result["laboratory_report"]["rows"]}
+    assert [rows[k]["status"] for k in keys[:11]] == expected
+    assert all(not r["toxicity_confirmed"] for r in rows.values())
+    assert result["laboratory_report"]["summary_fa"]
+    assert result["laboratory_report"]["recommendations_fa"]
+    assert result["numeric_fertilizer_recommendation"] is None
+
+@pytest.mark.parametrize("value,status", [(24.99,"low"),(25,"adequate"),(50,"adequate"),(50.01,"high")])
+def test_iran_lab_phosphorus_boundaries(api_client,value,status):
+    data={"profile":"iran_lab_general","measurements":{"P":measurement(value,"olsen")}}
+    response=api_client.post("/soil-test/diagnose",json={"data":data})
+    assert response.status_code==200,response.text
+    assert response.json()["laboratory_report"]["rows"][0]["status"]==status
+
+def test_iran_lab_does_not_infer_extraction_method(api_client):
+    response=api_client.post("/soil-test/diagnose",json={"data":{"profile":"iran_lab_general","measurements":{"Zn":measurement(4.89,"unknown")}}})
+    assert response.status_code==200,response.text
+    assert response.json()["laboratory_report"]["rows"][0]["status"]=="unknown"

@@ -48,7 +48,7 @@ def soil_schema() -> dict:
         }
     return {
         "measurements": methods,
-        "profiles": ["iran_calcareous_olsen", "fao_mediterranean_greenhouse"],
+        "profiles": ["iran_lab_general", "iran_calcareous_olsen", "fao_mediterranean_greenhouse"],
         "source": "AGRINEST reference soil engine",
     }
 

@@ -6,6 +6,7 @@ LABEL={"low":"کمتر از حد بحرانی/مرجع","marginal":"مرزی","m
 LABEL["very_low"]="خیلی پایین"
 LABEL.update({"rsc_low":"پایین‌تر از حد هشدار RSC","rsc_marginal":"مرزی؛ نیازمند بررسی","rsc_high":"خطر بالای کربنات باقیمانده"})
 LABEL.update({"response_unlikely":"احتمال پاسخ به کود کم","below_risk_screen":"زیر یا برابر حد هشدار؛ ایمنی قطعی نیست","possible_toxicity":"خطر احتمالی سمیت","above_sufficiency":"بالاتر از دامنه کفایت","above_published_range":"بالاتر از دامنه منتشرشده"})
+LABEL.update({"very_high":"خیلی زیاد","acidic":"اسیدی","slightly_alkaline":"کمی قلیایی؛ در بازه مطلوب","alkaline":"قلیایی","lime_low":"آهک کم","lime_medium":"آهک متوسط","lime_high":"آهکی","non_saline":"غیرشور","slight_salinity":"اندکی شور","moderate_salinity":"شور متوسط","strong_salinity":"شور شدید","extreme_salinity":"بسیار شور"})
 def classify(value,bands):
     for b in bands:
         if b["max"] is None or value<b["max"] or (b["inclusive"] and value==b["max"]):return b["status"]
@@ -38,7 +39,9 @@ def soil_thresholds(rows,report):
             if r.get("texture_group") and r["texture_group"]!=group:continue
             method_ok=method_match(row["method"],r["method"]) and row["unit"]==r["unit"]
             scope=r["scope"]
-            if scope=="greenhouse_reference": applicable=method_ok and prof=="fao_mediterranean_greenhouse"
+            if scope=="iran_lab_report" and prof!="iran_lab_general":continue
+            if scope=="iran_lab_report":applicable=method_ok
+            elif scope=="greenhouse_reference": applicable=method_ok and prof=="fao_mediterranean_greenhouse"
             elif scope=="greenhouse_texture":applicable=method_ok and prof=="fao_mediterranean_greenhouse" and group is not None
             elif scope=="iran_calcareous":applicable=method_ok and (calcareous or prof=="iran_calcareous_olsen")
             elif scope=="iran_calcareous_maize":applicable=method_ok and calcareous and crop in {"maize","corn","ذرت"}
@@ -116,7 +119,8 @@ def operational_assessment(rows, results):
         # A critical-level-only source cannot rule out excess. Prefer an explicit
         # upper-range classification when no locally applicable source supplies one.
         upper=[r for r in compatible if groups[r["status"]]=="high"]
-        pool=applied if applied else regional if regional else upper if upper else compatible
+        lab=[r for r in applied if r["scope"]=="iran_lab_report"]
+        pool=lab if lab else applied if applied else regional if regional else upper if upper else compatible
         ranked=sorted(pool,key=lambda r:(0 if r in applied else 1 if r["rule_id"].startswith("ucd_") and r.get("interpretation_kind")=="response_probability" else 2 if r in regional else 3,0 if r["rule_id"].startswith("iran_") else 1))
         chosen=ranked[0] if ranked else None
         mode="matched_reference" if chosen and chosen in applied else "method_matched_screen" if chosen else "unavailable"
@@ -133,3 +137,63 @@ def operational_assessment(rows, results):
         action={"low":"نیاز به تأمین عنصر با توجه به محصول، شوری و برنامه تغذیه بررسی شود.","borderline":"مصرف نگهدارنده یا تقویتی پس از بررسی نیاز محصول.","adequate":"مصرف تقویتی بدون دلیل لازم نیست.","adequate_or_higher":"افزایش غیرضروری توصیه نمی‌شود؛ حد بالای کفایت ممکن است مشخص نباشد.","high":"از افزودن تقویتی عنصر خودداری و تداخل عناصر و شوری بررسی شود."}.get(normalized,"مرجع تکمیلی لازم است.")
         output.append(dict(key=k,value=row["value"],unit=row["unit"],mode=mode,status=normalized,status_fa=labels[normalized],context_fa=context,action_fa=action,selected_rule=chosen["rule_id"],ranges_fa=chosen["ranges_fa"],source=chosen["source"],method_required=chosen["method_required"],disagreement=contradictory,comparisons=comparisons,possible_toxicity_screens=risks))
     return output
+
+# One report presentation from the existing numeric classifier. No case-name rules.
+def laboratory_report(rows, results, operational, metrics, findings, names, report):
+    fa={"low":"کمبود","very_low":"خیلی کم","adequate":"مطلوب","high":"بیش‌بود","very_high":"خیلی زیاد","medium":"متوسط","unknown":"روش آزمایش مشخص نیست","acidic":"اسیدی","slightly_alkaline":"کمی قلیایی (مطلوب)","alkaline":"قلیایی","lime_low":"آهک کم","lime_medium":"آهک متوسط","lime_high":"آهکی","non_saline":"غیرشور","slight_salinity":"اندکی شور","moderate_salinity":"شور متوسط","strong_salinity":"شور شدید","extreme_salinity":"بسیار شور","possible_toxicity":"خطر سمیت","adequate_or_higher":"بالاتر از حد کمبود","borderline":"مرزی","measured":"ثبت شد"}
+    en={"low":"Low","very_low":"Very low","adequate":"Adequate","high":"High","very_high":"Very high","medium":"Medium","unknown":"Method not specified","acidic":"Acidic","slightly_alkaline":"Slightly alkaline (target range)","alkaline":"Alkaline","lime_low":"Low lime","lime_medium":"Moderate lime","lime_high":"Calcareous","non_saline":"Non-saline","slight_salinity":"Slightly saline","moderate_salinity":"Moderately saline","strong_salinity":"Strongly saline","extreme_salinity":"Extremely saline","possible_toxicity":"Toxicity risk","adequate_or_higher":"At or above critical level","borderline":"Marginal","measured":"Recorded"}
+    low_advice={"OC":("کمپوست بالغ کم‌نمک و کود سبز برای افزایش ماده آلی؛ فسفر کمپوست کنترل شود.","Build organic matter with mature low-salt compost and cover crops; check compost P."),"N_total":("ذخیره نیتروژن کم است؛ کود نیتروژنی در چند نوبت متناسب با نیاز محصول مصرف شود.","Low nitrogen reserve; split nitrogen applications according to crop demand."),"P":("کود فسفاته متناسب با نیاز محصول در برنامه تغذیه لحاظ شود.","Plan phosphorus fertilization for crop demand."),"K":("تأمین پتاسیم متناسب با محصول و شوری؛ کوددهی تقسیط شود.","Supply potassium according to crop and salinity; split applications."),"Fe":("برای خاک قلیایی از فرم مناسب آهن مانند EDDHA در صورت نیاز گیاه استفاده شود.","For alkaline soil, use suitable iron such as EDDHA when crop demand requires it."),"Zn":("تأمین روی با فرم مناسب در برنامه تغذیه لحاظ شود.","Plan suitable zinc supply."),"Cu":("تأمین مس با دوز متناسب و کنترل تجمع انجام شود.","Supply copper in appropriate amounts and avoid accumulation."),"Mn":("تأمین منگنز و مدیریت pH منطقه ریشه انجام شود.","Address manganese supply and root-zone pH.")}
+    nutrient_keys={"P","K","Fe","Zn","Cu","Mn","B","Mo","S","Ca","Mg","N","NO3_N","NH4_N"}
+    output=[]
+    op={r["key"]:r for r in operational}
+    for key,row in rows.items():
+        relevant=[r for r in results if r["key"]==key]
+        lab=[r for r in relevant if r["scope"]=="iran_lab_report"]
+        chosen=next((r for r in lab if r["status"] is not None and r["applicability"]=="reference_applied"),None)
+        if not lab and key in op and op[key]["mode"]!="provisional_assumed_method":
+            chosen=next((r for r in relevant if r["rule_id"]==op[key]["selected_rule"] and r["status"] is not None),None)
+        status=chosen["status"] if chosen else "unknown" if lab or key in nutrient_keys or row["method"]=="unknown" else "measured"
+        if status not in fa:status=op.get(key,{}).get("status","measured")
+        bounds=[]
+        if chosen:
+            previous=None
+            for b in chosen["bands"]:
+                hi=b["max"]
+                label=fa.get(b["status"],LABEL.get(b["status"],b["status"]))
+                interval=(f"کمتر از {hi:g}" if previous is None and hi is not None else f"بیشتر از {previous:g}" if hi is None and previous is not None else f"{previous:g}–{hi:g}" if previous is not None else "—")
+                bounds.append(dict(interval=interval,status=b["status"],label_fa=label,upper=hi,inclusive=b["inclusive"]))
+                previous=hi
+        if status in {"low","very_low"}:
+            a=low_advice.get(key,("تأمین و نگهداری این شاخص در برنامه اصلاح خاک بررسی شود.","Review this indicator in the soil improvement plan."))
+        elif status in {"high","very_high"} and key in nutrient_keys:
+            a=("مصرف تقویتی این عنصر متوقف شود؛ تعادل تغذیه و نیاز گیاه بررسی شود.","Avoid supplemental applications of this nutrient; review crop demand and nutrient balance.")
+        elif key=="N_total" and status in {"adequate","high"}:a=("ذخیره نیتروژن مناسب یا زیاد است؛ مقدار نیتروژن قابل جذب از نیترات و آمونیوم تعیین شود.","Nitrogen reserve is adequate or high; assess available nitrate and ammonium separately.")
+        elif key=="OC" and status in {"adequate","high"}:a=("ماده آلی حفظ شود؛ افزودن غیرضروری کمپوست و کود دامی انجام نشود.","Maintain organic matter; avoid unnecessary compost or manure.")
+        elif status in {"moderate_salinity","strong_salinity","extreme_salinity"}:a=("اولویت اصلاح شوری است؛ کیفیت آب، زهکشی و سدیم بررسی شود. آبشویی فقط با زهکشی مناسب و نبود خطر آلودگی.","Prioritize salinity management; check irrigation water, drainage and sodium. Leach only with adequate drainage and no contamination risk.")
+        elif status=="slight_salinity":a=("شوری برای محصول حساس محدودیت ایجاد می‌کند؛ شوری آب و منطقه ریشه کنترل شود.","Monitor irrigation water and root-zone EC for salt-sensitive crops.")
+        elif status in {"alkaline","lime_high","lime_medium"}:a=("قلیائیت آب و آهک بررسی شود؛ فرم مناسب ریزمغذی‌ها و مدیریت pH انتخاب شود.","Check water alkalinity and lime; manage pH and select suitable micronutrient forms.")
+        elif status=="unknown":a=("روش استخراج یا نوع آنالیز را وارد کنید.","Enter the extraction or analysis method.")
+        else:a=("وضعیت فعلی حفظ شود؛ مصرف تقویتی بدون نیاز محصول انجام نشود.","Maintain current conditions; avoid unnecessary supplementation.") if status=="adequate" else ("در برنامه مدیریت خاک لحاظ شود.","Include in soil management.")
+        risk=[r for r in relevant if r.get("status")=="possible_toxicity" and r.get("possible_toxicity_threshold") is not None]
+        if risk:
+            a=("خطر سمیت؛ مصرف تقویتی متوقف و حساسیت محصول بررسی شود.","Toxicity risk; stop supplemental application and check crop sensitivity.")
+        # Explicit total-metal limits are already evaluated by the independent contamination path.
+        metal=next((x for x in findings if x["code"] in {"metal_high_"+key,"metal_screen_"+key}),None)
+        if metal:
+            status="high" if metal["code"].startswith("metal_high_") else "adequate_or_higher"
+            if status=="high":a=("ارزیابی آلودگی و ایمنی محصول پیش از عرضه؛ بدون ارزیابی تخصصی آبشویی انجام نشود.","Assess contamination and food safety before marketing; do not leach without specialist evaluation.")
+            else:a=("از حد غربال آلودگی عبور نکرده است؛ سلامت محصول جداگانه ارزیابی شود.","Below the contamination screening limit; food safety is a separate assessment.")
+        output.append(dict(key=key,name_fa=names[key],value=row["value"],unit=row["unit"],method=row["method"],status=status,status_fa=fa.get(status,status),status_en=en.get(status,status),bands=bounds,action_fa=a[0],action_en=a[1],toxicity_risk=bool(risk),risk_limits=[r["possible_toxicity_threshold"] for r in risk],toxicity_confirmed=False,source=chosen["source"] if chosen else metal["source"] if metal else None))
+    groups=[]
+    for states,label in [({"low","very_low"},"کمبود"),({"adequate"},"مطلوب"),({"high","very_high"},"بیش‌بود یا مقدار زیاد")]:
+        values=[x["name_fa"] for x in output if x["status"] in states and x["key"] in nutrient_keys|{"OC","N_total"}]
+        if values:groups.append(label+": "+"، ".join(values))
+    for key in ("EC","pH","TNV"):
+        item=next((x for x in output if x["key"]==key),None)
+        if item:groups.insert(0,f"{item['name_fa']} {item['value']:g} {item['unit']}؛ {item['status_fa']}")
+    tex={"sand":"شنی","loamy_sand":"شنی لومی","sandy_loam":"لوم شنی","loam":"لومی","silt_loam":"لوم سیلتی","silt":"سیلتی","sandy_clay_loam":"لوم رسی شنی","clay_loam":"لوم رسی","silty_clay_loam":"لوم رسی سیلتی","sandy_clay":"رس شنی","silty_clay":"رس سیلتی","clay":"رسی"}.get(metrics.get("texture_usda"))
+    if tex:groups.append("بافت خاک: "+tex)
+    actions=list(dict.fromkeys(x["action_fa"] for x in output if x["status"] not in {"adequate","measured","unknown","non_saline","slightly_alkaline","lime_low"}))
+    if metrics.get("texture_usda") in {"sand","loamy_sand","sandy_loam"}:actions.append("آبیاری و کوددهی در چند نوبت کوتاه‌تر برای کاهش آبشویی و حفظ رطوبت ریشه انجام شود.")
+    if metrics.get("crop_ece_threshold_ds_m") is not None and rows.get("EC",{}).get("value",0)>metrics["crop_ece_threshold_ds_m"]:actions.insert(0,f"شوری از آستانه محصول ({metrics['crop_ece_threshold_ds_m']:g} dS/m) بیشتر است؛ مدیریت شوری اولویت دارد.")
+    return dict(rows=output,summary_fa="؛ ".join(groups)+("." if groups else ""),recommendations_fa=list(dict.fromkeys(actions)),texture_fa=tex)

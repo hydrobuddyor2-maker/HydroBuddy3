@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from .soil_expert_report import expert_report
 from .soil_consultation import consultation
-from .soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, BANK as THRESHOLD_BANK
+from .soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, laboratory_report, BANK as THRESHOLD_BANK
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
@@ -90,6 +90,8 @@ NAMES = {"EC":"شوری", "pH":"پی‌اچ", "OC":"کربن آلی", "N_total":
          "Cl":"کلر", "Mo":"مولیبدن", "sand":"شن", "clay":"رس", "silt":"سیلت"}
 PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchangeable":"cmolc/kg","SAR":"ratio","Ca_extract":"meq/L","Mg_extract":"meq/L","Na_extract":"meq/L","K_extract":"meq/L","Cl_extract":"meq/L","CO3_extract":"meq/L","HCO3_extract":"meq/L","SO4_extract":"meq/L","NO3_extract":"meq/L","Mn_extract":"mg/L","RSC":"meq/L","hardness":"mg/L_as_CaCO3"})
 NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","Mn_extract":"منگنز محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
+PROPERTIES.update({k+"_exchangeable":"cmolc/kg" for k in ("Ca","Mg","K")})
+NAMES.update({"Ca_exchangeable":"کلسیم تبادلی","Mg_exchangeable":"منیزیم تبادلی","K_exchangeable":"پتاسیم تبادلی"})
 METALS_BANK = json.loads(Path(__file__).with_name("soil_metals_reference.json").read_text(encoding="utf-8"))["rules"]
 PROPERTIES.update({k:"mg/kg_dry_soil" for k in METALS_BANK})
 NAMES.update({k:v["name_fa"] for k,v in METALS_BANK.items()})
@@ -350,7 +352,7 @@ def diagnose_manual(report):
     if not isinstance(data, dict) or not data or set(data) - (ELEMENTS | set(PROPERTIES)):
         raise ValueError("Invalid measurements")
     profile = report.get("profile")
-    if profile not in (None, "fao_mediterranean_greenhouse", "iran_calcareous_olsen"):
+    if profile not in (None, "fao_mediterranean_greenhouse", "iran_calcareous_olsen", "iran_lab_general"):
         raise ValueError("Unsupported reference profile")
     rows = {}
     for key, row in data.items():
@@ -572,7 +574,8 @@ def diagnose_manual(report):
     operational = operational_assessment(rows,threshold_results)
     expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results,operational)
     professional = consultation(rows,measurement_table,operational,threshold_results,metrics,report,action_plan,expert_sections)
-    return {"professional_report":professional,"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
+    lab_report = laboratory_report(rows,threshold_results,operational,metrics,findings,NAMES,report)
+    return {"laboratory_report":lab_report,"professional_report":professional,"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}

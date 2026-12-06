@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "as_of": "2026-11-28",
   "sources": {
     "iran_k_2025": {
@@ -205,6 +205,18 @@
       "url": "https://doi.org/10.1080/03067319.2020.1786547",
       "location": "Figure 4, agricultural topsoil SOC distribution",
       "scope": "National descriptive screening at 0.5 and 1%; not crop-specific sufficiency or fertilizer dose."
+    },
+    "iran_lab_examples": {
+      "title": "Iranian laboratory report interpretation ranges, three supplied anonymized examples",
+      "url": "https://www.royanplantcliniclab.com/",
+      "location": "Interpretation paragraphs, pages 2–4",
+      "scope": "Laboratory rating convention; instrument-only reports do not establish extraction chemistry. Upper nutrient bands are excess, not confirmed toxicity. Individual printed labels may conflict with stated bounds."
+    },
+    "hiagro_ratings": {
+      "title": "HiAgro soil interpretation tables",
+      "url": "https://hiagro.com/تفسیر-آزمایش-خاک-کشاورزی/",
+      "location": "CEC, exchangeable cations, organic carbon, total nitrogen and ECe tables",
+      "scope": "Descriptive soil ratings; not crop-specific deficiency, toxicity or fertilizer calibration."
     }
   },
   "soil_rules": [
@@ -2113,6 +2125,513 @@
       "interpretation_kind": "risk_screen",
       "toxicity_threshold": null,
       "possible_toxicity_threshold": 6
+    },
+    {
+      "id": "iran_lab_EC",
+      "key": "EC",
+      "method": "saturated_paste_extract_25c",
+      "unit": "dS/m",
+      "bands": [
+        {
+          "max": 2,
+          "status": "non_saline",
+          "inclusive": false
+        },
+        {
+          "max": 4,
+          "status": "slight_salinity",
+          "inclusive": false
+        },
+        {
+          "max": 8,
+          "status": "moderate_salinity",
+          "inclusive": false
+        },
+        {
+          "max": 16,
+          "status": "strong_salinity",
+          "inclusive": false
+        },
+        {
+          "max": null,
+          "status": "extreme_salinity",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_pH",
+      "key": "pH",
+      "method": "saturated_paste_extract",
+      "unit": "pH",
+      "bands": [
+        {
+          "max": 6.5,
+          "status": "acidic",
+          "inclusive": false
+        },
+        {
+          "max": 7,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": 7.5,
+          "status": "slightly_alkaline",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "alkaline",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_OC",
+      "key": "OC",
+      "method": "walkley_black",
+      "unit": "%",
+      "bands": [
+        {
+          "max": 0.4,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 1.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_N_total",
+      "key": "N_total",
+      "method": "kjeldahl",
+      "unit": "%",
+      "bands": [
+        {
+          "max": 0.05,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_P",
+      "key": "P",
+      "method": "olsen",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 25,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 50,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_K",
+      "key": "K",
+      "method": "lab_reported_flame_photometry",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 250,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 400,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Zn",
+      "key": "Zn",
+      "method": "lab_reported_atomic_absorption",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 2,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 4,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Fe",
+      "key": "Fe",
+      "method": "lab_reported_atomic_absorption",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 9,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 12,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Cu",
+      "key": "Cu",
+      "method": "lab_reported_atomic_absorption",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 0.5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Mn",
+      "key": "Mn",
+      "method": "lab_reported_atomic_absorption",
+      "unit": "mg/kg_dry_soil",
+      "bands": [
+        {
+          "max": 9,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 15,
+          "status": "adequate",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_TNV",
+      "key": "TNV",
+      "method": "back_titration",
+      "unit": "%",
+      "bands": [
+        {
+          "max": 10,
+          "status": "lime_low",
+          "inclusive": false
+        },
+        {
+          "max": 20,
+          "status": "lime_medium",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "lime_high",
+          "inclusive": false
+        }
+      ],
+      "source": "iran_lab_examples",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_CEC",
+      "key": "CEC",
+      "method": "ammonium_acetate",
+      "unit": "cmolc/kg",
+      "bands": [
+        {
+          "max": 6,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 12,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 25,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 40,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "very_high",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Ca_exchangeable",
+      "key": "Ca_exchangeable",
+      "method": "ammonium_acetate",
+      "unit": "cmolc/kg",
+      "bands": [
+        {
+          "max": 2,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 5,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 10,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 20,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "very_high",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Mg_exchangeable",
+      "key": "Mg_exchangeable",
+      "method": "ammonium_acetate",
+      "unit": "cmolc/kg",
+      "bands": [
+        {
+          "max": 0.3,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 1,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 3,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 8,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "very_high",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_K_exchangeable",
+      "key": "K_exchangeable",
+      "method": "ammonium_acetate",
+      "unit": "cmolc/kg",
+      "bands": [
+        {
+          "max": 0.2,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.3,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.7,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "very_high",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
+    },
+    {
+      "id": "iran_lab_Na_exchangeable",
+      "key": "Na_exchangeable",
+      "method": "ammonium_acetate",
+      "unit": "cmolc/kg",
+      "bands": [
+        {
+          "max": 0.1,
+          "status": "very_low",
+          "inclusive": false
+        },
+        {
+          "max": 0.3,
+          "status": "low",
+          "inclusive": false
+        },
+        {
+          "max": 0.7,
+          "status": "medium",
+          "inclusive": false
+        },
+        {
+          "max": 2,
+          "status": "high",
+          "inclusive": true
+        },
+        {
+          "max": null,
+          "status": "very_high",
+          "inclusive": false
+        }
+      ],
+      "source": "hiagro_ratings",
+      "scope": "iran_lab_report",
+      "toxicity_threshold": null,
+      "interpretation_kind": "laboratory_rating"
     }
   ],
   "national_context": [
