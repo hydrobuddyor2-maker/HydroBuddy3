@@ -200,6 +200,10 @@ async function verifyCombinedNutritionReport(page) {
   await page.locator("[data-shell-view='solver']").click();
   await page.locator("#solverSoilContext").waitFor();
   await page.locator("#solverTissueContext").waitFor();
+  const advanced = page.locator("details.solver-advanced-config");
+  if ((await advanced.getAttribute("open")) === null) {
+    await advanced.locator("summary").click();
+  }
   await page.locator("#solverAutoApply").uncheck();
   await page.locator("#solverAutoRecommend").uncheck();
   await page.locator('[data-target-key="K"]').fill("50");

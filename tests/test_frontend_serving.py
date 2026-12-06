@@ -16,7 +16,7 @@ EXPECTED_CSP = (
 def test_frontend_root_serves_single_module_entry(api_client: TestClient) -> None:
     response = api_client.get("/")
     assert response.status_code == 200
-    assert "Horticalc GUI" in response.text
+    assert "<title>Agrinest NutriLab</title>" in response.text
     assert response.text.count('type="module"') == 1
     assert frontend_module_entry() == "app/main.js"
     assert 'src="app/main.js?v=4"' in response.text

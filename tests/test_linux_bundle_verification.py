@@ -65,7 +65,7 @@ def test_gui_smoke_selects_window_owned_by_launcher_pid(monkeypatch) -> None:
         "--pid",
         "4321",
         "--name",
-        "^Horticalc GUI$",
+        "^Agrinest NutriLab$",
     ]
 
 

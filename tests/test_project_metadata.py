@@ -109,13 +109,13 @@ def test_release_builds_include_readme_and_clean_smoke_state() -> None:
     )
     assert "checkedonce" not in installer_script
     assert "Tasks: startmenuicon" in installer_script
-    assert 'Name: "{autodesktop}\\Horticalc"' in installer_script
-    assert "Horticalc maintenance" in installer_script
-    assert "Install Horticalc version {#AppVersion}" in installer_script
-    assert "Repair Horticalc" not in installer_script
-    assert "Uninstall Horticalc and close Setup" in installer_script
+    assert 'Name: "{autodesktop}\\Agrinest NutriLab"' in installer_script
+    assert "Agrinest NutriLab maintenance" in installer_script
+    assert "Install Agrinest NutriLab version {#AppVersion}" in installer_script
+    assert "Repair Agrinest NutriLab" not in installer_script
+    assert "Uninstall Agrinest NutriLab and close Setup" in installer_script
     assert "WizardForm.DirEdit.Text := ExistingInstallPath" in installer_script
-    assert "The registered Horticalc uninstaller could not be found" in installer_script
+    assert "The registered Agrinest NutriLab uninstaller could not be found" in installer_script
     assert "ExitAfterUninstall := True" in installer_script
     install_delete = installer_script.split("[InstallDelete]", 1)[1].split("[Files]", 1)[0]
     assert '"{app}\\user"' not in install_delete

@@ -6,8 +6,9 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from horticalc.chemistry import ALLOWED_TARGET_KEYS
+from horticalc.priority_solver import MIN_PRIORITY
 from horticalc.science_reference.soil_interpreter import diagnose_manual
-from horticalc.solver_config import DEFAULT_TARGET_PRIORITY, MAX_TARGET_PRIORITY
+from horticalc.solver_config import DEFAULT_TARGET_PRIORITY
 from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose
 
 
@@ -71,7 +72,7 @@ def _tissue_findings(data):
 def apply_lab_priorities(recipe: dict, context: LabNutritionContext) -> dict:
     """Prioritize residuals around existing targets; no soil/tissue-to-dose coefficient.
 
-    Priority 4 is an explicit software review policy, not a crop-response model.
+    The first optimizer tier is a review policy, not a crop-response model.
     Both laboratories remain independent; conflicting evidence is retained but
     not applied. The result is a non-executable scientific draft.
     """
@@ -99,8 +100,8 @@ def apply_lab_priorities(recipe: dict, context: LabNutritionContext) -> dict:
             elif direction == "under" and recipe["targets"][key] == 0:
                 decision["reason"] = "zero_target"
             else:
-                priorities.setdefault(key, {})[direction] = MAX_TARGET_PRIORITY
-                decision.update(applied=True, direction=direction, priority=MAX_TARGET_PRIORITY)
+                priorities.setdefault(key, {})[direction] = MIN_PRIORITY
+                decision.update(applied=True, direction=direction, priority=MIN_PRIORITY)
         decisions.append(decision)
     if any(row["applied"] for row in decisions):
         # Reuse the existing relative staged optimizer, not a second solver.

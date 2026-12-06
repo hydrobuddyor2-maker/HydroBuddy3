@@ -35,10 +35,10 @@ def test_independent_laboratories_change_actual_optimizer_and_preserve_targets(a
     soil_only = solve({"soil": soil})
     tissue_only = solve({"tissue": tissue})
     both = solve({"soil": soil, "tissue": tissue})
-    assert soil_only["target_priorities"]["K"]["over"] == 4
-    assert tissue_only["target_priorities"]["N_total"]["under"] == 4
-    assert both["target_priorities"]["K"]["over"] == 4
-    assert both["target_priorities"]["N_total"]["under"] == 4
+    assert soil_only["target_priorities"]["K"]["over"] == 1
+    assert tissue_only["target_priorities"]["N_total"]["under"] == 1
+    assert both["target_priorities"]["K"]["over"] == 1
+    assert both["target_priorities"]["N_total"]["under"] == 1
     assert soil_only["achieved_elements_mg_per_l"]["K"] < baseline["achieved_elements_mg_per_l"]["K"]
     assert tissue_only["achieved_elements_mg_per_l"]["N_total"] > baseline["achieved_elements_mg_per_l"]["N_total"]
     for result in (soil_only, tissue_only, both):
