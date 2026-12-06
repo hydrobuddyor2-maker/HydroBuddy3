@@ -1,6 +1,7 @@
 import { parseAssayInput } from "./formatting.js";
 import { mountLightPlanner } from "./climate_light_planner.js";
 import { mountClimateEngineering } from "./climate_engineering.js";
+import { mountClimateCloud } from "./climate_cloud.js";
 
 const fields = [
   ["air_temp_c", "°C"], ["rh_percent", "%"], ["leaf_temp_c", "°C"],
@@ -79,6 +80,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   const t = key => i18n.t("science." + key);
   const inputs = new Map();
   let report;
+  let cloud;
   let dayReport;
   let readingRevision = 0;
   let journalRevision = 0;
@@ -93,6 +95,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   function clearReport() {
     readingRevision++;
     report = null;
+    cloud?.invalidate();
     q("climateResult").replaceChildren();
     q("climateStatus").textContent = "";
     q("climateExport").disabled = q("climateCopy").disabled = true;
@@ -323,6 +326,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   });
   mountLightPlanner({ api, i18n, exportReport });
   mountClimateEngineering({ api, i18n, exportReport });
+  cloud = mountClimateCloud({ api, i18n, getReading: () => report?.reading });
   q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
   for (const id of ["climateZone", "climateStation"]) q(id).addEventListener("input", () => {
     clearReport();

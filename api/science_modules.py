@@ -18,7 +18,10 @@ from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, 
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
 
+from api.climate_cloud import router as cloud_router
+
 router = APIRouter()
+router.include_router(cloud_router)
 
 
 class SciencePayload(BaseModel):
