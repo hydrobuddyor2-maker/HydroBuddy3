@@ -1,0 +1,122 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const { chromium } = require("playwright");
+
+const candidates = process.platform === "win32"
+  ? ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"]
+  : ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"];
+const executablePath = process.env.HORTICALC_BROWSER_PATH || candidates.find(candidate => fs.existsSync(candidate));
+const baseUrl = process.env.HORTICALC_TEST_URL || "http://127.0.0.1:8765";
+
+async function downloadText(page, selector) {
+  const pending = page.waitForEvent("download");
+  await page.locator(selector).click();
+  const file = await pending;
+  return fs.readFileSync(await file.path(), "utf8");
+}
+
+async function targets(page) {
+  return page.locator("#solverTargetsTable tbody input").evaluateAll(inputs => inputs.map(input => input.value));
+}
+
+async function verifySoil(page) {
+  await page.locator("#openSoilTest").click();
+  const field = page.locator('#soilMeasurements input[aria-label="P"]');
+  await field.waitFor();
+  assert.equal(await page.locator("#soilNutritionEnabled").isChecked(), false);
+  await page.locator("#soilReference").selectOption("iran_calcareous_olsen");
+  await page.locator("#soilCrop").fill("pepper");
+  await page.locator("#soilStage").fill("fruiting");
+  await page.locator("#soilDepthStart").fill("0");
+  await page.locator("#soilDepthEnd").fill("30");
+  await field.fill("5");
+  await page.locator("#soilMeasurements tr").filter({ has: field }).locator("select").selectOption("olsen");
+  await page.locator("#soilCalculate").click();
+  await page.locator("#soilReportDownload:not([disabled])").waitFor();
+  assert.match(await downloadText(page, "#soilReportDownload"), /5 mg\/kg_dry_soil/);
+  assert.equal(await page.locator("#soilReportPrint").isEnabled(), true);
+  await page.locator("#soilNutritionEnabled").check();
+  await page.locator("[data-shell-view='solver']").click();
+  await page.locator("#solverSoilContext").waitFor();
+  assert.match(await page.locator("#solverSoilContextRows").innerText(), /5 mg\/kg_dry_soil/);
+  await page.locator("#openSoilTest").click();
+  await page.locator("#soilNutritionEnabled").uncheck();
+  await page.locator("[data-shell-view='solver']").click();
+  assert.equal(await page.locator("#solverSoilContext").isVisible(), false);
+  await page.locator("#openSoilTest").click();
+  assert.equal(await page.locator("#soilReportDownload").isEnabled(), true);
+  await page.locator("#soilNutritionEnabled").check();
+  await field.fill("6");
+  assert.equal(await page.locator("#soilReportDownload").isDisabled(), true);
+  await page.locator("[data-shell-view='solver']").click();
+  assert.equal(await page.locator("#solverSoilContext").isVisible(), false);
+  await page.locator("#openSoilTest").click();
+  await page.locator("#soilReset").click();
+  assert.equal(await field.inputValue(), "");
+}
+
+async function verifyTissue(page) {
+  await page.locator("#openPlantTissue").click();
+  await page.locator('#tissueProfile option[value^="f:"]').first().waitFor({ state: "attached" });
+  assert.equal(await page.locator("#tissueNutritionEnabled").isChecked(), false);
+  await page.locator("#tissueMode").selectOption("diagnosis");
+  await page.locator("#tissueDiagnosisReference").selectOption("pepper_veg");
+  await page.locator("#tissueSampleMatch").check();
+  const field = page.locator('[data-tissue-element="N"]');
+  await field.fill("2");
+  await page.locator("#tissueCalculate").click();
+  await page.locator("#tissueReportDownload:not([disabled])").waitFor();
+  assert.match(await downloadText(page, "#tissueReportDownload"), /DRIS/);
+  assert.equal(await page.locator("#tissueReportPrint").isEnabled(), true);
+  await page.locator("#tissueNutritionEnabled").check();
+  await page.locator("[data-shell-view='solver']").click();
+  await page.locator("#solverTissueContext").waitFor();
+  assert.match(await page.locator("#solverTissueContextRows").innerText(), /pepper_veg/);
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#tissueNutritionEnabled").uncheck();
+  await page.locator("[data-shell-view='solver']").click();
+  assert.equal(await page.locator("#solverTissueContext").isVisible(), false);
+  await page.locator("#openPlantTissue").click();
+  assert.equal(await page.locator("#tissueReportDownload").isEnabled(), true);
+  await page.locator("#tissueNutritionEnabled").check();
+  await field.fill("3");
+  assert.equal(await page.locator("#tissueReportDownload").isDisabled(), true);
+  await page.locator("[data-shell-view='solver']").click();
+  assert.equal(await page.locator("#solverTissueContext").isVisible(), false);
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#tissueMode").selectOption("tissue");
+  await page.locator("#tissueProfile").selectOption("f:0");
+  assert.ok(await page.locator("#tissueWue").inputValue());
+  await page.locator("#tissueCalculate").click();
+  await page.locator("#tissueReportDownload:not([disabled])").waitFor();
+  assert.match(await downloadText(page, "#tissueReportDownload"), /WUE/);
+  await page.locator("#tissueReset").click();
+  assert.equal(await page.locator("#tissueReportDownload").isDisabled(), true);
+}
+
+(async () => {
+  if (!executablePath) throw new Error("Chrome or Chromium is required");
+  const browser = await chromium.launch({ headless: true, executablePath });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const errors = [];
+  page.on("pageerror", error => errors.push(String(error)));
+  try {
+    await page.goto(baseUrl, { waitUntil: "networkidle" });
+    await page.locator("[data-shell-view='solver']").click();
+    const before = await targets(page);
+    await verifySoil(page);
+    await verifyTissue(page);
+    await page.locator("[data-shell-view='solver']").click();
+    assert.deepEqual(await targets(page), before);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.locator("#openSoilTest").click();
+      assert.equal(await page.locator("#soilTestDialog").isVisible(), true);
+      assert.equal(await page.locator("#plantTissueDialog").isVisible(), false);
+      await page.locator("#openPlantTissue").click();
+      assert.equal(await page.locator("#plantTissueDialog").isVisible(), true);
+      assert.equal(await page.locator("#soilTestDialog").isVisible(), false);
+    }
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

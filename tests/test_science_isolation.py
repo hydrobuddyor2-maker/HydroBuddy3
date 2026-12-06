@@ -6,16 +6,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_plant_tissue_has_no_transfer_control():
+def test_plant_tissue_has_only_opt_in_read_only_context():
     ui = (ROOT / "frontend/app/plant_tissue.js").read_text(encoding="utf-8")
     main = (ROOT / "frontend/app/main.js").read_text(encoding="utf-8")
     html = (ROOT / "frontend/index.html").read_text(encoding="utf-8")
     assert "tissueApply" not in ui + html
     assert "onApply" not in ui
-    assert "mountPlantTissue({ api, i18n });" in main
+    assert "mountPlantTissue({ api, i18n, onNutritionContext: solver.setTissueContext });" in main
+    assert "linkEnabled.checked = false" in ui
+    assert 'id="tissueNutritionEnabled" type="checkbox"' in html
+    assert 'id="tissueNutritionEnabled" type="checkbox" checked' not in html
+    assert "applyNutrientSolution" not in ui
+    assert "runSolve" not in ui
     assert "/solve" not in ui
     assert "/soil-test" not in ui
     assert "/climate/" not in ui
+
+
+def test_soil_has_only_opt_in_read_only_context():
+    ui = (ROOT / "frontend/app/science_modules.js").read_text(encoding="utf-8")
+    main = (ROOT / "frontend/app/main.js").read_text(encoding="utf-8")
+    html = (ROOT / "frontend/index.html").read_text(encoding="utf-8")
+    assert "mountScienceModules({ api, i18n, onNutritionContext: solver.setSoilContext });" in main
+    assert "linkEnabled.checked = false" in ui
+    assert 'id="soilNutritionEnabled" type="checkbox"' in html
+    assert 'id="soilNutritionEnabled" type="checkbox" checked' not in html
+    assert "/solve" not in ui
+    assert "applyNutrientSolution" not in ui
+    assert "runSolve" not in ui
+    for panel in ("plantTissueDialog", "soilTestDialog"):
+        assert html.count(f'id="{panel}"') == 1
+        assert f'<dialog id="{panel}"' not in html
 
 
 def test_import_boundaries():

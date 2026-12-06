@@ -40,6 +40,7 @@ def _wait_for_server(url: str) -> None:
         ("frontend_smoke.cjs", True),
         ("state_smoke.cjs", True),
         ("greenhouse_catalogue_smoke.cjs", False),
+        ("science_workspace_smoke.cjs", False),
         ("manual_acid_smoke.cjs", False),
         ("step07_lab_smoke.cjs", False),
         ("browser_catalogue_migration_smoke.cjs", False),
