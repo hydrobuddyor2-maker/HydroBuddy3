@@ -32,6 +32,7 @@ _ALLOWED_PREFIXES = (
     "/solve",
     "/plant-tissue",
     "/soil-test",
+    "/water-test",
     "/climate",
 )
 _token = None

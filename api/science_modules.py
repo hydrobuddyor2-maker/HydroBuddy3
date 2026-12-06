@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict
 
 from api.climate_cloud import router as cloud_router
 from horticalc.climate_journal import JournalConflict, load_day, save_reading
+from horticalc.data_io import load_molar_masses
 from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
 from horticalc.science_reference.climate_core.dynamics import ClimateScenario, VentilationPlan, simulate, vent_plan
@@ -19,6 +20,7 @@ from horticalc.science_reference.climate_core.thermal_screen import ThermalScree
 from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
+from horticalc.water_lab import UNITS, USES, interpret_water_sample
 
 router = APIRouter()
 router.include_router(cloud_router)
@@ -68,6 +70,25 @@ def soil_test(payload: SciencePayload) -> dict:
         result = diagnose_manual(payload.data)
         result["report_en"] = english_report(result)
         return result
+    except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
+
+
+class WaterLabPayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    measurements: dict[str, Any]
+    use: str
+
+
+@router.get("/water-test/schema")
+def water_test_schema() -> dict:
+    return {"measurements": UNITS, "uses": USES}
+
+
+@router.post("/water-test/diagnose")
+def water_test(payload: WaterLabPayload) -> dict:
+    try:
+        return interpret_water_sample(payload.measurements, payload.use, load_molar_masses())
     except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
         raise HTTPException(422, detail=str(exc)) from exc
 

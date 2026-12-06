@@ -206,6 +206,7 @@
           <div class="context-tool-grid" aria-describedby="contextToolsAvailability">
             <button type="button" class="context-tool" id="openPlantTissue" data-shell-view="tissue" data-i18n="contextTools.tissue">Plant tissue</button>
             <button type="button" class="context-tool" id="openSoilTest" data-shell-view="soil" data-i18n="contextTools.soil">Soil test</button>
+            <button type="button" class="context-tool" id="openWaterTest" data-shell-view="water-lab" data-i18n="waterLab.title">Water laboratory</button>
             <button type="button" class="context-tool" id="openClimate" aria-describedby="contextToolsClimate">
               <span data-i18n="contextTools.climate">Climate</span>
               <small id="contextToolsClimate" data-i18n="contextTools.climateMeasurements">Temperature, relative humidity and VPD</small>
@@ -969,6 +970,37 @@
       <div class="water-flow">
         <label><input id="soilNutritionEnabled" type="checkbox" /> <span data-i18n="tissue.soilLink">Share soil report with nutrition (optional)</span></label>
         <p class="hint" data-i18n="tissue.soilCaution">Matched soil findings change numerical optimization priorities only; no inferred fertilizer rate.</p>
+      </div>
+    </section>
+    <section id="waterLab" class="block is-hidden" data-panel-anchor="water-lab" aria-labelledby="waterLabTitle">
+      <h2 id="waterLabTitle" data-i18n="waterLab.title">Water laboratory</h2>
+      <p data-i18n="waterLab.scope">Interpret a source-water sample for irrigation or hydroponic use.</p>
+      <label><span data-i18n="waterLab.samples">Saved water samples</span> <select id="waterLabSamples"></select></label>
+      <div class="actions">
+        <button type="button" id="waterLabLoad" disabled data-i18n="tissue.restoreDiagnosis">Restore</button>
+        <button type="button" id="waterLabDelete" disabled data-i18n="tissue.delete">Delete</button>
+      </div>
+      <form id="waterLabForm">
+        <label><span data-i18n="tissue.diagnosisName">Sample name</span> <input id="waterLabName" maxlength="160" /></label>
+        <label><span data-i18n="waterLab.use">Intended use</span> <select id="waterLabUse"></select></label>
+        <p data-i18n="waterLab.inputHelp">Leave unreported values blank. Enter measured zero, Trace, or a detection limit such as &lt;0.1. Use EC referenced to 25 °C.</p>
+        <div class="table-wrap">
+          <table id="waterLabMeasurements">
+            <thead><tr><th data-i18n="tissue.element">Parameter</th><th data-i18n="science.value">Value</th><th data-i18n="waterLab.unit">Unit</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="submit" id="waterLabInterpret" disabled data-i18n="waterLab.interpret">Interpret sample</button>
+          <button type="button" id="waterLabReset" data-i18n="tissue.reset">Reset</button>
+          <button type="button" id="waterLabSave" disabled data-i18n="tissue.save">Save new</button>
+        </div>
+      </form>
+      <p id="waterLabStatus" role="status"></p>
+      <div id="waterLabResult" aria-live="polite"></div>
+      <div class="actions">
+        <button type="button" id="waterLabReportDownload" disabled data-i18n="tissue.reportDownload">Download report</button>
+        <button type="button" id="waterLabReportPrint" disabled data-i18n="tissue.reportPrint">Print report</button>
       </div>
     </section>
     <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">

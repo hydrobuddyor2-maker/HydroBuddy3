@@ -171,6 +171,7 @@ DESKTOP_ROUTE_PREFIXES = (
     "/stock-solutions",
     "/plant-tissue",
     "/soil-test",
+    "/water-test",
     "/climate",
 )
 

@@ -31,6 +31,7 @@ import {
 import { createBrowserSnapshotStore, migrateStoredSelections } from "./browser_catalogue_storage.js";
 import { createUnitService } from "./units.js";
 import { createWaterController } from "./water.js";
+import { mountWaterLab } from "./water_lab.js";
 
 const notifications = createNotifications(i18n);
 const snapshotStore = createBrowserSnapshotStore({
@@ -48,6 +49,7 @@ let stocks;
 let water;
 let plantTissue;
 let scienceModules;
+let waterLab;
 let acidReportForReview = null;
 const acidSolverReview = document.getElementById("solverAcidSimulationReview");
 
@@ -430,6 +432,7 @@ shell = createShellController({
     if (nextView === "solver") solver.activate();
     if (nextView === "fertilizers") calculator.refreshLocalized();
     if (nextView === "tissue") plantTissue?.activate();
+    if (nextView === "water-lab") waterLab?.activate();
     if (nextView === "soil") scienceModules?.activateSoil();
     stocks.setActive(nextView === "stocks");
     if (nextView === "stocks") stocks.open();
@@ -443,6 +446,7 @@ function refreshLocalizedUi() {
   shell.refreshLocalized();
   profiles.refreshLocalized();
   water.refreshLocalized();
+  waterLab?.refreshLocalized();
   if (shell.isActive("editor")) editor.refreshLocalized();
   else if (shell.isActive("solver")) solver.refreshLocalized();
   else if (shell.isActive("fertilizers")) calculator.refreshLocalized();
@@ -560,6 +564,7 @@ async function init() {
   profiles.mount();
   shell.mount({ version: resources.appVersion });
   history.mount();
+  waterLab = mountWaterLab({ api, i18n });
   scienceModules = mountScienceModules({ api, i18n, onNutritionContext: solver.setSoilContext });
   mountLandAssessment({ i18n });
   plantTissue = mountPlantTissue({ api, i18n, onNutritionContext: solver.setTissueContext });

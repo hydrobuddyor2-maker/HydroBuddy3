@@ -21,6 +21,49 @@ async function targets(page) {
   return page.locator("#solverTargetsTable tbody input").evaluateAll(inputs => inputs.map(input => input.value));
 }
 
+async function verifyWaterLab(page) {
+  await page.locator("[data-shell-view='water']").click();
+  const nutritionCalcium = page.locator("#waterValuesTable [data-water-key='Ca']");
+  const originalCalcium = await nutritionCalcium.inputValue();
+  await page.locator("#openWaterTest").click();
+  const calcium = page.locator("#waterLabMeasure-Ca");
+  await calcium.fill("۸۰");
+  await page.locator("#waterLabName").fill("Irrigation sample");
+  await page.locator("#waterLabUse").selectOption("surface");
+  await page.locator("#waterLabMeasure-ECw").fill("1.2");
+  await page.locator("#waterLabMeasure-Cd").fill("0.02");
+  await page.locator("#waterLabMeasure-B").fill("<0.1");
+  await page.locator("#waterLabInterpret").click();
+  await page.locator("#waterLabReportDownload:not([disabled])").waitFor();
+  const report = await downloadText(page, "#waterLabReportDownload");
+  assert.match(report, /Irrigation sample/);
+  assert.match(report, /1\.2 dS\/m/);
+  assert.match(report, /0\.02 mg\/L/);
+  assert.match(report, /0\.01 mg\/L/);
+  assert.match(report, /<0\.1/);
+  assert.match(report, /fao\.org/);
+  await page.evaluate(() => {
+    globalThis.print = () => {
+      document.body.dataset.waterPrint = document.querySelector("#sciencePrintableSheet").textContent;
+      globalThis.dispatchEvent(new globalThis.Event("afterprint"));
+    };
+  });
+  await page.locator("#waterLabReportPrint").click();
+  assert.match(await page.locator("body").getAttribute("data-water-print"), /Irrigation sample/);
+  await page.locator("#waterLabSave").click();
+  await page.locator("#waterLabReset").click();
+  assert.equal(await calcium.inputValue(), "");
+  assert.equal(await page.locator("#waterLabReportDownload").isDisabled(), true);
+  await page.locator("#waterLabSamples").selectOption("0");
+  await page.locator("#waterLabLoad").click();
+  await page.locator("#waterLabReportDownload:not([disabled])").waitFor();
+  assert.equal(await calcium.inputValue(), "80");
+  await page.locator("#waterLabDelete").click();
+  assert.equal(await page.locator("#waterLabSamples option").count(), 1);
+  await page.locator("[data-shell-view='water']").click();
+  assert.equal(await nutritionCalcium.inputValue(), originalCalcium);
+}
+
 async function verifySoil(page) {
   await page.locator("#openSoilTest").click();
   const field = page.locator('#soilMeasurements input[aria-label="P"]');
@@ -283,6 +326,7 @@ async function verifyClimateClipboard(page) {
     await page.goto(baseUrl, { waitUntil: "networkidle" });
     await page.locator("[data-shell-view='solver']").click();
     const before = await targets(page);
+    await verifyWaterLab(page);
     await verifySoil(page);
     await verifyTissue(page);
     await page.locator("[data-shell-view='solver']").click();
@@ -290,7 +334,11 @@ async function verifyClimateClipboard(page) {
     await verifyCombinedNutritionReport(page);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
+      await page.locator("#openWaterTest").click();
+      assert.equal(await page.locator("#waterLab").isVisible(), true);
+      assert.equal(await page.locator("#soilTestDialog").isVisible(), false);
       await page.locator("#openSoilTest").click();
+      assert.equal(await page.locator("#waterLab").isVisible(), false);
       assert.equal(await page.locator("#soilTestDialog").isVisible(), true);
       assert.equal(await page.locator("#plantTissueDialog").isVisible(), false);
       await page.locator("#openPlantTissue").click();
