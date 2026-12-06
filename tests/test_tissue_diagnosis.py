@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 26
+    assert len(bank.json()["references"]) == 33
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
@@ -110,3 +110,34 @@ def test_published_toxicity_boundary(reference_id, element, boundary):
     rule = ref["rules"][element]
     assert classify(boundary, rule) != "toxicity"
     assert classify(boundary + 0.01, rule) == "toxicity"
+
+
+@pytest.mark.parametrize(
+    "reference_id,element,value,expected",
+    [
+        ("uaf_potato_early", "N", 3.5, "below"),
+        ("uaf_potato_tuber", "N", 3.5, "sufficient"),
+        ("uaf_cabbage_young", "K", 3.2, "below"),
+        ("uaf_cabbage_wrapper", "K", 3.2, "sufficient"),
+        ("uaf_carrot_mid", "B", 101.0, "above"),
+        ("uaf_cauliflower", "Mo", 0.6, "sufficient"),
+        ("uf_beet_5weeks", "B", 650.0, "above"),
+        ("uf_beet_5weeks", "B", 650.01, "toxicity"),
+        ("uf_beet_5weeks", "P", 0.25, "below"),
+        ("uf_beet_5weeks", "P", 0.19, "deficient"),
+    ],
+)
+def test_new_stage_and_toxicity_references(api_client, reference_id, element, value, expected):
+    payload = {
+        "reference_id": reference_id,
+        "composition": {element: value},
+        "sample_matches_reference": True,
+        "possible_spray_contamination": False,
+    }
+    response = api_client.post("/plant-tissue/diagnose", json=payload)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    row = next(item for item in result["rows"] if item["element"] == element)
+    assert row["value"] == value
+    assert row["status"] == expected
+    assert result["automatic_actuator_commands"] == []
