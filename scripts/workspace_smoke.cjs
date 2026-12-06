@@ -2,8 +2,9 @@ const assert = require("node:assert/strict");
 
 async function assertAdaptivePresentation(page) {
   const tools = page.locator(".context-tool-grid button");
-  assert.equal(await tools.count(), 4);
-  for (const id of ["openPlantTissue", "openSoilTest", "openClimate", "openLandAssessment"]) {
+  const expectedTools = ["openPlantTissue", "openSoilTest", "openWaterTest", "openClimate", "openLandAssessment"];
+  assert.deepEqual(await tools.evaluateAll(buttons => buttons.map(button => button.id)), expectedTools);
+  for (const id of expectedTools) {
     assert.equal(await page.locator("#" + id).isEnabled(), true);
   }
   await page.locator("#openPlantTissue").click();
@@ -13,6 +14,10 @@ async function assertAdaptivePresentation(page) {
   await page.locator("#soilTestDialog").waitFor({ state: "visible" });
   await page.locator("#soilCalculate:not([disabled])").waitFor();
   assert.equal(await page.locator("#plantTissueDialog").isVisible(), false);
+  await page.locator("#openWaterTest").click();
+  await page.locator("#waterLabInterpret:not([disabled])").waitFor();
+  assert.equal(await page.locator("#soilTestDialog").isVisible(), false);
+  await assertNoPageOverflow(page, "mobile water laboratory");
   await page.locator("#openClimate").click();
   await page.locator("#climateDialog[open]").waitFor();
   await page.locator('#climateDialog form[method="dialog"] button').click();
