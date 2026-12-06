@@ -1,3 +1,4 @@
+import { createFarmerReportActions } from "./farmer_report.js";
 import { parseAssayInput } from "./formatting.js";
 
 const macro = ["N", "P", "K", "Mg", "Ca", "S", "Si"];
@@ -33,6 +34,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   let opened = false;
   let opening = false;
   let resultInput = null;
+  const farmerReport = createFarmerReportActions({ prefix: "tissue", root: q("tissueDiagnosisReport"), i18n });
   function syncNutrition() {
     onNutritionContext(tissueNutritionContext(linkEnabled.checked, mode.value, result, resultInput));
   }
@@ -42,6 +44,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   function status(message) { q("tissueStatus").textContent = message; }
   function invalidate() {
     generation += 1;
+    farmerReport.clear();
     result = null;
     resultInput = null;
     syncNutrition();
@@ -155,10 +158,17 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   function renderDiagnosis(data) {
     const root = q("tissueDiagnosisReport");
     root.replaceChildren();
+    reportLine(root, t("reportTitle"), "h3");
+    reportLine(root, t("sampleContext"), "h4");
+    const context = data.context || {};
+    reportLine(root, [context.crop && t(context.crop), context.stage && t(context.stage), context.organ && t(context.organ), data.sample_cultivar || context.cultivar, data.reference_id].filter(Boolean).join(" | "));
+    if (resultInput.possible_spray_contamination) reportLine(root, t("sprayed"));
+    reportLine(root, t("measuredResults"), "h4");
     for (const row of data.rows) {
       const range = row.rule ? " (" + row.rule[1] + "–" + row.rule[2] + ")" : "";
       const delta = Number.isFinite(row.deviation_percent) ? " | Δ " + formatDiagnosticNumber(row.deviation_percent) + "%" : "";
       cells.get(row.element).textContent = t(row.status) + range + delta;
+      reportLine(root, row.element + ": " + formatDiagnosticNumber(row.value) + " " + row.unit + " — " + t(row.status) + range + delta);
     }
     reportLine(root, t("priorityTitle"), "h3");
     const rows = new Map(data.rows.map((row) => [row.element, row]));
@@ -172,9 +182,26 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     reportLine(root, t("noDoseInference"));
     showBalance(root, "DRIS", data.dris);
     showBalance(root, "CND", data.cnd);
+    reportLine(root, t("reportSources"), "h4");
+    reportLine(root, data.source || "—");
+    reportLine(root, t("fieldCaution"));
+    farmerReport.ready();
+  }
+  function renderCalculationReport(data) {
+    const root = q("tissueDiagnosisReport");
+    root.replaceChildren();
+    reportLine(root, t("reportTitle"), "h3");
+    reportLine(root, mode.value === "tissue" ? t("scope") : t("commercial"));
+    if (mode.value === "tissue") reportLine(root, "WUE: " + resultInput.wue_g_dry_per_l + " g/L");
+    else reportLine(root, [resultInput.dose + " " + resultInput.dose_unit, resultInput.volume_l + " L", resultInput.assay_basis].join(" | "));
+    reportLine(root, t("measuredResults") + " / mg/L", "h4");
+    for (const [key, value] of Object.entries(data.targets_mg_per_l || {})) reportLine(root, key + ": " + formatDiagnosticNumber(value));
+    reportLine(root, t("fieldCaution"));
+    farmerReport.ready();
   }
   async function calculate() {
     const version = ++generation;
+    farmerReport.clear();
     result = null;
     resultInput = null;
     syncNutrition();
@@ -199,6 +226,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
         const value = data.targets_mg_per_l[tissue && key === "N" ? "N_total" : key];
         cell.textContent = value == null ? "—" : String(value);
       });
+      renderCalculationReport(data);
       q("tissueCompare").disabled = false;
       q("tissueExport").disabled = false;
       status(t("done"));
@@ -299,20 +327,19 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     } catch (error) { errorMessage(error); }
     finally { opening = false; }
   }
-  function showReference() {
+  function showReference(clear = true) {
     const selected = diagnosisRefs.find((ref) => ref.id === diagnosisSelect.value);
     q("tissueReferenceScope").textContent = selected ? t(selected.scope_key) + " — " + selected.source : "";
     q("tissueContextDetails").textContent = selected ? [t(selected.crop), t(selected.stage), t(selected.organ), selected.cultivar || t("pooledCultivar")].join(" | ") : "";
-    q("tissueSampleMatch").checked = false;
-    invalidate();
+    if (clear) { q("tissueSampleMatch").checked = false; invalidate(); }
   }
-  function diagnosisOptions() {
+  function diagnosisOptions(clear = true) {
     const selected = diagnosisSelect.value;
     diagnosisSelect.replaceChildren(...diagnosisRefs.map((ref) => option(t(ref.label_key), ref.id)));
     if (diagnosisRefs.some((ref) => ref.id === selected)) diagnosisSelect.value = selected;
-    showReference();
+    showReference(clear);
   }
-  diagnosisSelect.addEventListener("change", showReference);
+  diagnosisSelect.addEventListener("change", () => showReference());
   q("tissueCultivar").addEventListener("input", invalidate);
   for (const id of ["tissueSampleMatch", "tissueSprayed"]) q(id).addEventListener("change", invalidate);
   profile.addEventListener("change", choose);
@@ -338,7 +365,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   });
   q("tissueClearCompare").addEventListener("click", () => { comparisons = []; comparisonRows(); });
   q("tissueExport").addEventListener("click", exportCsv);
-  i18n.onLocaleChange(() => { options(profile.value); diagnosisOptions(); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; });
+  i18n.onLocaleChange(() => { options(profile.value); diagnosisOptions(false); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; if (result?.rows) renderDiagnosis(result); else if (result) renderCalculationReport(result); });
   syncNutrition();
   return { activate };
 }

@@ -1,5 +1,12 @@
 export default {
   "en": {
+    "tissue.reportTitle": "Farmer advisory report",
+    "tissue.reportDownload": "Download report",
+    "tissue.reportPrint": "Print report",
+    "tissue.sampleContext": "Sample context",
+    "tissue.measuredResults": "Measured results",
+    "tissue.reportSources": "Sources and limitations",
+    "tissue.fieldCaution": "No validated field prescription; confirm locally before changing fertilizer.",
     "tissue.soilLink": "Share soil report with nutrition (optional)",
     "tissue.soilCaution": "Provisional soil screening. Verify laboratory methods and local calibration. No automatic nutrient adjustment.",
     "tissue.linkEnabled": "Share tissue results with nutrition (optional)",
@@ -119,6 +126,13 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blueberry — UF/IFAS"
   },
   "fa": {
+    "tissue.reportTitle": "گزارش مشاوره کشاورز",
+    "tissue.reportDownload": "دانلود گزارش",
+    "tissue.reportPrint": "چاپ گزارش",
+    "tissue.sampleContext": "مشخصات نمونه",
+    "tissue.measuredResults": "نتایج اندازه‌گیری",
+    "tissue.reportSources": "منابع و محدودیت‌ها",
+    "tissue.fieldCaution": "نسخه اجرایی تأیید نشده است؛ پیش از تغییر کود اعتبار محلی را بررسی کنید.",
     "tissue.soilLink": "اتصال اختیاری گزارش خاک به تغذیه",
     "tissue.soilCaution": "تفسیر اولیه خاک؛ روش آزمایش و کالیبراسیون محلی را تأیید کنید. هیچ تغییر خودکار تغذیه انجام نمی‌شود.",
     "tissue.linkEnabled": "اتصال اختیاری داده‌های بافت گیاهی به تغذیه",
@@ -238,6 +252,13 @@ export default {
     "tissue.uf_blueberry_highbush": "بلوبری های‌بوش — دانشگاه فلوریدا"
   },
   "de": {
+    "tissue.reportTitle": "Beratungsbericht für Anbauende",
+    "tissue.reportDownload": "Bericht herunterladen",
+    "tissue.reportPrint": "Bericht drucken",
+    "tissue.sampleContext": "Probenkontext",
+    "tissue.measuredResults": "Messwerte",
+    "tissue.reportSources": "Quellen und Grenzen",
+    "tissue.fieldCaution": "Keine validierte Feldempfehlung; vor Düngeränderungen lokal prüfen.",
     "tissue.soilLink": "Bodenbericht optional mit Ernährung teilen",
     "tissue.soilCaution": "Vorläufige Bodenbewertung. Labormethoden und lokale Kalibrierung prüfen. Keine automatische Nährstoffanpassung.",
     "tissue.linkEnabled": "Gewebedaten optional mit Ernährung teilen",
@@ -357,6 +378,13 @@ export default {
     "tissue.uf_blueberry_highbush": "Kulturheidelbeere — UF/IFAS"
   },
   "es": {
+    "tissue.reportTitle": "Informe de asesoramiento agrícola",
+    "tissue.reportDownload": "Descargar informe",
+    "tissue.reportPrint": "Imprimir informe",
+    "tissue.sampleContext": "Contexto de la muestra",
+    "tissue.measuredResults": "Resultados medidos",
+    "tissue.reportSources": "Fuentes y límites",
+    "tissue.fieldCaution": "Sin prescripción de campo validada; confirmar localmente antes de cambiar fertilizantes.",
     "tissue.soilLink": "Compartir informe de suelo con nutrición (opcional)",
     "tissue.soilCaution": "Evaluación preliminar del suelo. Verificar métodos y calibración local. Sin ajuste automático de nutrientes.",
     "tissue.linkEnabled": "Compartir datos foliares con nutrición (opcional)",
@@ -476,6 +504,13 @@ export default {
     "tissue.uf_blueberry_highbush": "Arándano highbush — UF/IFAS"
   },
   "nl": {
+    "tissue.reportTitle": "Adviesrapport voor de teler",
+    "tissue.reportDownload": "Rapport downloaden",
+    "tissue.reportPrint": "Rapport afdrukken",
+    "tissue.sampleContext": "Monstercontext",
+    "tissue.measuredResults": "Meetresultaten",
+    "tissue.reportSources": "Bronnen en beperkingen",
+    "tissue.fieldCaution": "Geen gevalideerd veldadvies; controleer lokaal vóór wijziging van bemesting.",
     "tissue.soilLink": "Bodemrapport optioneel delen met voeding",
     "tissue.soilCaution": "Voorlopige bodembeoordeling. Controleer methoden en lokale kalibratie. Geen automatische voedingsaanpassing.",
     "tissue.linkEnabled": "Weefselgegevens optioneel delen met voeding",
@@ -595,6 +630,13 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blauwe bes — UF/IFAS"
   },
   "zh": {
+    "tissue.reportTitle": "种植者咨询报告",
+    "tissue.reportDownload": "下载报告",
+    "tissue.reportPrint": "打印报告",
+    "tissue.sampleContext": "样品信息",
+    "tissue.measuredResults": "测量结果",
+    "tissue.reportSources": "来源与局限",
+    "tissue.fieldCaution": "尚无经验证的田间处方；调整施肥前须当地验证。",
     "tissue.soilLink": "与营养模块共享土壤报告（可选）",
     "tissue.soilCaution": "初步土壤筛查。核实实验方法及本地校准。不自动调整养分。",
     "tissue.linkEnabled": "与营养模块共享组织分析结果（可选）",

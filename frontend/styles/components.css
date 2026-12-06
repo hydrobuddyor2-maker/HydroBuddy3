@@ -630,3 +630,34 @@ button:disabled:hover,
 #landOutput {
   overflow-wrap: anywhere;
 }
+
+.farmer-advisory-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  unicode-bidi: plaintext;
+  line-height: 1.65;
+}
+
+#sciencePrintableSheet { display: none; }
+
+@media print {
+  body:has(> #sciencePrintableSheet) {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  body:has(> #sciencePrintableSheet) > :not(#sciencePrintableSheet) { display: none !important; }
+
+  #sciencePrintableSheet {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    unicode-bidi: plaintext;
+    color: black;
+    background: white;
+    font: 10pt/1.55 var(--app-locale-font, monospace);
+  }
+}

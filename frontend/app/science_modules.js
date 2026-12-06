@@ -1,3 +1,4 @@
+import { createFarmerReportActions } from "./farmer_report.js";
 import { soilNutritionContext } from "./science_context_view.js";
 import { parseAssayInput } from "./formatting.js";
 
@@ -12,6 +13,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   let soilRevision = 0;
   let opening = false;
   let soilInput = null;
+  const farmerReport = createFarmerReportActions({ prefix: "soil", root: q("soilResult"), i18n });
   const linkEnabled = q("soilNutritionEnabled");
   function syncNutrition() { onNutritionContext(soilNutritionContext(linkEnabled.checked, soilInput, soilReport)); }
   linkEnabled.checked = false;
@@ -36,6 +38,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     soilRevision++;
     soilReport = null;
     soilInput = null;
+    farmerReport.clear();
     syncNutrition();
     q("soilResult").replaceChildren();
     q("soilStatus").textContent = "";
@@ -85,7 +88,10 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   }
   function renderSoil(report) {
     const root = q("soilResult");
-    root.replaceChildren(node("h3", t("findings")));
+    root.replaceChildren(node("h3", i18n.t("tissue.reportTitle")), node("p", i18n.t("tissue.soilCaution")), node("h4", i18n.t("tissue.sampleContext")));
+    root.append(node("p", [t("crop") + ": " + (soilInput.crop || "—"), t("stage") + ": " + (soilInput.stage || "—"), t("reference") + ": " + (soilInput.profile || "—"), t("depth") + ": " + (soilInput.sample_depth_cm || []).join("–")].join(" | ")), node("h4", i18n.t("tissue.measuredResults")));
+    for (const [key, row] of Object.entries(soilInput.measurements || {})) root.append(node("p", key + ": " + row.value + " " + row.unit + " | " + row.method));
+    root.append(node("h3", t("findings")));
     if (i18n.getLocale() !== "fa") {
       const en = report.report_en;
       root.append(node("p", t("englishScope")));
@@ -100,6 +106,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       for (const item of en.tasks) root.append(node("p", item.when + " — " + item.action));
       root.append(node("p", t("sodicity") + ": " + en.sodicity));
       for (const item of en.limitations) root.append(node("p", item));
+      farmerReport.ready();
       return;
     }
     for (const item of report.findings || []) root.append(node("p", item.priority + " | " + item.message_fa));
@@ -113,6 +120,8 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       for (const field of ["evidence_fa", "do_fa", "avoid_fa", "check_fa"]) root.append(node("p", item[field]));
     }
     for (const item of report.next_steps_fa || []) root.append(node("p", item));
+    for (const source of new Set((report.findings || []).map((item) => item.source).filter(Boolean))) root.append(node("p", source));
+    farmerReport.ready();
   }
   function resetSoil() {
     for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).value = "";
