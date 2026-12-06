@@ -159,7 +159,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     status(t("invalid") + (typeof error?.detail === "string" ? ": " + error.detail : ""));
   }
   function formatDiagnosticNumber(value) {
-    return Number.isFinite(value) ? new Intl.NumberFormat(i18n.getLocale(), { maximumFractionDigits: 2 }).format(value) : "—";
+    return Number.isFinite(value) ? new Intl.NumberFormat(i18n.getLocale(), { maximumFractionDigits: 6, useGrouping: false }).format(value) : "—";
   }
   function reportLine(root, value, tag = "p") {
     const node = document.createElement(tag);
@@ -189,7 +189,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     if (resultInput.possible_spray_contamination) reportLine(root, t("sprayed"));
     reportLine(root, t("measuredResults"), "h4");
     for (const row of data.rows) {
-      const range = row.rule ? " (" + row.rule[1] + "–" + row.rule[2] + ")" : "";
+      const range = row.rule ? " (" + formatDiagnosticNumber(row.rule[1]) + "–" + formatDiagnosticNumber(row.rule[2]) + ")" : "";
       const delta = Number.isFinite(row.deviation_percent) ? " | Δ " + formatDiagnosticNumber(row.deviation_percent) + "%" : "";
       const risk = row.toxicity_screen_basis === "provisional"
         ? " | " + t("provisionalToxicity") + " > " + formatDiagnosticNumber(row.toxicity_screen_threshold)
@@ -210,7 +210,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     const rows = new Map(data.rows.map((row) => [row.element, row]));
     for (const key of data.priorities) {
       const row = rows.get(key);
-      reportLine(root, row.priority + ". " + key + " — " + t(row.status) + " | Δ " + formatDiagnosticNumber(row.deviation) + " " + row.unit + " (" + formatDiagnosticNumber(row.deviation_percent) + "%) — " + t(row.action));
+      reportLine(root, formatDiagnosticNumber(row.priority) + ". " + key + " — " + t(row.status) + " | Δ " + formatDiagnosticNumber(row.deviation) + " " + row.unit + " (" + formatDiagnosticNumber(row.deviation_percent) + "%) — " + t(row.action));
     }
     for (const row of data.rows.filter((item) => item.action === "resample")) {
       reportLine(root, row.element + " — " + t(row.action));
@@ -228,12 +228,12 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     reportLine(root, t("reportTitle"), "h3");
     reportLine(root, mode.value === "tissue" ? t("scope") : t("commercial"));
     if (mode.value === "tissue") {
-      reportLine(root, "WUE: " + resultInput.wue_g_dry_per_l + " g/L");
+      reportLine(root, "WUE: " + formatDiagnosticNumber(resultInput.wue_g_dry_per_l) + " g/L");
       const ref = wueReferences.find(item => item.id === wueSelect.value);
       if (ref) reportLine(root, t(ref.context_key));
       reportLine(root, t("wueCaution"));
     }
-    else reportLine(root, [resultInput.dose + " " + resultInput.dose_unit, resultInput.volume_l + " L", resultInput.assay_basis].join(" | "));
+    else reportLine(root, [formatDiagnosticNumber(resultInput.dose) + " " + resultInput.dose_unit, formatDiagnosticNumber(resultInput.volume_l) + " L", resultInput.assay_basis].join(" | "));
     reportLine(root, t("measuredResults") + " / mg/L", "h4");
     for (const [key, value] of Object.entries(data.targets_mg_per_l || {})) reportLine(root, key + ": " + formatDiagnosticNumber(value));
     reportLine(root, t("fieldCaution"));
@@ -265,7 +265,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       }
       cells.forEach((cell, key) => {
         const value = data.targets_mg_per_l[tissue && key === "N" ? "N_total" : key];
-        cell.textContent = value == null ? "—" : String(value);
+        cell.textContent = formatDiagnosticNumber(value);
       });
       renderCalculationReport(data);
       syncNutrition();
@@ -336,7 +336,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     for (const key of [...new Set(comparisons.flatMap((item) => Object.keys(item.targets)))]) {
       const row = body.insertRow();
       row.insertCell().textContent = key;
-      comparisons.forEach((item) => { row.insertCell().textContent = item.targets[key] ?? "—"; });
+      comparisons.forEach((item) => { row.insertCell().textContent = formatDiagnosticNumber(item.targets[key]); });
     }
     root.append(grid);
   }

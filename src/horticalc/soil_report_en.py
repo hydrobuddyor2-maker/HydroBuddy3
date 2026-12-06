@@ -9,7 +9,7 @@ from urllib.parse import quote
 
 def source_en(source):
     # Preserve the exact reference URL while encoding non-ASCII path characters.
-    return quote(source, safe=":/?#[]@!NAMES_EN = {'()*+,;=%") if isinstance(source, str) else source
+    return quote(source, safe=":/?#[]@!$&'()*+,;=%") if isinstance(source, str) else source
 
 
 NAMES_EN = {
@@ -236,7 +236,9 @@ def english_report(result):
                     break
         if message is None:
             message = code.replace("_", " ").capitalize() + "; review the original reference finding."
-        findings.append({"priority": item["priority"], "code": code, "text": message, "source": source_en(item.get("source"))})
+        findings.append(
+            {"priority": item["priority"], "code": code, "text": message, "source": source_en(item.get("source"))}
+        )
 
     thresholds = []
     for row in result["threshold_results"]:

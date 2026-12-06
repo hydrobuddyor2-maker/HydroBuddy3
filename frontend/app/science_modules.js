@@ -33,7 +33,10 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     if (method === "unknown") return t("none");
     if (method === "lab_reported_atomic_absorption") return t("labAtomic");
     if (method === "lab_reported_flame_photometry") return t("labFlame");
-    return method;
+    return t("method_" + method);
+  }
+  function displayNumber(value) {
+    return Number.isFinite(value) ? new Intl.NumberFormat(i18n.getLocale(), { maximumFractionDigits: 8, useGrouping: false }).format(value) : "—";
   }
   function number(input) {
     const value = parseAssayInput(input.value);
@@ -97,7 +100,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     const fa = i18n.getLocale() === "fa";
     const lab = report.laboratory_report;
     root.replaceChildren(node("h3", i18n.t("tissue.reportTitle")));
-    root.append(node("p", [t("crop") + ": " + (soilInput.crop || "—"), t("stage") + ": " + (soilInput.stage || "—"), t("depth") + ": " + (soilInput.sample_depth_cm || []).join("–")].join(" | ")));
+    root.append(node("p", [t("crop") + ": " + (soilInput.crop || "—"), t("stage") + ": " + (soilInput.stage || "—"), t("depth") + ": " + (soilInput.sample_depth_cm || []).map(displayNumber).join("–")].join(" | ")));
     const table = document.createElement("table");
     table.className = "soil-lab-report-table";
     const head = table.createTHead().insertRow();
@@ -107,11 +110,11 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       const tr = body.insertRow();
       const bounds = row.bands.map((b, index) => {
         const previous = row.bands[index - 1];
-        const lower = previous ? (previous.inclusive ? "> " : "≥ ") + previous.upper : "";
-        const upper = b.upper === null ? "" : (b.inclusive ? "≤ " : "< ") + b.upper;
+        const lower = previous ? (previous.inclusive ? "> " : "≥ ") + displayNumber(previous.upper) : "";
+        const upper = b.upper === null ? "" : (b.inclusive ? "≤ " : "< ") + displayNumber(b.upper);
         return [lower, upper].filter(Boolean).join(" / ") + ": " + (fa ? b.label_fa : t("rating_" + b.status));
       }).join(" | ");
-      const values = [fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key, row.value + " " + row.unit, methodLabel(row.method), bounds || "—", fa ? row.status_fa : t("rating_" + row.status)];
+      const values = [fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key, displayNumber(row.value) + " " + row.unit, methodLabel(row.method), bounds || "—", fa ? row.status_fa : t("rating_" + row.status)];
       for (const value of values) tr.insertCell().textContent = value;
       tr.dataset.rating = row.status;
     }
@@ -119,7 +122,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     for (const row of lab.rows) {
       const label = fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key;
       root.append(node("p", label + " — " + (fa ? row.action_fa : row.action_en)));
-      if (row.toxicity_risk) root.append(node("p", label + ": " + t("rating_possible_toxicity") + " > " + row.risk_limits.join(", ") + " " + row.unit));
+      if (row.toxicity_risk) root.append(node("p", label + ": " + t("rating_possible_toxicity") + " > " + row.risk_limits.map(displayNumber).join(", ") + " " + row.unit));
     }
     root.append(node("h3", t("labSummary")));
     if (fa) root.append(node("p", lab.summary_fa || "—"));
