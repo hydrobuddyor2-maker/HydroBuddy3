@@ -1,3 +1,4 @@
+import { copyText } from "./notifications.js";
 import { printFarmerReport } from "./farmer_report.js";
 import { parseAssayInput } from "./formatting.js";
 
@@ -150,7 +151,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
   const copy = button("lightCopy", async () => {
     if (!result) return;
     try {
-      await window.navigator.clipboard.writeText("Agrinest NutriLab\n" + t("lightPlanner") + "\n" + output.innerText);
+      await copyText("Agrinest NutriLab\n" + t("lightPlanner") + "\n" + output.innerText, i18n.t("errors.copyFailed"));
     } catch (error) { status.textContent = error.message; }
   });
   const print = button("climatePrint", () => { if (result) printFarmerReport(output, i18n); });

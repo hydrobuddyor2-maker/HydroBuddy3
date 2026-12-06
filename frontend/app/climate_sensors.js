@@ -1,3 +1,4 @@
+import { copyText } from "./notifications.js";
 import { printFarmerReport } from "./farmer_report.js";
 
 export function mountClimateSensors({ api, i18n, exportReport }) {
@@ -103,7 +104,7 @@ export function mountClimateSensors({ api, i18n, exportReport }) {
   });
   copy.addEventListener("click",async()=>{
     if(!report) return;
-    try{await window.navigator.clipboard.writeText("Agrinest NutriLab\n"+output.innerText);}
+    try{await copyText("Agrinest NutriLab\n"+output.innerText, i18n.t("errors.copyFailed"));}
     catch(error){status.textContent=error.message;}
   });
   print.addEventListener("click",()=>{if(report) printFarmerReport(output,i18n);});

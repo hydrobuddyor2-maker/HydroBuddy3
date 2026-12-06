@@ -1,3 +1,4 @@
+import { copyText } from "./notifications.js";
 import { printFarmerReport } from "./farmer_report.js";
 import { parseAssayInput } from "./formatting.js";
 
@@ -272,7 +273,7 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
   const copy=button("engCopy",async()=>{
     if (!report) return;
     try {
-      await window.navigator.clipboard.writeText("Agrinest NutriLab\n"+output.innerText);
+      await copyText("Agrinest NutriLab\n"+output.innerText, i18n.t("errors.copyFailed"));
     } catch (error) {status.textContent=error.message;}
   });
   const print=button("climatePrint",()=>{if(report) printFarmerReport(output,i18n);});

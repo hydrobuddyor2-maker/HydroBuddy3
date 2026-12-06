@@ -1,3 +1,4 @@
+import { copyText } from "./notifications.js";
 import { printFarmerReport } from "./farmer_report.js";
 export function mountClimateCloud({ api, i18n, getReading }) {
   const root = document.getElementById("climateCloudForm");
@@ -82,7 +83,7 @@ export function mountClimateCloud({ api, i18n, getReading }) {
   });
   copy.addEventListener("click",async()=>{
     if (!report) return;
-    try {await window.navigator.clipboard.writeText("Agrinest NutriLab\n"+output.innerText);}
+    try {await copyText("Agrinest NutriLab\n"+output.innerText, i18n.t("errors.copyFailed"));}
     catch (error) {status.textContent=error.message;}
   });
   print.addEventListener("click",()=>{if(report) printFarmerReport(output,i18n);});

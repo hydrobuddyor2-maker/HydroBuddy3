@@ -1,3 +1,4 @@
+import { copyText } from "./notifications.js";
 import { parseAssayInput } from "./formatting.js";
 import { mountLightPlanner } from "./climate_light_planner.js";
 import { mountClimateEngineering } from "./climate_engineering.js";
@@ -354,7 +355,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   q("climateCopy").addEventListener("click", async () => {
     if (!report) return;
     try {
-      await window.navigator.clipboard.writeText("Agrinest NutriLab\n" + t("expertTitle") + "\n" + q("climateResult").innerText);
+      await copyText("Agrinest NutriLab\n" + t("expertTitle") + "\n" + q("climateResult").innerText, i18n.t("errors.copyFailed"));
     } catch (error) { q("climateStatus").textContent = error.message; }
   });
   mountLightPlanner({ api, i18n, exportReport });

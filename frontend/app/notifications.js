@@ -1,5 +1,28 @@
 import { qs } from "./dom.js";
 
+// Keep clipboard behavior identical across scientific and nutrition panels.
+export async function copyText(text, failureMessage = "Copy failed") {
+  if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+  const previous = document.activeElement;
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.opacity = "0";
+  // A modal dialog makes elements outside it inert.
+  const container = previous?.closest("dialog[open]") || document.body;
+  container.appendChild(textArea);
+  try {
+    textArea.focus({ preventScroll: true });
+    textArea.select();
+    textArea.setSelectionRange(0, textArea.value.length);
+    if (!document.execCommand("copy")) throw new Error(failureMessage);
+  } finally {
+    textArea.remove();
+    previous?.focus({ preventScroll: true });
+  }
+}
+
 export function createNotifications(i18n) {
   const apiStatus = qs("#apiStatus");
   const copySolverStatus = qs("#copySolverResultsStatus");
@@ -62,23 +85,6 @@ export function createNotifications(i18n) {
     if (!isCurrent) setCopyCalculatorStatus("");
   }
 
-  async function copyText(text) {
-    if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.setAttribute("readonly", "");
-    textArea.style.position = "fixed";
-    textArea.style.opacity = "0";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    try {
-      if (!document.execCommand("copy")) throw new Error(i18n.t("errors.copyFailed"));
-    } finally {
-      textArea.remove();
-    }
-  }
-
   function reportError(error, fallback = i18n.t("errors.unknown")) {
     window.alert(error?.message || fallback);
   }
@@ -91,7 +97,7 @@ export function createNotifications(i18n) {
   }
 
   return {
-    copyText,
+    copyText: text => copyText(text, i18n.t("errors.copyFailed")),
     finishStartup,
     refreshApiStatus,
     reportError,

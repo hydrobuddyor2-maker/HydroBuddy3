@@ -245,6 +245,33 @@ async function verifyCombinedNutritionReport(page) {
   await page.locator("#tissueReset").click();
 }
 
+async function verifyClimateClipboard(page) {
+  await page.locator("#languageSelect").selectOption("en");
+  await page.locator("#openClimate").click();
+  await page.locator('#climateFields input[aria-label="air_temp_c"]').fill("25");
+  await page.locator('#climateFields input[aria-label="rh_percent"]').fill("70");
+  await page.locator('#climateFields input[aria-label="leaf_temp_c"]').fill("23");
+  await page.locator("#climateCalculate").click();
+  await page.locator("#climateCopy:not([disabled])").waitFor();
+  const nativeText = await copyResultText(page, "#climateCopy", { contains: "Agrinest NutriLab" });
+  assert.match(nativeText, /0\.592/);
+  const clipboard = await page.evaluateHandle(() => navigator.clipboard);
+  await clipboard.evaluate(device => device.writeText(""));
+  try {
+    // Exercise the real browser's fallback selection and copy in a modal,
+    // without replacing execCommand or generating a fake clipboard result.
+    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
+    await page.locator("#climateCopy").click();
+    const copied = await clipboard.evaluate(device => device.readText());
+    assert.equal(copied.replace(/\r\n?/g, "\n"), nativeText);
+    assert.equal(await page.locator("#climateDialog textarea").count(), 0);
+  } finally {
+    await page.evaluate(() => { delete navigator.clipboard; });
+    await clipboard.dispose();
+  }
+  await page.keyboard.press("Escape");
+}
+
 (async () => {
   if (!executablePath) throw new Error("Chrome or Chromium is required");
   const browser = await chromium.launch({ headless: true, executablePath });
@@ -291,6 +318,7 @@ async function verifyCombinedNutritionReport(page) {
     await page.locator("#soilCalculate").click();
     await page.locator("#soilReportDownload:not([disabled])").waitFor();
     assert.match(await downloadText(page, "#soilReportDownload"), /Phosphordüngung nach Pflanzenbedarf planen/);
+    await verifyClimateClipboard(page);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
