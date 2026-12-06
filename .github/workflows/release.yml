@@ -389,6 +389,7 @@ jobs:
               libgirepository-1.0-1 \
               openbox \
               python3 \
+              wmctrl \
               xdotool \
               xvfb
           else
@@ -398,6 +399,7 @@ jobs:
               gtk3 \
               openbox \
               python3 \
+              wmctrl \
               xdotool \
               xorg-x11-server-Xvfb
           fi

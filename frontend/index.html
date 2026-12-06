@@ -988,6 +988,9 @@
         </div>
       </div>
       <div id="tissueDiagnosisPanel" hidden>
+        <label><span data-i18n="tissue.savedDiagnosis">Saved leaf tests</span> <select id="tissueSavedDiagnosis"></select></label>
+        <label><span data-i18n="tissue.diagnosisName">Sample name</span> <input id="tissueDiagnosisName" maxlength="160" /></label>
+        <div><button type="button" id="tissueDiagnosisSave" disabled data-i18n="tissue.save">Save new</button> <button type="button" id="tissueDiagnosisLoad" disabled data-i18n="tissue.restoreDiagnosis">Restore</button> <button type="button" id="tissueDiagnosisDelete" disabled data-i18n="tissue.delete">Delete</button></div>
         <label><span data-i18n="tissue.reference">Crop / stage reference</span> <select id="tissueDiagnosisReference"></select></label>
         <p id="tissueReferenceScope"></p>
         <label><span data-i18n="tissue.cultivar">Cultivar</span> <input id="tissueCultivar" maxlength="160" /></label>

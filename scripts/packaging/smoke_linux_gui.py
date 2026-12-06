@@ -131,9 +131,9 @@ def run_gui_smoke(executable: Path, app_root: Path) -> None:
                 "the restored primary window to receive focus",
             )
 
-            # Use the window manager close shortcut, not XDestroyWindow. GTK must
-            # receive its normal close event and shut down its webview cleanly.
-            subprocess.run(["xdotool", "key", "--clearmodifiers", "alt+F4"], check=True)
+            # Send a targeted EWMH close request through the window manager.
+            # This retains the real GTK close event, independently of keyboard focus.
+            subprocess.run(["wmctrl", "-ic", hex(int(window_id))], check=True)
             process.wait(timeout=20)
             if process.returncode != 0:
                 raise RuntimeError(f"Horticalc exited with status {process.returncode}")

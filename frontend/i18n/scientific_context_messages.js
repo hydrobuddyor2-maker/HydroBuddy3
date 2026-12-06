@@ -43,7 +43,10 @@ export default {
     "science.method_hydrometer": "Hydrometer",
     "science.method_validated_total_soil": "Validated total soil analysis",
     "science.method_validated_cr_vi": "Validated Cr(VI) analysis",
-    "science.method_validated_cr_iii": "Validated Cr(III) analysis"
+    "science.method_validated_cr_iii": "Validated Cr(III) analysis",
+    "tissue.savedDiagnosis": "Saved leaf tests",
+    "tissue.diagnosisName": "Sample name",
+    "tissue.restoreDiagnosis": "Restore"
   },
   "fa": {
     "tissue.early_growth": "رشد اولیه",
@@ -89,7 +92,10 @@ export default {
     "science.method_hydrometer": "هیدرومتر",
     "science.method_validated_total_soil": "سنجش کل خاک با روش اعتبارسنجی‌شده",
     "science.method_validated_cr_vi": "سنجش معتبر کروم شش‌ظرفیتی",
-    "science.method_validated_cr_iii": "سنجش معتبر کروم سه‌ظرفیتی"
+    "science.method_validated_cr_iii": "سنجش معتبر کروم سه‌ظرفیتی",
+    "tissue.savedDiagnosis": "آزمایش‌های ذخیره‌شده برگ",
+    "tissue.diagnosisName": "نام نمونه",
+    "tissue.restoreDiagnosis": "بازیابی"
   },
   "de": {
     "tissue.early_growth": "Frühes Wachstum",
@@ -135,7 +141,10 @@ export default {
     "science.method_hydrometer": "Aräometer",
     "science.method_validated_total_soil": "Validierte Gesamtbodenanalyse",
     "science.method_validated_cr_vi": "Validierte Cr(VI)-Analyse",
-    "science.method_validated_cr_iii": "Validierte Cr(III)-Analyse"
+    "science.method_validated_cr_iii": "Validierte Cr(III)-Analyse",
+    "tissue.savedDiagnosis": "Gespeicherte Blattanalysen",
+    "tissue.diagnosisName": "Probenname",
+    "tissue.restoreDiagnosis": "Wiederherstellen"
   },
   "es": {
     "tissue.early_growth": "Crecimiento temprano",
@@ -181,7 +190,10 @@ export default {
     "science.method_hydrometer": "Hidrómetro",
     "science.method_validated_total_soil": "Análisis total de suelo validado",
     "science.method_validated_cr_vi": "Análisis validado de Cr(VI)",
-    "science.method_validated_cr_iii": "Análisis validado de Cr(III)"
+    "science.method_validated_cr_iii": "Análisis validado de Cr(III)",
+    "tissue.savedDiagnosis": "Análisis foliares guardados",
+    "tissue.diagnosisName": "Nombre de muestra",
+    "tissue.restoreDiagnosis": "Restaurar"
   },
   "nl": {
     "tissue.early_growth": "Vroege groei",
@@ -227,7 +239,10 @@ export default {
     "science.method_hydrometer": "Hydrometer",
     "science.method_validated_total_soil": "Gevalideerde totaalbodemanalyse",
     "science.method_validated_cr_vi": "Gevalideerde Cr(VI)-analyse",
-    "science.method_validated_cr_iii": "Gevalideerde Cr(III)-analyse"
+    "science.method_validated_cr_iii": "Gevalideerde Cr(III)-analyse",
+    "tissue.savedDiagnosis": "Opgeslagen bladanalyses",
+    "tissue.diagnosisName": "Monsternaam",
+    "tissue.restoreDiagnosis": "Herstellen"
   },
   "zh": {
     "tissue.early_growth": "早期生长",
@@ -273,6 +288,9 @@ export default {
     "science.method_hydrometer": "比重计法",
     "science.method_validated_total_soil": "经验证的土壤总量分析",
     "science.method_validated_cr_vi": "经验证的六价铬分析",
-    "science.method_validated_cr_iii": "经验证的三价铬分析"
+    "science.method_validated_cr_iii": "经验证的三价铬分析",
+    "tissue.savedDiagnosis": "已保存叶片检测",
+    "tissue.diagnosisName": "样本名称",
+    "tissue.restoreDiagnosis": "恢复"
   }
 };
