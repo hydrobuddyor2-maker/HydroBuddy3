@@ -595,8 +595,8 @@ class FlowmeterSample(BaseModel):
     model_config = ConfigDict(extra="forbid")
     profile: EquipmentProfile
     channel: MeterChannel
-    raw: FiniteFloat
-    pulse_count: int | None = Field(default=None, ge=0, le=2**53 - 1)
+    raw: FiniteFloat = Field(strict=True)
+    pulse_count: int | None = Field(default=None, strict=True, ge=0, le=2**53 - 1)
 
     def convert(self) -> dict:
         if self.channel not in self.profile.flowmeters:

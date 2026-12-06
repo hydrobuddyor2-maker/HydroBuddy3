@@ -6,14 +6,21 @@ import { flowmeterConversionControls } from "./flowmeter_conversion_view.js";
 import { parseAssayInput, numericDraft } from "./formatting.js";
 
 const key = "horticalc.equipment_profiles.v1";
+export const equipmentProfilesChanged = "horticalc:equipment-profiles-changed";
+
+function validDescriptor(item) {
+  return typeof item?.profile?.profile_id === "string"
+    && /^[a-zA-Z0-9_-]{1,80}$/.test(item.profile.profile_id)
+    && Number.isSafeInteger(item.profile.revision) && item.profile.revision >= 1
+    && typeof item.fingerprint === "string" && /^[a-f0-9]{64}$/.test(item.fingerprint)
+    && item.hardware_command === false;
+}
 
 export function readEquipmentProfiles(storage = globalThis.localStorage) {
   const raw = storage.getItem(key);
   if (raw === null) return [];
   const values = JSON.parse(raw);
-  if (!Array.isArray(values) || values.some((item) => !item?.profile?.profile_id
-      || !Number.isInteger(item.profile.revision) || item.profile.revision < 1
-      || !/^[a-f0-9]{64}$/.test(item.fingerprint) || item.hardware_command !== false)
+  if (!Array.isArray(values) || values.some(item => !validDescriptor(item))
       || new Set(values.map((item) => item.profile.profile_id)).size !== values.length) {
     throw new Error("Invalid saved equipment profiles; original data retained");
   }
@@ -46,7 +53,8 @@ export async function commitEquipmentProfile(item, expectedFingerprint, {
   // No read/modify/write without cross-document exclusion. On unsupported
   // runtimes preserve the existing data rather than guessing that it is safe.
   if (!locks?.request) throw new Error("Safe equipment profile storage locking unavailable");
-  return locks.request(key, { mode: "exclusive" }, () => {
+  if (!validDescriptor(item)) throw new Error("Invalid saved equipment profiles; original data retained");
+  const committed = await locks.request(key, { mode: "exclusive" }, () => {
     if (!isCurrent()) return false;
     const previous = readEquipmentProfiles(storage);
     const existing = previous.find((entry) => entry.profile.profile_id === item.profile.profile_id);
@@ -58,12 +66,15 @@ export async function commitEquipmentProfile(item, expectedFingerprint, {
     storage.setItem(key, JSON.stringify(updated));
     return true;
   });
+  // The browser's storage event only notifies other documents.
+  if (committed && globalThis.dispatchEvent) globalThis.dispatchEvent(new Event(equipmentProfilesChanged));
+  return committed;
 }
 
 export function archivedEquipmentMatches(draft) {
   const descriptor = draft?.equipment_profile;
   if (!descriptor) return true;
-  return equipmentProfileCurrent(descriptor.profile)
+  return validDescriptor(descriptor) && equipmentProfileCurrent(descriptor.profile)
     && profiles().some((item) => item.profile.profile_id === descriptor.profile.profile_id
       && item.fingerprint === descriptor.fingerprint);
 }

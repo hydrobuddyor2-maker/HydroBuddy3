@@ -10,7 +10,11 @@ function safeDraft(draft) {
   return draft?.schema === "agrinest.injection-targets" && draft.schema_version === 1
     && draft.hardware_command === false && draft.authorization === "not_authorized"
     && draft.requires_operator_review === true && fingerprint(draft.preparation_fingerprint)
-    && fingerprint(draft.draft_fingerprint);
+    && fingerprint(draft.draft_fingerprint)
+    && (draft.equipment_profile == null || (
+      typeof draft.equipment_profile.profile?.profile_id === "string"
+      && fingerprint(draft.equipment_profile.fingerprint)
+      && draft.equipment_profile.hardware_command === false));
 }
 
 // Preserve the distinction between absent optional evidence and a malformed draft.
@@ -20,6 +24,7 @@ export function invalidInjectionNumericField(request) {
     if (!valid(request?.[key])) return key;
   }
   for (const [channel, point] of Object.entries(request?.pumps || {})) {
+    if (!/^(?:[A-L]|direct)$/.test(channel) || !point || typeof point !== "object" || Array.isArray(point)) return channel;
     for (const key of ["min_flow_l_per_h", "max_flow_l_per_h", "calibrated_pressure_bar", "operating_pressure_bar", "available_liters"]) {
       if (!valid(point?.[key])) return channel + " · " + key;
     }
@@ -34,15 +39,22 @@ function validRequest(request) {
     && invalidInjectionNumericField(request) === null;
 }
 
-export function saveInjectionArchive(request, draft, storage = globalThis.localStorage) {
+export function saveInjectionArchive(request, draft, storage) {
   if (!validRequest(request) || !safeDraft(draft)) return false;
-  return storageSet(key, { version: 1, request, draft }, storage);
+  try {
+    const target = storage === undefined ? globalThis.localStorage : storage;
+    if (!target || typeof target.setItem !== "function") return false;
+    return storageSet(key, { version: 1, request, draft }, target);
+  } catch { return false; }
 }
 
-export function readInjectionArchive(storage = globalThis.localStorage) {
-  const saved = storageGet(key, null, storage);
-  if (saved?.version !== 1 || !validRequest(saved.request) || !safeDraft(saved.draft)) return null;
-  return saved;
+export function readInjectionArchive(storage) {
+  try {
+    const target = storage === undefined ? globalThis.localStorage : storage;
+    const saved = target ? storageGet(key, null, target) : null;
+    if (saved?.version !== 1 || !validRequest(saved.request) || !safeDraft(saved.draft)) return null;
+    return saved;
+  } catch { return null; }
 }
 
 // Never render or execute saved output. The current core must reproduce it first.

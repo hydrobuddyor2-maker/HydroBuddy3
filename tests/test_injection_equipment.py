@@ -76,6 +76,26 @@ def test_flowmeter_declared_calibration(api_client, raw, expected):
     assert not result["live_measurement"]
 
 
+@pytest.mark.parametrize("count", [True, False, "25000", 25000.0, -1, 2**53])
+def test_flowmeter_rejects_non_integer_or_out_of_range_pulses(api_client, count):
+    payload = {"profile": profile(), "channel": "main", "raw": 12, "pulse_count": count}
+    assert api_client.post("/stock-solutions/flowmeter/convert", json=payload).status_code == 422
+
+
+@pytest.mark.parametrize("raw", [True, False, "12", None])
+def test_flowmeter_rejects_non_numeric_raw_readings(api_client, raw):
+    payload = {"profile": profile(), "channel": "main", "raw": raw}
+    assert api_client.post("/stock-solutions/flowmeter/convert", json=payload).status_code == 422
+
+
+def test_flowmeter_preserves_measured_zero_pulses(api_client):
+    payload = {"profile": profile(), "channel": "main", "raw": 4, "pulse_count": 0}
+    response = api_client.post("/stock-solutions/flowmeter/convert", json=payload)
+    assert response.status_code == 200
+    assert response.json()["counter_volume_m3"] == 0
+    assert response.json()["flow_m3_h"] == 0
+
+
 @pytest.mark.parametrize("raw", [3.99, 20.01])
 def test_flowmeter_rejects_extrapolation(api_client, raw):
     payload = {"profile": profile(), "channel": "main", "raw": raw}

@@ -1,6 +1,6 @@
 import { parseAssayInput } from "./formatting.js";
 import { diagnosticLabel, diagnosticWarning, industrialDateTime, industrialText, industrialError } from "./industrial_display.js";
-import { equipmentProfileCurrent, readEquipmentProfiles } from "./equipment_profile_view.js";
+import { equipmentProfileCurrent, readEquipmentProfiles, equipmentProfilesChanged } from "./equipment_profile_view.js";
 import { isLocalRuntime } from "../runtime/client.js";
 import { createGatewayMonitorReader, gatewayCheckpointBackend, hasAuthenticatedBinding, reviewGatewayCheckpoint } from "./ble_gateway.js";
 
@@ -215,7 +215,12 @@ export function createSensorMonitorView({ api, textElement, t, getLocale }) {
   for (const input of [interval, age]) input.addEventListener("input", () => halt());
   panel.addEventListener("toggle", () => { if (panel.open) refresh(); else halt(); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) halt(); });
-  globalThis.addEventListener("storage", () => { if (running || output.childElementCount) halt(t("monitor.storedChanged")); refresh(); });
+  const profilesChanged = () => {
+    if (running || output.childElementCount) halt(t("monitor.storedChanged"));
+    refresh();
+  };
+  globalThis.addEventListener("storage", profilesChanged);
+  globalThis.addEventListener(equipmentProfilesChanged, profilesChanged);
   const intervalLabel = document.createElement("label");
   intervalLabel.append(localizedElement("span", "monitor.pollInterval"), interval);
   const ageLabel = document.createElement("label");

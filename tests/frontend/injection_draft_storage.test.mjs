@@ -40,3 +40,20 @@ test("malformed injection evidence remains distinct from optional missing readin
   const storage = { getItem: () => null, setItem: () => assert.fail("Malformed evidence cannot be saved") };
   assert.equal(saveInjectionArchive({ ...request, simultaneous_max_flow_l_per_h: "bad" }, draft, storage), false);
 });
+
+test("injection archive refuses malformed pump records, unsafe descriptors and absent storage", () => {
+  const request = { flow_basis: "final", flow_l_per_h: 1000, pumps: {} };
+  const draft = { schema: "agrinest.injection-targets", schema_version: 1, hardware_command: false,
+    authorization: "not_authorized", requires_operator_review: true, preparation_fingerprint: "a".repeat(64),
+    draft_fingerprint: "b".repeat(64) };
+  const storage = { getItem: () => null, setItem: () => assert.fail("Invalid archive must not be written") };
+  for (const pumps of [{ A: null }, { A: [] }, { A: "invalid" }, { main: {} }]) {
+    assert.equal(saveInjectionArchive({ ...request, pumps }, draft, storage), false);
+  }
+  for (const equipment_profile of [{}, { profile: null }, { profile: { profile_id: "a" }, fingerprint: "a".repeat(64), hardware_command: true }]) {
+    assert.equal(saveInjectionArchive(request, { ...draft, equipment_profile }, storage), false);
+    assert.equal(readInjectionArchive({ getItem: () => JSON.stringify({ version: 1, request, draft: { ...draft, equipment_profile } }) }), null);
+  }
+  assert.equal(saveInjectionArchive(request, draft, null), false);
+  assert.equal(readInjectionArchive(null), null);
+});

@@ -133,6 +133,21 @@ async function assertIndependentSensorMonitor(page, profile) {
   assert.equal(next.status(), 200);
   assert.equal(next.request().postDataJSON().max_sample_age_s, 5);
   await page.locator("#stockMonitorOutput", { hasText: "4.2 m³/h" }).waitFor();
+  // Save a new revision in the same document while the old reading is visible.
+  await page.locator("#stockEquipmentProfileJson").fill(JSON.stringify({ ...monitor, revision: 2 }));
+  await page.locator("#stockEquipmentProfileSave").click();
+  await page.locator("#stockEquipmentProfileStatus", { hasText: "validated and saved" }).waitFor();
+  assert.equal(await page.locator("#stockMonitorOutput").innerText(), "");
+  assert.equal(await page.locator("#stockMonitorStop").isDisabled(), true);
+  assert.equal(await page.locator('#stockMonitorProfile option', { hasText: "C11 monitor · r1" }).count(), 0);
+  await page.locator("#stockMonitorProfile").selectOption({ label: "C11 monitor · r2" });
+  await page.locator("#stockMonitorStart:not([disabled])").waitFor();
+  const revised = page.waitForResponse(response => response.url().endsWith("/modbus/monitor"));
+  await page.locator("#stockMonitorStart").click();
+  const newResponse = await revised;
+  assert.equal(newResponse.status(), 200);
+  assert.equal(newResponse.request().postDataJSON().profile.revision, 2);
+  await page.locator("#stockMonitorOutput", { hasText: "4.2 m³/h" }).waitFor();
   await page.locator("#stockMonitorStop").click();
   assert.equal(await page.locator("#stockMonitorOutput").innerText(), "");
   assert.equal(await page.locator("#stockMonitorStop").isDisabled(), true);

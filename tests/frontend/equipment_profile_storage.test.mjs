@@ -48,7 +48,8 @@ test("C9 corrupted storage and unavailable exclusion cannot overwrite records", 
   const options = fixture();
   const a = descriptor("a", 1, "a");
   const key = "horticalc.equipment_profiles.v1";
-  for (const raw of ["{damaged", JSON.stringify([a, a]), JSON.stringify([{ ...a, hardware_command: true }])]) {
+  for (const raw of ["{damaged", JSON.stringify([a, a]), JSON.stringify([{ ...a, hardware_command: true }]), JSON.stringify([{ ...a, fingerprint: [a.fingerprint] }]),
+    JSON.stringify([{ ...a, profile: { ...a.profile, profile_id: 123 } }])]) {
     options.storage.setItem(key, raw);
     await assert.rejects(commitEquipmentProfile(a, null, options));
     assert.equal(options.storage.getItem(key), raw);
@@ -114,5 +115,17 @@ test("equipment identity checking is fail-closed when browser storage access is 
   } finally {
     if (original) Object.defineProperty(globalThis, "localStorage", original);
     else delete globalThis.localStorage;
+  }
+});
+
+test("equipment storage rejects malformed incoming descriptors before mutation", async () => {
+  const options = fixture();
+  const a = descriptor("a", 1, "a");
+  await commitEquipmentProfile(a, null, options);
+  const original = options.storage.getItem("horticalc.equipment_profiles.v1");
+  for (const invalid of [{ ...a, hardware_command: true }, { ...a, fingerprint: [a.fingerprint] },
+    { ...a, profile: { ...a.profile, profile_id: 123 } }]) {
+    await assert.rejects(commitEquipmentProfile(invalid, a.fingerprint, options), /original data retained/);
+    assert.equal(options.storage.getItem("horticalc.equipment_profiles.v1"), original);
   }
 });
