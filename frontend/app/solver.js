@@ -604,7 +604,8 @@ async function buildSolverClipboardText() {
 
   const calculation = result?.delivery_plan?.final_solution || await api.calculate(calculateData, t("errors.calculateFailed"));
   if (result !== lastSolveResult) return null;
-  return buildReviewedSolverPrintableText({ result, calculation, liters: calculateData.liters, osmosisPercent: calculateData.osmosis_percent, t, units, allowManualReport: strictReportInput?.checked === false });
+  const report = buildReviewedSolverPrintableText({ result, calculation, liters: calculateData.liters, osmosisPercent: calculateData.osmosis_percent, t, units, allowManualReport: strictReportInput?.checked === false });
+  return [report, tissueContextView.reportText()].filter(Boolean).join("\n\n");
 }
 
 async function copySolverResultsToClipboard() {

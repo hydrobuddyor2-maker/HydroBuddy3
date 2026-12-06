@@ -69,8 +69,17 @@ function setSoilContext(context) {
   soilContext = context ? JSON.parse(JSON.stringify(context)) : null;
   renderSoilContext();
 }
+function reportText() {
+  renderTissueContext();
+  renderSoilContext();
+  const sections = [];
+  if (soilContext) sections.push([t("contextTools.soil"), t("tissue.soilCaution"), ...Array.from(document.querySelector("#solverSoilContextRows").children, row => row.textContent)].join("\n"));
+  if (tissueContext) sections.push([t("contextTools.tissue"), t("tissue.linkHint"), ...Array.from(tissueContextRows.children, row => row.textContent)].join("\n"));
+  return sections.join("\n\n");
+}
 return {
   render() { renderTissueContext(); renderSoilContext(); },
+  reportText,
   actions: { setTissueContext, setSoilContext },
 };
 }
