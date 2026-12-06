@@ -184,7 +184,8 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     reportLine(root, t("reportTitle"), "h3");
     reportLine(root, t("sampleContext"), "h4");
     const context = data.context || {};
-    reportLine(root, [context.crop && t(context.crop), context.stage && t(context.stage), context.organ && t(context.organ), data.sample_cultivar || context.cultivar, data.reference_id].filter(Boolean).join(" | "));
+    const selected = diagnosisRefs.find((ref) => ref.id === data.reference_id);
+    reportLine(root, [selected?.label_en ? referenceLabel(selected) : [context.crop && t(context.crop), context.stage && t(context.stage), context.organ && t(context.organ)].filter(Boolean).join(" | "), data.sample_cultivar || context.cultivar, data.reference_id].filter(Boolean).join(" | "));
     if (resultInput.possible_spray_contamination) reportLine(root, t("sprayed"));
     reportLine(root, t("measuredResults"), "h4");
     for (const row of data.rows) {
@@ -367,15 +368,18 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     } catch (error) { errorMessage(error); }
     finally { opening = false; }
   }
+  function referenceLabel(ref) {
+    return (i18n.getLocale() === "fa" ? ref.label_fa : ref.label_en) || t(ref.label_key);
+  }
   function showReference(clear = true) {
     const selected = diagnosisRefs.find((ref) => ref.id === diagnosisSelect.value);
-    q("tissueReferenceScope").textContent = selected ? t(selected.scope_key) + " — " + selected.source : "";
-    q("tissueContextDetails").textContent = selected ? [t(selected.crop), t(selected.stage), t(selected.organ), selected.cultivar || t("pooledCultivar")].join(" | ") : "";
+    q("tissueReferenceScope").textContent = selected ? (selected.label_en ? referenceLabel(selected) : t(selected.scope_key)) + " — " + selected.source : "";
+    q("tissueContextDetails").textContent = selected ? (selected.label_en ? referenceLabel(selected) : [t(selected.crop), t(selected.stage), t(selected.organ)].join(" | ")) + " | " + (selected.cultivar || t("pooledCultivar")) : "";
     if (clear) { q("tissueSampleMatch").checked = false; invalidate(); }
   }
   function diagnosisOptions(clear = true) {
     const selected = diagnosisSelect.value;
-    diagnosisSelect.replaceChildren(...diagnosisRefs.map((ref) => option(t(ref.label_key), ref.id)));
+    diagnosisSelect.replaceChildren(...diagnosisRefs.map((ref) => option(referenceLabel(ref), ref.id)));
     if (diagnosisRefs.some((ref) => ref.id === selected)) diagnosisSelect.value = selected;
     showReference(clear);
   }
