@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 46
+    assert len(bank.json()["references"]) == 50
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
@@ -176,3 +176,36 @@ def test_new_vegetable_stage_diagnosis(api_client, reference_id, element, value,
     row = next(row for row in response.json()["rows"] if row["element"] == element)
     assert row["status"] == expected
     assert response.json()["automatic_actuator_commands"] == []
+
+
+@pytest.mark.parametrize(
+    "reference_id,element,boundary",
+    [
+        ("uf_gh_tomato_pre", "B", 150.0),
+        ("uf_gh_tomato_pre", "Mn", 500.0),
+        ("uf_gh_tomato_pre", "Zn", 300.0),
+        ("uf_gh_tomato_fruit", "B", 150.0),
+        ("uf_gh_tomato_fruit", "Mn", 500.0),
+        ("uf_gh_tomato_fruit", "Zn", 300.0),
+        ("uf_gh_cucumber", "B", 200.0),
+        ("uf_gh_cucumber", "Mn", 550.0),
+        ("uf_gh_cucumber", "Zn", 650.0),
+        ("uf_gh_lettuce", "B", 300.0),
+        ("uf_gh_lettuce", "Mn", 250.0),
+        ("uf_gh_lettuce", "Zn", 350.0),
+    ],
+)
+def test_greenhouse_published_toxicity(api_client, reference_id, element, boundary):
+    for value, expected in [(boundary, "above"), (boundary + 0.01, "toxicity")]:
+        response = api_client.post(
+            "/plant-tissue/diagnose",
+            json={
+                "reference_id": reference_id,
+                "composition": {element: value},
+                "sample_matches_reference": True,
+                "possible_spray_contamination": False,
+            },
+        )
+        assert response.status_code == 200, response.text
+        row = next(row for row in response.json()["rows"] if row["element"] == element)
+        assert row["status"] == expected
