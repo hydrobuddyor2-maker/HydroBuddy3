@@ -105,6 +105,10 @@ def compute_ec(
 ) -> dict:
     density_kg_per_l = positive_float(density_kg_per_l, "density_kg_per_l")
     normalized_temps = tuple(finite_float(temp_c, "temperature") for temp_c in temps_c)
+    # The result schema uses one decimal place for temperature keys. Refuse
+    # ambiguous requests instead of silently overwriting a different result.
+    if len({_temp_key(t) for t in normalized_temps}) != len(set(normalized_temps)):
+        raise ValueError("Distinct EC temperatures share the same output key")
     fallback_temp_beta_per_c = finite_float(fallback_temp_beta_per_c, "fallback_temp_beta_per_c")
     atc_alpha_per_c = finite_float(atc_alpha_per_c, "atc_alpha_per_c")
 
@@ -200,13 +204,15 @@ def compute_ec(
     atc: Dict[str, float] = {}
     if include_atc_to_25:
         temp_key_18 = _temp_key(18.0)
-        if temp_key_18 in ec_mS_per_cm:
+        if 18.0 in normalized_temps:
             ec18 = ec_mS_per_cm[temp_key_18]
             denom = 1 + atc_alpha_per_c * (18.0 - 25.0)
-            if denom == 0:
-                warnings.append("ATC correction for 18°C is undefined (denom=0).")
+            if denom <= 0 or not math.isfinite(denom):
+                warnings.append("ATC correction for 18°C requires a positive finite denominator.")
             else:
                 ec25 = ec18 / denom
+                if not math.isfinite(ec25 * 1000.0):
+                    raise ValueError("EC temperature correction must be finite")
                 atc["ec25_from_18_mS_per_cm"] = ec25
                 atc["ec25_from_18_uS_per_cm"] = ec25 * 1000.0
 

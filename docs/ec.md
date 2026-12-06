@@ -21,7 +21,10 @@ Unsupported labels are listed in `coverage.ignored_ions` and produce a warning.
 ## Input and output
 
 `compute_ec(ions_mmol_per_l)` accepts finite, non-negative ion concentrations.
-Density must be finite and greater than zero.
+Density must be finite and greater than zero. Output temperature keys use one
+decimal place; distinct temperatures that share a key are rejected. The ATC
+estimate from 18 °C is provided only for an exact 18 °C input and a positive,
+finite correction denominator.
 
 The result contains method and input metadata, ionic strength, EC in `mS/cm`
 and `uS/cm`, per-ion contributions, transport numbers, coverage, warnings, and

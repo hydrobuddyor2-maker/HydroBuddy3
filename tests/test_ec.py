@@ -160,3 +160,26 @@ def test_ec_rejects_nonfinite_derived_quantities_before_serialization():
         compute_ec({"Ca2+": 1e308}, density_kg_per_l=1e-308)
     with pytest.raises(ValueError, match="EC ionic strength must be finite"):
         compute_ec({"Ca2+": 1e308}, density_kg_per_l=0.001)
+
+
+def test_distinct_ec_temperatures_cannot_overwrite_same_output_key():
+    with pytest.raises(ValueError, match="same output key"):
+        compute_ec({"K+": 1}, temps_c=(18.0, 18.01))
+    result = compute_ec({"K+": 1}, temps_c=(18.0, 18.0))
+    assert "18.0" in result["ec_mS_per_cm"]
+
+
+def test_atc_requires_exact_18_degrees():
+    result = compute_ec({"K+": 1}, temps_c=(17.99,))
+    assert result["atc"] == {}
+    exact = compute_ec({"K+": 1}, temps_c=(18.0,))
+    assert exact["atc"]["ec25_from_18_mS_per_cm"] == pytest.approx(
+        exact["ec_mS_per_cm"]["18.0"] / (1 - 7 * 0.019)
+    )
+
+
+@pytest.mark.parametrize("alpha", [1 / 7, 0.2, -1e308])
+def test_atc_omits_nonpositive_or_nonfinite_denominator(alpha):
+    result = compute_ec({"K+": 1}, temps_c=(18.0,), atc_alpha_per_c=alpha)
+    assert result["atc"] == {}
+    assert any("positive finite denominator" in warning for warning in result["warnings"])
