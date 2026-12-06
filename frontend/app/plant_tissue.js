@@ -25,6 +25,8 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   const inputs = new Map();
   const cells = new Map();
   let factory = [];
+  let wueReferences = [];
+  const wueSelect = q("tissueWueReference");
   let diagnosisRefs = [];
   const diagnosisSelect = q("tissueDiagnosisReference");
   let custom = [];
@@ -88,6 +90,26 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     q("tissueUpdate").disabled = !editable;
     q("tissueDelete").disabled = !editable;
   }
+  function wueOptions(selected = "") {
+    const kind = profile.value.split(":")[0];
+    const index = Number(profile.value.split(":")[1]);
+    const factoryProfile = kind === "f" ? factory[index] : null;
+    const available = factoryProfile ? wueReferences.filter(ref => factoryProfile.wue_reference_ids?.includes(ref.id)) : wueReferences;
+    wueSelect.replaceChildren(option(t("manual"), ""));
+    for (const ref of available) {
+      const value = ref.value_g_dry_per_l ?? ref.range_g_dry_per_l?.join("–");
+      wueSelect.add(option(t(ref.crop) + " | " + value + " g/L", ref.id));
+    }
+    wueSelect.value = available.some(ref => ref.id === selected) ? selected : "";
+    const ref = available.find(item => item.id === wueSelect.value);
+    q("tissueWueContext").textContent = ref ? t(ref.context_key) : "";
+  }
+  wueSelect.addEventListener("change", () => {
+    const ref = wueReferences.find(item => item.id === wueSelect.value);
+    q("tissueWue").value = ref?.value_g_dry_per_l == null ? "" : String(ref.value_g_dry_per_l);
+    wueOptions(wueSelect.value);
+    invalidate();
+  });
   function choose() {
     const [kind, index] = profile.value.split(":");
     const selected = kind === "f" ? factory[Number(index)] : custom[Number(index)];
@@ -98,6 +120,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     name.value = selected?.name || "";
     q("tissueWue").value = selected?.wue == null ? "" : String(selected.wue);
     options(profile.value);
+    wueOptions(selected?.wue_reference_id || "");
     invalidate();
   }
   function readNumber(id, optional = false) {
@@ -168,7 +191,13 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       const range = row.rule ? " (" + row.rule[1] + "–" + row.rule[2] + ")" : "";
       const delta = Number.isFinite(row.deviation_percent) ? " | Δ " + formatDiagnosticNumber(row.deviation_percent) + "%" : "";
       cells.get(row.element).textContent = t(row.status) + range + delta;
-      reportLine(root, row.element + ": " + formatDiagnosticNumber(row.value) + " " + row.unit + " — " + t(row.status) + range + delta);
+      const limits = row.rule ? [
+        row.rule[0] == null ? "" : t("deficient") + " < " + formatDiagnosticNumber(row.rule[0]),
+        t("sufficient") + " " + formatDiagnosticNumber(row.rule[1]) + "–" + formatDiagnosticNumber(row.rule[2]),
+        row.rule[3] == null ? "" : t("excess") + " > " + formatDiagnosticNumber(row.rule[3]),
+        row.rule[4] == null ? t("toxicity") + ": —" : t("toxicity") + " > " + formatDiagnosticNumber(row.rule[4]),
+      ].filter(Boolean).join(" | ") : "";
+      reportLine(root, row.element + ": " + formatDiagnosticNumber(row.value) + " " + row.unit + " — " + t(row.status) + delta + (limits ? " | " + limits : ""));
     }
     reportLine(root, t("priorityTitle"), "h3");
     const rows = new Map(data.rows.map((row) => [row.element, row]));
@@ -182,8 +211,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     reportLine(root, t("noDoseInference"));
     showBalance(root, "DRIS", data.dris);
     showBalance(root, "CND", data.cnd);
-    reportLine(root, t("reportSources"), "h4");
-    reportLine(root, data.source || "—");
+    // Provenance is retained in the response and CSV; the farmer report stays concise.
     reportLine(root, t("fieldCaution"));
     farmerReport.ready();
   }
@@ -192,7 +220,12 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     root.replaceChildren();
     reportLine(root, t("reportTitle"), "h3");
     reportLine(root, mode.value === "tissue" ? t("scope") : t("commercial"));
-    if (mode.value === "tissue") reportLine(root, "WUE: " + resultInput.wue_g_dry_per_l + " g/L");
+    if (mode.value === "tissue") {
+      reportLine(root, "WUE: " + resultInput.wue_g_dry_per_l + " g/L");
+      const ref = wueReferences.find(item => item.id === wueSelect.value);
+      if (ref) reportLine(root, t(ref.context_key));
+      reportLine(root, t("wueCaution"));
+    }
     else reportLine(root, [resultInput.dose + " " + resultInput.dose_unit, resultInput.volume_l + " L", resultInput.assay_basis].join(" | "));
     reportLine(root, t("measuredResults") + " / mg/L", "h4");
     for (const [key, value] of Object.entries(data.targets_mg_per_l || {})) reportLine(root, key + ": " + formatDiagnosticNumber(value));
@@ -255,7 +288,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       const data = await api.postJson("/plant-tissue/calculate", input, t("invalid"));
       if (version !== generation || data.method !== "hydrobuddy-tissue-wue-dry-mass") return;
       const next = [...custom];
-      const entry = { name: label, composition: input.composition, wue: input.wue_g_dry_per_l };
+      const entry = { name: label, composition: input.composition, wue: input.wue_g_dry_per_l, wue_reference_id: wueSelect.value || null };
       if (index >= 0) next[index] = entry; else next.push(entry);
       persist(next);
       options("u:" + (index < 0 ? next.length - 1 : index));
@@ -271,6 +304,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     q("tissueDoseUnit").value = "g";
     q("tissueBasis").value = "w/w";
     options();
+    wueOptions();
     drawRows();
   }
   function changeMode() {
@@ -319,6 +353,8 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     try {
       const [bank, diagnoses] = await Promise.all([api.getJson("/plant-tissue/profiles", t("invalid")), api.getJson("/plant-tissue/diagnosis-references", t("invalid"))]);
       factory = bank.profiles;
+      wueReferences = bank.wue_references || [];
+      wueOptions();
       diagnosisRefs = diagnoses.references;
       diagnosisOptions();
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
@@ -348,7 +384,12 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   for (const id of ["tissueSampleMatch", "tissueSprayed"]) q(id).addEventListener("change", invalidate);
   profile.addEventListener("change", choose);
   mode.addEventListener("change", changeMode);
-  for (const id of ["tissueWue", "tissueDose", "tissueVolume", "tissueVolumeUnit", "tissueDoseUnit", "tissueBasis", "tissueDensity"]) q(id).addEventListener("input", invalidate);
+  q("tissueWue").addEventListener("input", () => {
+    const ref = wueReferences.find(item => item.id === wueSelect.value);
+    if (ref?.value_g_dry_per_l != null && parseAssayInput(q("tissueWue").value) !== ref.value_g_dry_per_l) wueOptions();
+    invalidate();
+  });
+  for (const id of ["tissueDose", "tissueVolume", "tissueVolumeUnit", "tissueDoseUnit", "tissueBasis", "tissueDensity"]) q(id).addEventListener("input", invalidate);
   q("tissueCalculate").addEventListener("click", calculate);
   q("tissueSave").addEventListener("click", () => save(false));
   q("tissueUpdate").addEventListener("click", () => save(true));
@@ -369,7 +410,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   });
   q("tissueClearCompare").addEventListener("click", () => { comparisons = []; comparisonRows(); });
   q("tissueExport").addEventListener("click", exportCsv);
-  i18n.onLocaleChange(() => { options(profile.value); diagnosisOptions(false); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; if (result?.rows) renderDiagnosis(result); else if (result) renderCalculationReport(result); });
+  i18n.onLocaleChange(() => { options(profile.value); wueOptions(wueSelect.value); diagnosisOptions(false); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; if (result?.rows) renderDiagnosis(result); else if (result) renderCalculationReport(result); });
   syncNutrition();
   return { activate };
 }

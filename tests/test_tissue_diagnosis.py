@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 19
+    assert len(bank.json()["references"]) == 26
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},

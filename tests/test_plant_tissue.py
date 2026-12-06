@@ -76,3 +76,14 @@ def test_commercial_legacy_mass_and_volume_conversion():
         )
         assert result["reported_n_forms_mg_per_l"] == pytest.approx(60 * 2 * (density or 1) / request.volume_l)
         assert "N_total" not in result["targets_mg_per_l"]
+
+
+def test_wue_study_references_are_not_factory_defaults(api_client):
+    bank = api_client.get("/plant-tissue/profiles").json()
+    refs = {row["id"]: row for row in bank["wue_references"]}
+    assert refs["tomato_logan_2022"]["value_g_dry_per_l"] == 3.8
+    assert refs["lettuce_logan_2022"]["value_g_dry_per_l"] == 3.3
+    assert refs["pepper_substrate_2009"]["range_g_dry_per_l"] == [2.5, 5.7]
+    assert refs["pepper_substrate_2009"]["value_g_dry_per_l"] is None
+    assert all(row.get("wue") is None for row in bank["profiles"])
+    assert all(key in refs for row in bank["profiles"] for key in row["wue_reference_ids"])

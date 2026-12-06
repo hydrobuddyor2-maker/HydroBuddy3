@@ -1,5 +1,9 @@
 export default {
   "en": {
+    "tissue.wueStudy": "WUE study / manual",
+    "tissue.wueLogan": "Lifecycle observation in Logan greenhouse, ambient CO₂; not a stage-specific default.",
+    "tissue.wuePepperStudy": "Pepper substrate study: 2.5–5.7 g dry matter/L water uptake. Enter a justified value; no automatic midpoint.",
+    "tissue.wueCaution": "Use measured dry biomass and comparable water uptake. Leaf composition does not necessarily represent whole-plant composition.",
     "tissue.uf_pepper_pre": "Pepper — before flowering",
     "tissue.uf_pepper_fl": "Pepper — first open flowers",
     "tissue.uf_pepper_fruit": "Pepper — early fruit set",
@@ -134,6 +138,10 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blueberry — UF/IFAS"
   },
   "fa": {
+    "tissue.wueStudy": "مرجع کارایی مصرف آب / دستی",
+    "tissue.wueLogan": "اندازه‌گیری چرخه رشد در گلخانه لوگان با CO₂ محیط؛ عدد ثابت مرحله رشد نیست.",
+    "tissue.wuePepperStudy": "مطالعه فلفل بستر گلخانه‌ای: ۲٫۵ تا ۵٫۷ گرم ماده خشک بر لیتر آب جذب‌شده؛ مقدار موجه وارد کنید، میانگین خودکار ندارد.",
+    "tissue.wueCaution": "از ماده خشک و مصرف آب اندازه‌گیری‌شده در شرایط مشابه استفاده کنید. ترکیب برگ لزوماً نماینده ترکیب کل گیاه نیست.",
     "tissue.uf_pepper_pre": "فلفل — پیش از گلدهی",
     "tissue.uf_pepper_fl": "فلفل — باز شدن نخستین گل‌ها",
     "tissue.uf_pepper_fruit": "فلفل — ابتدای تشکیل میوه",
@@ -268,6 +276,10 @@ export default {
     "tissue.uf_blueberry_highbush": "بلوبری های‌بوش — دانشگاه فلوریدا"
   },
   "de": {
+    "tissue.wueStudy": "WUE-Studie / manuell",
+    "tissue.wueLogan": "Lebenszyklus in Logan bei normalem CO₂; kein Standardwert für eine Phase.",
+    "tissue.wuePepperStudy": "Paprika-Substratstudie: 2,5–5,7 g Trockenmasse/L Wasseraufnahme. Begründeten Wert eingeben.",
+    "tissue.wueCaution": "Gemessene Trockenmasse und vergleichbare Wasseraufnahme verwenden. Blattwerte sind nicht zwingend Ganzpflanzenwerte.",
     "tissue.uf_pepper_pre": "Paprika — vor der Blüte",
     "tissue.uf_pepper_fl": "Paprika — erste offene Blüten",
     "tissue.uf_pepper_fruit": "Paprika — früher Fruchtansatz",
@@ -402,6 +414,10 @@ export default {
     "tissue.uf_blueberry_highbush": "Kulturheidelbeere — UF/IFAS"
   },
   "es": {
+    "tissue.wueStudy": "Estudio de WUE / manual",
+    "tissue.wueLogan": "Ciclo de cultivo en Logan, CO₂ ambiental; no es un valor fijo por etapa.",
+    "tissue.wuePepperStudy": "Pimiento en sustrato: 2,5–5,7 g materia seca/L de agua absorbida. Introducir valor justificado.",
+    "tissue.wueCaution": "Usar biomasa seca medida y absorción comparable. La hoja no representa necesariamente toda la planta.",
     "tissue.uf_pepper_pre": "Pimiento — antes de floración",
     "tissue.uf_pepper_fl": "Pimiento — primeras flores abiertas",
     "tissue.uf_pepper_fruit": "Pimiento — cuajado temprano",
@@ -536,6 +552,10 @@ export default {
     "tissue.uf_blueberry_highbush": "Arándano highbush — UF/IFAS"
   },
   "nl": {
+    "tissue.wueStudy": "WUE-onderzoek / handmatig",
+    "tissue.wueLogan": "Levenscyclus in Logan bij omgevings-CO₂; geen vaste fasewaarde.",
+    "tissue.wuePepperStudy": "Paprika op substraat: 2,5–5,7 g droge stof/L wateropname. Voer een onderbouwde waarde in.",
+    "tissue.wueCaution": "Gebruik gemeten droge biomassa en vergelijkbare wateropname. Bladsamenstelling is niet noodzakelijk plantsamenstelling.",
     "tissue.uf_pepper_pre": "Paprika — vóór bloei",
     "tissue.uf_pepper_fl": "Paprika — eerste open bloemen",
     "tissue.uf_pepper_fruit": "Paprika — vroege vruchtzetting",
@@ -670,6 +690,10 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blauwe bes — UF/IFAS"
   },
   "zh": {
+    "tissue.wueStudy": "WUE研究值／手动",
+    "tissue.wueLogan": "洛根温室全生育期、环境CO₂；非特定阶段默认值。",
+    "tissue.wuePepperStudy": "甜椒基质研究：每升吸水2.5–5.7克干物质。请输入有依据的数值。",
+    "tissue.wueCaution": "使用实测干生物量和可比吸水量；叶片成分不一定代表整株。",
     "tissue.uf_pepper_pre": "甜椒 — 开花前",
     "tissue.uf_pepper_fl": "甜椒 — 初花开放",
     "tissue.uf_pepper_fruit": "甜椒 — 初期坐果",

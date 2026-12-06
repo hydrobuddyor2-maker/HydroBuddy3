@@ -977,7 +977,10 @@
       <div id="tissueProfilePanel">
         <label><span data-i18n="tissue.profile">Profile</span> <select id="tissueProfile"></select></label>
         <label><span data-i18n="tissue.name">Profile name</span> <input id="tissueName" maxlength="160" /></label>
+        <label><span data-i18n="tissue.wueStudy">WUE study / manual</span> <select id="tissueWueReference"><option value="" data-i18n="tissue.manual">Manual</option></select></label>
+        <p id="tissueWueContext" class="hint" aria-live="polite"></p>
         <label><span data-i18n="tissue.wue">WUE (g dry matter/L)</span> <input id="tissueWue" inputmode="decimal" /></label>
+        <p class="hint" data-i18n="tissue.wueCaution">Use measured dry biomass and water uptake from comparable conditions. Leaf composition is not whole-plant composition.</p>
         <div>
           <button type="button" id="tissueSave" data-i18n="tissue.save">Save new</button>
           <button type="button" id="tissueUpdate" data-i18n="tissue.update" disabled>Update</button>

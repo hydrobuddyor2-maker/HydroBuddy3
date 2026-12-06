@@ -24,7 +24,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Cannabis (MRM leaf - late veg Kalinowski)",
@@ -44,7 +45,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Cannabis (MRM leaf - late veg Landis)",
@@ -64,7 +66,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Cannabis (MRM leaf - late veg North Carolina)",
@@ -84,7 +87,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Cucumber (MRM leaf - initial flower)",
@@ -104,7 +108,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Lettuce (MRM leaf - 8 leaf stage)",
@@ -124,7 +129,10 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": [
+        "lettuce_logan_2022"
+      ]
     },
     {
       "name": "Pepper (MRM leaf - initial flower)",
@@ -144,7 +152,10 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": [
+        "pepper_substrate_2009"
+      ]
     },
     {
       "name": "Spinach (MRM leaf - at harvest)",
@@ -164,7 +175,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Strawberry (MRM leaf - initial flower)",
@@ -184,7 +196,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Sweet Potato (MRM leaf - Early vining)",
@@ -204,7 +217,8 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": []
     },
     {
       "name": "Tomato (MRM leaf - initial flower)",
@@ -224,7 +238,43 @@
         "Na": 0,
         "Si": 0,
         "Cl": 0
-      }
+      },
+      "wue_reference_ids": [
+        "tomato_logan_2022"
+      ]
     }
-  ]
+  ],
+  "wue_references": [
+    {
+      "id": "tomato_logan_2022",
+      "crop": "tomato",
+      "value_g_dry_per_l": 3.8,
+      "range_g_dry_per_l": null,
+      "basis": "whole_plant_dry_biomass_per_water_transpired",
+      "context_key": "wueLogan",
+      "source": "https://doi.org/10.3390/su141610204"
+    },
+    {
+      "id": "lettuce_logan_2022",
+      "crop": "lettuce",
+      "value_g_dry_per_l": 3.3,
+      "range_g_dry_per_l": null,
+      "basis": "whole_plant_dry_biomass_per_water_transpired",
+      "context_key": "wueLogan",
+      "source": "https://doi.org/10.3390/su141610204"
+    },
+    {
+      "id": "pepper_substrate_2009",
+      "crop": "bell_pepper",
+      "value_g_dry_per_l": null,
+      "range_g_dry_per_l": [
+        2.5,
+        5.7
+      ],
+      "basis": "dry_matter_per_water_uptake",
+      "context_key": "wuePepperStudy",
+      "source": "https://doi.org/10.21273/HORTSCI.44.3.810"
+    }
+  ],
+  "wue_policy": "Independent study observations; not measured for the historical leaf profiles. Explicit selection only. Ranges do not produce a default. Tissue concentration is not necessarily whole-plant biomass-weighted; modeled concentrations are advisory only."
 }
