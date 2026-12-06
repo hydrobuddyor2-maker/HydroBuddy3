@@ -1,5 +1,8 @@
 import pytest
 
+from horticalc.core import compute_solution
+from horticalc.data_io import load_molar_masses
+from horticalc.solution_chemistry import source_water_chemistry
 from horticalc.solution_equilibrium import assess_solution
 
 
@@ -98,3 +101,34 @@ def test_calculate_exposes_opt_in_solid_equilibrium(api_client):
     )
     assert r.status_code == 200, r.text
     assert r.json()["solution_chemistry"]["solid_equilibrium"]["status"] == "computed"
+
+
+@pytest.mark.parametrize(
+    "invalid",
+    [
+        {"solvent_kg_per_l": 0},
+        {"solvent_kg_per_l": False},
+        {"measured_ph": "7"},
+        {"inorganic_carbon_mmol_per_l": False},
+        {"alkalinity_mg_l_as_caco3": -1},
+        {"residual_charge_eq_per_kg_water": float("nan")},
+    ],
+)
+def test_source_water_rejects_invalid_explicit_evidence(invalid):
+    mm = load_molar_masses()
+    calculation = compute_solution({}, {}, mm, {}, osmosis_percent=100)
+    report = source_water_chemistry(calculation, mm, {"measured_ph": 7, **invalid})
+    assert report["status"] == "not_screened"
+    assert report["reason"] in {"invalid_value", "out_of_range"}
+
+
+def test_source_water_estimates_solvent_only_when_missing():
+    mm = load_molar_masses()
+    calculation = compute_solution({}, {}, mm, {}, osmosis_percent=100)
+    evidence = {"measured_ph": 7, "inorganic_carbon_mmol_per_l": 0}
+    estimated = source_water_chemistry(calculation, mm, evidence)
+    explicit = source_water_chemistry(calculation, mm, {**evidence, "solvent_kg_per_l": 1})
+    assert estimated["status"] == explicit["status"] == "calculated"
+    assert estimated["solvent_basis"] == "estimated_1_kg_per_l"
+    assert explicit["solvent_basis"] == "supplied"
+    assert estimated["derived_evidence"] == explicit["derived_evidence"]

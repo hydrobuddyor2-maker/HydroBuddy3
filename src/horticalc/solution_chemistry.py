@@ -158,9 +158,18 @@ def source_water_chemistry(calculation, mm, evidence, *, temperature_c=25.0, all
     if ph is None:
         return {"status": "insufficient_evidence", "missing": ["measured_source_ph"]}
     try:
-        solvent = number(evidence.get("solvent_kg_per_l") or 1, "solvent_kg_per_l", positive=True)
+        ph = number(ph, "measured_ph", maximum=14)
+        supplied_solvent = evidence.get("solvent_kg_per_l")
+        solvent = number(1 if supplied_solvent is None else supplied_solvent, "solvent_kg_per_l", positive=True)
         measured_carbon = evidence.get("inorganic_carbon_mmol_per_l")
         measured_alk = evidence.get("alkalinity_mg_l_as_caco3")
+        if measured_carbon is not None:
+            measured_carbon = number(measured_carbon, "inorganic_carbon_mmol_per_l")
+        if measured_alk is not None:
+            measured_alk = number(measured_alk, "alkalinity_mg_l_as_caco3")
+        residual = evidence.get("residual_charge_eq_per_kg_water")
+        if residual is not None:
+            residual = number(residual, "residual_charge_eq_per_kg_water", minimum=None)
         if measured_carbon is not None and measured_alk is not None:
             raise DeliveryError("ambiguous_carbon", "Supply inorganic carbon or alkalinity, not both")
         values = calculation.water_elements_mg_l
@@ -222,7 +231,6 @@ def source_water_chemistry(calculation, mm, evidence, *, temperature_c=25.0, all
             "inorganic_carbon_mmol_per_l": result["inorganic_carbon_molal"] * 1000 * solvent,
             "residual_charge_eq_per_kg_water": result["residual_charge_eq"],
         }
-        residual = evidence.get("residual_charge_eq_per_kg_water")
         if residual is not None and not isclose(residual, result["residual_charge_eq"], rel_tol=1e-6, abs_tol=1e-9):
             result["status"] = "inconsistent_source_evidence"
             result["reason"] = "measured_pH_and_explicit_charge_disagree"

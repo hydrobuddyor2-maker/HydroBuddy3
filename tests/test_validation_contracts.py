@@ -117,3 +117,8 @@ def test_cli_domain_errors_exit_with_code_two(tmp_path: Path, isolated_app_root:
 
     assert result.returncode == 2
     assert "liters" in result.stderr
+
+
+def test_out_of_range_integer_is_reported_as_validation_error():
+    with pytest.raises(ValueError, match="liters"):
+        compute_solution({"liters": 10**400}, {}, load_molar_masses())

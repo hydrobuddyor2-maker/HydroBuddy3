@@ -8,7 +8,7 @@ from typing import Any
 def finite_float(value: Any, location: str) -> float:
     try:
         numeric_value = float(value)
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{location} must be numeric") from exc
     if not math.isfinite(numeric_value):
         raise ValueError(f"{location} must be finite")
