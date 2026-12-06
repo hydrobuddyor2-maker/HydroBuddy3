@@ -39,7 +39,7 @@ def soil_thresholds(rows,report):
             if r.get("texture_group") and r["texture_group"]!=group:continue
             method_ok=method_match(row["method"],r["method"]) and row["unit"]==r["unit"]
             scope=r["scope"]
-            if scope=="iran_lab_report" and prof!="iran_lab_general":continue
+            # The laboratory baseline is shared by all users; match method and unit, not location.
             if scope=="iran_lab_report":applicable=method_ok
             elif scope=="greenhouse_reference": applicable=method_ok and prof=="fao_mediterranean_greenhouse"
             elif scope=="greenhouse_texture":applicable=method_ok and prof=="fao_mediterranean_greenhouse" and group is not None
