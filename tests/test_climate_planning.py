@@ -83,9 +83,42 @@ def test_engineering_balance_and_no_automatic_control(api_client):
     assert result["conduction_heat_loss_kw"] == 90
     assert result["background_ach"] == 0.2
     assert result["extra_drying_airflow_m3_h"] > 0
-    assert result["vent_linear_capacity_fraction_percent"] == pytest.approx(
-        result["extra_drying_airflow_m3_h"] / 100
-    )
+    assert result["vent_linear_capacity_fraction_percent"] == pytest.approx(result["extra_drying_airflow_m3_h"] / 100)
     assert result["fuel_cost_for_hours"] == pytest.approx(result["fuel_units_per_hour"] * 10)
     assert result["automatic_actuator_commands"] == []
     assert result["field_use_approved"] is False
+
+
+def test_local_reference_and_expert_correction(api_client):
+    bank = api_client.get("/climate/reference-bank").json()
+    assert len(bank["crop_dli"]) == 17
+    assert len(bank["greenhouse_climate_profiles"]) == 9
+    assert len(bank["lux_per_ppfd"]) == 7
+    assert api_client.get("/climate/light/capabilities").json()["crop_ranges"] == bank["crop_dli"]
+    data = {
+        "timestamp": "2026-12-06T12:00:00+03:30",
+        "zone_id": "A",
+        "crop": "pepper",
+        "period": "day",
+        "air_temp_c": 25,
+        "rh_percent": 85,
+        "leaf_temp_c": 23,
+        "leaf_vpd_target_min_kpa": 0.6,
+        "leaf_vpd_target_max_kpa": 1.0,
+        "leaf_vpd_target_reference": "Grower documented target",
+    }
+    response = api_client.post("/climate/manual-reading", json=data)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    expert = result["expert"]
+    assert expert["kind"] == "offline_rule_based_expert_system"
+    rh = next(row for row in expert["diagnoses"] if row["metric"] == "rh_percent")
+    assert rh["status"] == "above"
+    assert rh["max"] == 70
+    action = next(row for row in expert["actions"] if row["code"] == "vpd_rh_correction")
+    assert action["target"] <= 70
+    assert action["adjustment"] == pytest.approx(action["target"] - 85)
+    corrected = api_client.post("/climate/manual-reading", json={**data, "rh_percent": action["target"]}).json()
+    assert corrected["physics"]["leaf_vpd_kpa"] == pytest.approx(0.6, abs=1e-8)
+    assert expert["automatic_actuator_commands"] == []
+    assert api_client.post("/climate/manual-reading", json={**data, "crop": "invalid"}).status_code == 422

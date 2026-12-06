@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "version": "2026.12.06.1",
+  "title": "Agrinest NutriLab Offline Climate Reference",
+  "sources": {
+    "virginia_tech": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+    "apogee": "https://www.apogeeinstruments.com/conversion-ppfd-to-lux/",
+    "hot_arid_review": "https://doi.org/10.3390/agronomy12030626",
+    "fao56": "https://www.fao.org/4/x0490e/x0490e07.htm"
+  },
+  "lux_per_ppfd": {
+    "sunlight": 54,
+    "cool_white_fluorescent": 74,
+    "hps_mogul": 82,
+    "hps_double_ended": 77,
+    "metal_halide": 71,
+    "cmh_4200k": 65,
+    "cmh_3100k": 59
+  },
+  "crop_dli": {
+    "seedlings": {
+      "min": 5,
+      "max": 10,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "cuttings": {
+      "min": 5,
+      "max": 10,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "microgreens": {
+      "min": 9,
+      "max": 12,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "lettuce": {
+      "min": 12,
+      "max": 17,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "spinach": {
+      "min": 14,
+      "max": 20,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "parsley": {
+      "min": 10,
+      "max": 15,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "cilantro": {
+      "min": 15,
+      "max": 20,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "basil": {
+      "min": 15,
+      "max": 25,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "impatiens": {
+      "min": 8,
+      "max": 12,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "begonia": {
+      "min": 12,
+      "max": 19,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "geranium": {
+      "min": 12,
+      "max": 19,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "petunia": {
+      "min": 20,
+      "max": 25,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "tomato": {
+      "min": 20,
+      "max": 30,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "cucumber": {
+      "min": 20,
+      "max": 30,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "zucchini": {
+      "min": 20,
+      "max": 30,
+      "source": "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html",
+      "scope": "general extension crop guidance",
+      "unit": "mol/m2/day",
+      "source_location": "Table 3"
+    },
+    "pepper": {
+      "min": 20,
+      "max": 30,
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot arid greenhouse reference",
+      "unit": "mol/m2/day",
+      "source_location": "Table 1"
+    },
+    "eggplant": {
+      "min": 40,
+      "max": 55,
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot arid greenhouse reference",
+      "unit": "mol/m2/day",
+      "source_location": "Table 1"
+    }
+  },
+  "greenhouse_climate_profiles": {
+    "tomato": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 23,
+        "max": 27
+      },
+      "night_air_temp_c": {
+        "min": 13,
+        "max": 16
+      },
+      "rh_percent": {
+        "min": 50,
+        "max": 80
+      }
+    },
+    "pepper": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 22,
+        "max": 30
+      },
+      "night_air_temp_c": {
+        "min": 14,
+        "max": 16
+      },
+      "rh_percent": {
+        "min": 50,
+        "max": 70
+      }
+    },
+    "cucumber": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 25,
+        "max": 30
+      },
+      "night_air_temp_c": {
+        "min": 16,
+        "max": 18
+      },
+      "rh_percent": {
+        "min": 70,
+        "max": 90
+      }
+    },
+    "eggplant": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 25,
+        "max": 28
+      },
+      "night_air_temp_c": {
+        "min": 14,
+        "max": 16
+      },
+      "rh_percent": {
+        "min": 50,
+        "max": 60
+      }
+    },
+    "lettuce": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 24,
+        "max": 28
+      },
+      "night_air_temp_c": {
+        "min": 13,
+        "max": 16
+      },
+      "rh_percent": {
+        "min": 60,
+        "max": 80
+      }
+    },
+    "zucchini": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 20,
+        "max": 22
+      },
+      "night_air_temp_c": {
+        "min": 17,
+        "max": 18
+      },
+      "rh_percent": {
+        "min": 65,
+        "max": 80
+      }
+    },
+    "beans": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 22,
+        "max": 26
+      },
+      "night_air_temp_c": {
+        "min": 16,
+        "max": 18
+      },
+      "rh_percent": {
+        "min": 70,
+        "max": 80
+      }
+    },
+    "peas": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 25,
+        "max": 30
+      },
+      "night_air_temp_c": {
+        "min": 16,
+        "max": 18
+      },
+      "rh_percent": {
+        "min": 70,
+        "max": 80
+      }
+    },
+    "strawberry": {
+      "source": "https://doi.org/10.3390/agronomy12030626",
+      "scope": "hot and arid greenhouse review table 1",
+      "day_air_temp_c": {
+        "min": 20,
+        "max": 26
+      },
+      "night_air_temp_c": {
+        "min": 13,
+        "max": 16
+      },
+      "rh_percent": {
+        "min": 50,
+        "max": 65
+      }
+    }
+  },
+  "classification_policy": {
+    "below": "value < min",
+    "within": "min <= value <= max",
+    "above": "value > max",
+    "toxicity": "not inferred from an upper production range",
+    "missing": "null; no invented threshold"
+  }
+}

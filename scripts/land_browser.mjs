@@ -64,7 +64,7 @@ try{
   await page.locator("#landPicker").evaluate(img=>img.decode());
   const download=page.waitForEvent("download");
   await page.locator("#landExport").click();
-  assert.equal((await download).suggestedFilename(),"horticalc-land.json");
+  assert.equal((await download).suggestedFilename(),"agrinest-nutrilab-land.json");
   await page.setViewportSize({width:390,height:844});
   const overflow=await page.locator("#landAssessmentDialog").evaluate(el=>el.scrollWidth>el.clientWidth+2);
   assert.equal(overflow,false,"Mobile dialog overflow");

@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from .climate_monitor import climate_reading
 from .vpd_chart import build_vpd_chart
 from .manual_advice import moisture_advice
+from .expert import diagnose
 
 class ManualClimateReading(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
@@ -22,6 +23,8 @@ class ManualClimateReading(BaseModel):
     wind_m_s: float | None = Field(default=None, ge=0, le=150)
     rootzone_temp_c: float | None = Field(default=None, ge=-40, le=70)
     rootzone_vwc_percent: float | None = Field(default=None, ge=0, le=100)
+    crop: str | None = Field(default=None, max_length=80)
+    period: str | None = Field(default=None, max_length=10)
     heating_on: bool | None = None
     ventilation_on: bool | None = None
     cooling_on: bool | None = None
@@ -34,6 +37,13 @@ class ManualClimateReading(BaseModel):
 
     @model_validator(mode="after")
     def check(self):
+        if (self.crop is None) != (self.period is None):
+            raise ValueError("Crop and day/night period must be selected together")
+        if self.crop is not None:
+            from .reference_bank import profile
+            profile(self.crop)
+            if self.period not in ("day", "night"):
+                raise ValueError("Select day or night")
         if self.station_id is not None and not self.station_id.strip():
             raise ValueError("Station cannot be blank")
         if not self.zone_id.strip():
@@ -54,9 +64,11 @@ def analyze_manual(r: ManualClimateReading) -> dict:
     missing = [key for key, value in data.items() if value is None]
     physics = climate_reading(r.air_temp_c, r.rh_percent, r.leaf_temp_c)
     target = None if r.leaf_vpd_target_min_kpa is None else (r.leaf_vpd_target_min_kpa, r.leaf_vpd_target_max_kpa)
+    chart = build_vpd_chart(r.air_temp_c, r.rh_percent, r.leaf_temp_c, target)
     return {
         "decision_support": moisture_advice(r, physics, target),
-        "vpd_chart": build_vpd_chart(r.air_temp_c, r.rh_percent, r.leaf_temp_c, target),
+        "vpd_chart": chart,
+        "expert": diagnose(r, physics, chart["conditional_target_rh"]),
         "source": "manual_entry", "reading": data, "physics": physics,
         "missing_optional_fields": missing,
         "inside_minus_outside_temp_c": (r.air_temp_c-r.outside_temp_c if r.outside_temp_c is not None else None),

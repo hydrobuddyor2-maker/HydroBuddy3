@@ -94,7 +94,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     report = null;
     q("climateResult").replaceChildren();
     q("climateStatus").textContent = "";
-    q("climateExport").disabled = true;
+    q("climateExport").disabled = q("climateCopy").disabled = true;
   }
 
   function clearHistory() {
@@ -132,6 +132,10 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     const station_id = q("climateStation").value.trim();
     if (!timestamp || !zone_id) throw new Error(t("invalid"));
     const data = { timestamp, zone_id };
+    if (q("climateExpertCrop").value) {
+      data.crop = q("climateExpertCrop").value;
+      data.period = q("climateExpertPeriod").value;
+    }
     if (station_id) data.station_id = station_id;
     for (const [key, { input }] of inputs) {
       const value = parseAssayInput(input.value);
@@ -193,10 +197,26 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
       if (advice.code === "condensation") item.className = "climate-warning";
       root.append(item);
     }
+    const expert = data.expert;
+    if (expert) renderExpert(expert, root);
     const target = data.vpd_chart.conditional_target_rh;
     if (target) {
       root.append(element("p", `${t("conditionalRh")} · ${formatNumber(target.min_percent, 1)}–${formatNumber(target.max_percent, 1)} %`));
     }
+  }
+
+  function renderExpert(expert, root) {
+    if (expert.diagnoses.length || expert.actions.length) root.append(element("h3", t("expertTitle")));
+    for (const row of expert.diagnoses) {
+      root.append(element("p", t(row.metric) + ": " + formatNumber(row.value) + " " + row.unit +
+        " | " + t("expert_" + row.status) + " | " + formatNumber(row.min) + "–" + formatNumber(row.max)));
+    }
+    for (const row of expert.actions) {
+      const relation = row.relation === "greater_than" ? "> " : "";
+      root.append(element("p", t("expert_" + row.code) + " · " + t(row.metric) + ": " +
+        formatNumber(row.current) + " → " + relation + formatNumber(row.target) + " " + row.unit));
+    }
+    if (expert.constraint_conflict) root.append(element("p", t("expertConflict")));
   }
 
   function renderHistory(data) {
@@ -265,7 +285,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
       if (revision !== readingRevision) return;
       report = data;
       renderReading(data);
-      q("climateExport").disabled = false;
+      q("climateExport").disabled = q("climateCopy").disabled = false;
       q("climateStatus").textContent = t(save ? (data.inserted ? "readingSaved" : "alreadySaved") : "done");
       if (save) {
         q("climateHistoryDate").value = data.reading.timestamp.slice(0, 10);
@@ -280,6 +300,26 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     }
   }
 
+  function refreshCropLabels() {
+    for (const option of q("climateExpertCrop").options) {
+      if (option.value) option.textContent = t("lightCrop_" + option.value);
+    }
+  }
+  void api.getJson("/climate/reference-bank", t("invalid")).then(bank => {
+    for (const key of Object.keys(bank.greenhouse_climate_profiles)) {
+      const option = element("option", t("lightCrop_" + key));
+      option.value = key;
+      q("climateExpertCrop").append(option);
+    }
+  }).catch(error => { q("climateStatus").textContent = error.message; });
+  q("climateExpertCrop").addEventListener("change", clearReport);
+  q("climateExpertPeriod").addEventListener("change", clearReport);
+  q("climateCopy").addEventListener("click", async () => {
+    if (!report) return;
+    try {
+      await window.navigator.clipboard.writeText("Agrinest NutriLab\n" + t("expertTitle") + "\n" + q("climateResult").innerText);
+    } catch (error) { q("climateStatus").textContent = error.message; }
+  });
   mountLightPlanner({ api, i18n, exportReport });
   q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
   for (const id of ["climateZone", "climateStation"]) q(id).addEventListener("input", () => {
@@ -295,6 +335,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   q("climateHistoryExport").addEventListener("click", () => exportReport(dayReport, "agrinest-nutrilab-climate-day.json"));
   q("climateExport").addEventListener("click", () => exportReport(report, "agrinest-nutrilab-climate-report.json"));
   i18n.onLocaleChange(() => {
+    refreshCropLabels();
     for (const [key, { title, unit }] of inputs) title.textContent = `${t(key)} (${unit})`;
     if (report) renderReading(report);
     if (dayReport) renderHistory(dayReport);

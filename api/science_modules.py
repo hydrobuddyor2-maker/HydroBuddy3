@@ -12,6 +12,7 @@ from horticalc.science_reference.climate_core.climate_monitor import analyze_cli
 from horticalc.science_reference.climate_core.engineering import GreenhouseBalance, greenhouse_balance
 from horticalc.science_reference.climate_core.light_planning import LightPlan, calculate_light, light_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
+from horticalc.science_reference.climate_core.reference_bank import reference_bank
 from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
@@ -116,7 +117,6 @@ def climate_schema() -> dict:
     }
 
 
-
 @router.get("/climate/light/capabilities")
 def climate_light_schema() -> dict:
     return light_capabilities()
@@ -136,3 +136,8 @@ def climate_engineering(payload: GreenhouseBalance) -> dict:
         return greenhouse_balance(payload)
     except ValueError as exc:
         raise HTTPException(422, detail=str(exc)) from exc
+
+
+@router.get("/climate/reference-bank")
+def climate_reference_bank() -> dict:
+    return reference_bank()

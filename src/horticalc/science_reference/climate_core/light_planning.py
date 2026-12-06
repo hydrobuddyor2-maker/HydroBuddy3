@@ -2,19 +2,13 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-APOGEE = "https://www.apogeeinstruments.com/conversion-ppfd-to-lux/"
-VTECH = "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/SPES/spes-720/spes-720.html"
-CAPSICUM = "https://doi.org/10.3389/fenrg.2024.1360536"
-# Apogee PPFD-to-lux table. Invert the same coefficient for a consistent round trip.
-LUX_PER_PPFD = {"sunlight":54, "cool_white_fluorescent":74, "hps_mogul":82,
-                "hps_double_ended":77, "metal_halide":71, "cmh_4200k":65, "cmh_3100k":59}
-CROPS = {
-    key: {"min":lo, "max":hi, "source":VTECH, "scope":"general extension crop guidance"}
-    for key, lo, hi in (("seedlings",5,10), ("lettuce",12,17), ("spinach",14,20),
-                       ("basil",15,25), ("tomato",20,30), ("cucumber",20,30), ("zucchini",20,30))
-}
-for key in ("pepper","eggplant"):
-    CROPS[key] = {"min":20,"max":30,"source":CAPSICUM,"scope":"published greenhouse crop range, not cultivar or stage calibration"}
+from .reference_bank import reference_bank
+
+_BANK = reference_bank()
+APOGEE = _BANK["sources"]["apogee"]
+VTECH = _BANK["sources"]["virginia_tech"]
+LUX_PER_PPFD = _BANK["lux_per_ppfd"]
+CROPS = _BANK["crop_dli"]
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)

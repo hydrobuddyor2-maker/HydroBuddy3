@@ -1136,6 +1136,8 @@
       <fieldset class="climate-card">
         <legend data-i18n="science.readingContext">Greenhouse and time</legend>
         <div class="climate-grid">
+          <label><span data-i18n="science.crop">Crop</span><select id="climateExpertCrop"><option value="" data-i18n="science.none">Not specified</option></select></label>
+          <label><span data-i18n="science.expertPeriod">Period</span><select id="climateExpertPeriod"><option value="day" data-i18n="science.expertDay">Day</option><option value="night" data-i18n="science.expertNight">Night</option></select></label>
           <label><span data-i18n="science.zone">Zone</span><input id="climateZone" value="A" maxlength="80" /></label>
           <label><span data-i18n="science.station">Station (optional)</span><input id="climateStation" maxlength="80" /></label>
           <label><span data-i18n="science.timestamp">Timestamp (local)</span><input type="datetime-local" id="climateTimestamp" /></label>
@@ -1159,6 +1161,7 @@
         <button type="button" id="climateSave" data-i18n="science.saveReading">Save reading</button>
         <button type="button" id="climateReset" data-i18n="tissue.reset">Reset</button>
         <button type="button" id="climateExport" disabled data-i18n="science.export">Export report (JSON)</button>
+        <button type="button" id="climateCopy" disabled data-i18n="science.lightCopy">Copy report</button>
       </div>
       <p id="climateStatus" role="status"></p><div id="climateResult"></div>
       <details id="climateLightPlanner" class="climate-card">
