@@ -210,7 +210,7 @@
       "title": "Iranian laboratory report interpretation ranges, three supplied anonymized examples",
       "url": "https://www.royanplantcliniclab.com/",
       "location": "Interpretation paragraphs, pages 2–4",
-      "scope": "Laboratory rating convention; instrument-only reports do not establish extraction chemistry. Upper nutrient bands are excess, not confirmed toxicity. Individual printed labels may conflict with stated bounds."
+      "scope": "Laboratory rating convention; instrument-only reports do not establish extraction chemistry. Upper nutrient bands are excess, not confirmed toxicity. Individual printed labels may conflict with stated bounds. Organic carbon above 2% is a rich reserve, and total N above 0.2% is a high reserve rather than demonstrated excess of available nitrogen; both are rated adequate for reserve sufficiency. The upper total N interpretation is inferred from the supplied 0.37% example, not a toxicity limit."
     },
     "hiagro_ratings": {
       "title": "HiAgro soil interpretation tables",
@@ -2218,7 +2218,7 @@
         },
         {
           "max": null,
-          "status": "high",
+          "status": "adequate",
           "inclusive": false
         }
       ],
@@ -2250,7 +2250,7 @@
         },
         {
           "max": null,
-          "status": "high",
+          "status": "adequate",
           "inclusive": false
         }
       ],
