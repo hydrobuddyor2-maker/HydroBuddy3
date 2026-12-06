@@ -356,7 +356,11 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       ? [["element", "value", "unit", "status", "deviation", "deviation_percent", "priority", "action", "DRIS", "CND", "source", "toxicity_screen_threshold", "toxicity_screen_basis", "toxicity_screen_exceeded", "toxicity_exceedance_percent"],
         ...result.rows.map((row) => [row.element, row.value, row.unit, row.status, row.deviation, row.deviation_percent, row.priority, row.action, result.dris.indices?.[row.element], result.cnd.indices?.[row.element], result.source, row.toxicity_screen_threshold, row.toxicity_screen_basis, row.toxicity_screen_exceeded, row.toxicity_exceedance_percent])]
       : [["element", "mg/L"], ...Object.entries(result.targets_mg_per_l)];
-    const file = new Blob([rows.map((row) => row.map((value) => value ?? "").join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+    const csvCell = (value) => {
+      const raw = String(value ?? "");
+      return /[",\r\n]/.test(raw) ? '"' + raw.replaceAll('"', '""') + '"' : raw;
+    };
+    const file = new Blob([rows.map((row) => row.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
@@ -444,7 +448,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     const locale = i18n.getLocale();
     if (locale === "fa" && ref.label_fa) return ref.label_fa;
     if (locale === "en" && ref.label_en) return ref.label_en;
-    return ref.label_en ? [t(ref.crop), t(ref.stage), t(ref.organ)].join(" | ") : t(ref.label_key);
+    return t(ref.label_key);
   }
   function showReference(clear = true) {
     const selected = diagnosisRefs.find((ref) => ref.id === diagnosisSelect.value);
@@ -489,7 +493,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
   });
   q("tissueClearCompare").addEventListener("click", () => { comparisons = []; comparisonRows(); });
   q("tissueExport").addEventListener("click", exportCsv);
-  i18n.onLocaleChange(() => { savedDiagnosisOptions(q("tissueSavedDiagnosis").value); options(profile.value); wueOptions(wueSelect.value); diagnosisOptions(false); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; if (result?.rows) renderDiagnosis(result); else if (result) renderCalculationReport(result); });
+  i18n.onLocaleChange(() => { savedDiagnosisOptions(q("tissueSavedDiagnosis").value); options(profile.value); wueOptions(wueSelect.value); diagnosisOptions(false); q("tissueResultHeading").textContent = mode.value === "diagnosis" ? t("diagnosis") : "mg/L"; if (result?.rows) renderDiagnosis(result); else if (result) { cells.forEach((cell, key) => { cell.textContent = formatDiagnosticNumber(result.targets_mg_per_l[mode.value === "tissue" && key === "N" ? "N_total" : key]); }); renderCalculationReport(result); } comparisonRows(); });
   syncNutrition();
   return { activate };
 }

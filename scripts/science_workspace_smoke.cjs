@@ -140,6 +140,9 @@ async function verifyTissue(page) {
       const label = await page.locator("#tissueReportDownload").innerText();
       assert.ok(label && label !== "tissue.reportDownload");
       translated.add(label);
+      const ref = page.locator('#tissueDiagnosisReference option[value="uaf_potato_early"]');
+      assert.ok(await ref.textContent());
+      if (locale === "de") assert.match(await ref.textContent(), /30,48 cm/);
       assert.equal(await page.locator("html").getAttribute("dir"), locale === "fa" ? "rtl" : "ltr");
     }
     assert.equal(translated.size, 6);

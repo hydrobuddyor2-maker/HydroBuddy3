@@ -61,7 +61,18 @@ export default {
     "science.silty_clay_loam": "Silty clay loam",
     "science.sandy_clay": "Sandy clay",
     "science.silty_clay": "Silty clay",
-    "science.clay": "Clay"
+    "science.clay": "Clay",
+    "tissue.uaf_cabbage_young": "Cabbage — 2–6 weeks — whole tops",
+    "tissue.uaf_cabbage_wrapper": "Cabbage — 2–3 months — wrapper leaf",
+    "tissue.uaf_carrot_mid": "Carrot — mid-season — youngest mature leaf",
+    "tissue.uaf_potato_early": "Potato — 12 inches tall — youngest mature leaf",
+    "tissue.uaf_potato_tuber": "Potato — tubers half-grown — youngest mature leaf",
+    "tissue.uaf_cauliflower": "Cauliflower — heading — youngest mature leaf",
+    "tissue.uf_beet_5weeks": "Table beet — 5 weeks after seeding — leaf blades",
+    "tissue.uf_watermelon_layby": "Watermelon — last cultivation — mature leaf with petiole",
+    "tissue.uf_watermelon_first_flower": "Watermelon — first flower — mature leaf with petiole",
+    "tissue.uf_watermelon_first_fruit": "Watermelon — first fruit — mature leaf with petiole",
+    "tissue.uf_watermelon_harvest": "Watermelon — harvest period — mature leaf with petiole"
   },
   "fa": {
     "tissue.early_growth": "رشد اولیه",
@@ -125,7 +136,18 @@ export default {
     "science.silty_clay_loam": "لوم رسی سیلتی",
     "science.sandy_clay": "رس شنی",
     "science.silty_clay": "رس سیلتی",
-    "science.clay": "رسی"
+    "science.clay": "رسی",
+    "tissue.uaf_cabbage_young": "کلم سفید؛ ۲ تا ۶ هفته؛ کل اندام هوایی",
+    "tissue.uaf_cabbage_wrapper": "کلم سفید؛ ۲ تا ۳ ماه؛ برگ پوششی",
+    "tissue.uaf_carrot_mid": "هویج؛ میانه فصل؛ جوان‌ترین برگ بالغ",
+    "tissue.uaf_potato_early": "سیب‌زمینی؛ ارتفاع حدود ۳۰ سانتی‌متر؛ برگ بالغ جوان",
+    "tissue.uaf_potato_tuber": "سیب‌زمینی؛ غده نیمه‌رشد؛ برگ بالغ جوان",
+    "tissue.uaf_cauliflower": "گل‌کلم؛ تشکیل سر؛ برگ بالغ جوان",
+    "tissue.uf_beet_5weeks": "چغندر خوراکی؛ ۵ هفته پس از کاشت؛ پهنک برگ",
+    "tissue.uf_watermelon_layby": "هندوانه؛ آخرین خاک‌ورزی؛ برگ بالغ جوان با دمبرگ",
+    "tissue.uf_watermelon_first_flower": "هندوانه؛ اولین گل؛ برگ بالغ جوان با دمبرگ",
+    "tissue.uf_watermelon_first_fruit": "هندوانه؛ اولین میوه؛ برگ بالغ جوان با دمبرگ",
+    "tissue.uf_watermelon_harvest": "هندوانه؛ دوره برداشت؛ برگ بالغ جوان با دمبرگ"
   },
   "de": {
     "tissue.early_growth": "Frühes Wachstum",
@@ -189,7 +211,18 @@ export default {
     "science.silty_clay_loam": "Schluffiger Tonlehm",
     "science.sandy_clay": "Sandiger Ton",
     "science.silty_clay": "Schluffiger Ton",
-    "science.clay": "Ton"
+    "science.clay": "Ton",
+    "tissue.uaf_cabbage_young": "Kopfkohl — 2–6 Wochen — gesamter Spross",
+    "tissue.uaf_cabbage_wrapper": "Kopfkohl — 2–3 Monate — Umblatt",
+    "tissue.uaf_carrot_mid": "Karotte — Saisonmitte — jüngstes reifes Blatt",
+    "tissue.uaf_potato_early": "Kartoffel — 30,48 cm Wuchshöhe — jüngstes reifes Blatt",
+    "tissue.uaf_potato_tuber": "Kartoffel — halb entwickelte Knollen — jüngstes reifes Blatt",
+    "tissue.uaf_cauliflower": "Blumenkohl — Kopfbildung — jüngstes reifes Blatt",
+    "tissue.uf_beet_5weeks": "Rote Bete — 5 Wochen nach Aussaat — Blattspreiten",
+    "tissue.uf_watermelon_layby": "Wassermelone — letzte Bodenbearbeitung — reifes Blatt mit Stiel",
+    "tissue.uf_watermelon_first_flower": "Wassermelone — erste Blüte — reifes Blatt mit Stiel",
+    "tissue.uf_watermelon_first_fruit": "Wassermelone — erste Frucht — reifes Blatt mit Stiel",
+    "tissue.uf_watermelon_harvest": "Wassermelone — Erntezeit — reifes Blatt mit Stiel"
   },
   "es": {
     "tissue.early_growth": "Crecimiento temprano",
@@ -253,7 +286,18 @@ export default {
     "science.silty_clay_loam": "Franco arcillolimoso",
     "science.sandy_clay": "Arcilla arenosa",
     "science.silty_clay": "Arcilla limosa",
-    "science.clay": "Arcilla"
+    "science.clay": "Arcilla",
+    "tissue.uaf_cabbage_young": "Repollo — 2–6 semanas — parte aérea completa",
+    "tissue.uaf_cabbage_wrapper": "Repollo — 2–3 meses — hoja envolvente",
+    "tissue.uaf_carrot_mid": "Zanahoria — mitad de temporada — hoja madura más joven",
+    "tissue.uaf_potato_early": "Patata — 30,48 cm de altura — hoja madura más joven",
+    "tissue.uaf_potato_tuber": "Patata — tubérculos a medio desarrollo — hoja madura más joven",
+    "tissue.uaf_cauliflower": "Coliflor — formación de cabeza — hoja madura más joven",
+    "tissue.uf_beet_5weeks": "Remolacha de mesa — 5 semanas tras siembra — limbos foliares",
+    "tissue.uf_watermelon_layby": "Sandía — último laboreo — hoja madura con pecíolo",
+    "tissue.uf_watermelon_first_flower": "Sandía — primera flor — hoja madura con pecíolo",
+    "tissue.uf_watermelon_first_fruit": "Sandía — primer fruto — hoja madura con pecíolo",
+    "tissue.uf_watermelon_harvest": "Sandía — período de cosecha — hoja madura con pecíolo"
   },
   "nl": {
     "tissue.early_growth": "Vroege groei",
@@ -317,7 +361,18 @@ export default {
     "science.silty_clay_loam": "Siltige kleileem",
     "science.sandy_clay": "Zandige klei",
     "science.silty_clay": "Siltige klei",
-    "science.clay": "Klei"
+    "science.clay": "Klei",
+    "tissue.uaf_cabbage_young": "Sluitkool — 2–6 weken — gehele bovengrondse plant",
+    "tissue.uaf_cabbage_wrapper": "Sluitkool — 2–3 maanden — omblad",
+    "tissue.uaf_carrot_mid": "Wortel — midden seizoen — jongste volwassen blad",
+    "tissue.uaf_potato_early": "Aardappel — 30,48 cm hoog — jongste volwassen blad",
+    "tissue.uaf_potato_tuber": "Aardappel — half ontwikkelde knollen — jongste volwassen blad",
+    "tissue.uaf_cauliflower": "Bloemkool — koolvorming — jongste volwassen blad",
+    "tissue.uf_beet_5weeks": "Rode biet — 5 weken na zaaien — bladschijven",
+    "tissue.uf_watermelon_layby": "Watermeloen — laatste grondbewerking — volwassen blad met bladsteel",
+    "tissue.uf_watermelon_first_flower": "Watermeloen — eerste bloem — volwassen blad met bladsteel",
+    "tissue.uf_watermelon_first_fruit": "Watermeloen — eerste vrucht — volwassen blad met bladsteel",
+    "tissue.uf_watermelon_harvest": "Watermeloen — oogstperiode — volwassen blad met bladsteel"
   },
   "zh": {
     "tissue.early_growth": "早期生长",
@@ -381,6 +436,17 @@ export default {
     "science.silty_clay_loam": "粉砂质黏壤土",
     "science.sandy_clay": "砂质黏土",
     "science.silty_clay": "粉砂质黏土",
-    "science.clay": "黏土"
+    "science.clay": "黏土",
+    "tissue.uaf_cabbage_young": "结球甘蓝 — 2–6 周 — 整个地上部",
+    "tissue.uaf_cabbage_wrapper": "结球甘蓝 — 2–3 个月 — 外包叶",
+    "tissue.uaf_carrot_mid": "胡萝卜 — 生长中期 — 最年轻成熟叶",
+    "tissue.uaf_potato_early": "马铃薯 — 株高 30.48 cm — 最年轻成熟叶",
+    "tissue.uaf_potato_tuber": "马铃薯 — 块茎半成熟 — 最年轻成熟叶",
+    "tissue.uaf_cauliflower": "花椰菜 — 花球形成期 — 最年轻成熟叶",
+    "tissue.uf_beet_5weeks": "甜菜根 — 播种后 5 周 — 叶片",
+    "tissue.uf_watermelon_layby": "西瓜 — 最后一次中耕 — 带叶柄成熟叶",
+    "tissue.uf_watermelon_first_flower": "西瓜 — 初花 — 带叶柄成熟叶",
+    "tissue.uf_watermelon_first_fruit": "西瓜 — 初果 — 带叶柄成熟叶",
+    "tissue.uf_watermelon_harvest": "西瓜 — 采收期 — 带叶柄成熟叶"
   }
 };
