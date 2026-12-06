@@ -188,6 +188,9 @@ function panelRequestFields(textElement, clear, t) {
   const request = document.createElement("input");
   const revision = document.createElement("input");
   revision.inputMode = "numeric";
+  for (const [field, id] of [[enabled, "Enable"], [route, "Route"], [action, "Action"], [operator, "Operator"], [request, "Id"], [revision, "Revision"]]) {
+    field.id = "stockPLCRequest" + id;
+  }
   for (const [label, field] of [[t("industrial.form.panelEnable"), enabled], [t("industrial.form.panelPath"), route], [t("industrial.form.panelAction"), action],
     [t("industrial.form.operator"), operator], [t("industrial.form.request"), request], [t("industrial.form.revision"), revision]]) {
     const row = textElement("label", label + " ");
@@ -270,11 +273,14 @@ function modeControls({ mode, t, textElement, clear }) {
   add.type = "button";
   add.id = "stockModeAddNutrientLimit";
   const rows = new Set();
+  let nextLimitRow = 0;
   add.addEventListener("click", () => {
+    const rowId = nextLimitRow++;
     const row = document.createElement("div");
     const inputs = [t("industrial.form.nutrientForm"), t("solver.nutrientMinimum"), t("solver.nutrientMaximum")].map((label, index) => {
       const box = textElement("label", label + " ");
       const field = document.createElement("input");
+      field.id = "stockModeNutrientLimit-" + rowId + "-" + ["element", "minimum", "maximum"][index];
       if (index) field.inputMode = "decimal";
       else field.placeholder = "K, Ca, N_NO3, …";
       field.addEventListener("input", clear);
@@ -284,6 +290,7 @@ function modeControls({ mode, t, textElement, clear }) {
     });
     const remove = textElement("button", t("industrial.form.removeLimit"), "btn btn--outline");
     remove.type = "button";
+    remove.id = "stockModeRemoveNutrientLimit-" + rowId;
     remove.addEventListener("click", () => { rows.delete(inputs); row.remove(); clear(); });
     row.append(remove);
     bounds.append(row);
@@ -380,6 +387,7 @@ function modeControls({ mode, t, textElement, clear }) {
 // Build a SessionPreviewSettings input. Validation, calibration and decisions stay in the core.
 function observationForm({ textElement, clear, input, getEquipment, channels, direct, t }) {
   const panel = document.createElement("section");
+  panel.id = "stockObservationForm";
   const fields = new Map();
   function field(parent, id, label, type = "number") {
     const box = textElement("label", label + " ");

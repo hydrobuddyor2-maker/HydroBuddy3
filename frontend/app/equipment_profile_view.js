@@ -98,6 +98,7 @@ function wiredEndpointField(t, key, type, choices = []) {
 
 function wiredConnectionControls({ api, t, textElement, request, clear, onBound, onPending, profilePending }) {
   const section = document.createElement("div");
+  section.id = "stockWiredConnection";
   const fields = {
     host: wiredEndpointField(t, "host", "text"),
     port: wiredEndpointField(t, "port", "number"),
@@ -227,6 +228,7 @@ function wiredConnectionControls({ api, t, textElement, request, clear, onBound,
 
 function gatewayConnectionControls({ api, t, textElement, request, panel, getGeneration, onGatewayRead }) {
   const section = document.createElement("div");
+  section.id = "stockGatewayConnection";
   const read = textElement("button", t("stock.gatewayRead"), "btn btn--outline");
   read.type = "button";
   read.id = "stockGatewayRead";
@@ -431,6 +433,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
       }
       const remove = textElement("button", industrialText(t, "Remove {sensor} mapping", { sensor: diagnosticLabel(t, "sensor", name) }), "btn btn--outline");
       remove.type = "button";
+      remove.id = "stockEquipmentRemoveMapping-" + name;
       remove.addEventListener("click", () => {
         changeAt([...root, "process_headers", name], undefined);
         changeAt([...root, "process", name], undefined);
@@ -529,6 +532,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
     field(fields, "acid_sensor_max_skew_s", "C16.3 maximum acid observation skew (s)", ["chemistry_module", "acid_sensor_max_skew_s"], "number");
     const removeModule = textElement("button", industrialText(t, "Remove chemistry module declaration"), "btn btn--outline");
     removeModule.type = "button";
+    removeModule.id = "stockEquipmentRemoveChemistryModule";
     removeModule.addEventListener("click", () => {
       if (!candidate.chemistry_module) return;
       changeAt(["chemistry_module"], undefined);
@@ -547,6 +551,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
       if (name === "temperature") {
         const remove = textElement("button", industrialText(t, "Remove both optional temperature declarations"), "btn btn--outline");
         remove.type = "button";
+        remove.id = "stockEquipmentRemoveTemperatureDeclarations";
         remove.addEventListener("click", () => {
           const module = valueAt(["chemistry_module"]);
           if (!module?.sensors) return;
@@ -578,6 +583,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
       field(group, reagent + "_reference", "Label / declaration reference", [...root, "declaration_reference"]);
       const remove = textElement("button", industrialText(t, "Remove declared product"), "btn btn--outline");
       remove.type = "button";
+      remove.id = "stockEquipmentRemoveReagent-" + reagent;
       remove.addEventListener("click", () => { changeAt(root, undefined); render(); });
       group.append(remove);
       fields.append(group);
@@ -625,6 +631,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
       renderGatewayBinding(group);
       const remove = textElement("button", industrialText(t, "Remove BLE binding"), "btn btn--outline");
       remove.type = "button";
+      remove.id = "stockEquipmentRemoveBleBinding";
       remove.addEventListener("click", () => { changeAt(["ble_binding"], undefined); render(); });
       group.append(remove);
     }
@@ -716,7 +723,7 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
   refresh();
   editor.value = draft ? draft.editor : request.equipment_profile ? JSON.stringify(request.equipment_profile, null, 2) : "";
   structured.refresh();
-  select.addEventListener("change", () => {
+  function loadSelectedProfile() {
     invalidateEdit();
     panel.dataset.profilePending = "false";
     const item = profiles().find((entry) => entry.profile.profile_id === select.value);
@@ -729,7 +736,20 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
     wired.refresh();
     virtualWired?.refresh();
     clear();
+  }
+  select.addEventListener("change", loadSelectedProfile);
+  const newProfile = textElement("button", industrialText(t, "New equipment profile"), "btn btn--outline");
+  const revertProfile = textElement("button", industrialText(t, "Discard edits and reload selected profile"), "btn btn--outline");
+  newProfile.id = "stockEquipmentNew";
+  revertProfile.id = "stockEquipmentRevert";
+  newProfile.type = revertProfile.type = "button";
+  newProfile.addEventListener("click", () => {
+    select.value = "";
+    loadSelectedProfile();
+    structured.section.open = true;
+    structured.section.querySelector("#stockEquipmentField-profile_id")?.focus();
   });
+  revertProfile.addEventListener("click", loadSelectedProfile);
   save.addEventListener("click", async () => {
     clear();
     status.textContent = t("status.loadingData");
@@ -805,7 +825,7 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
   virtualWired = virtualWiredControls({ api, t, textElement, request, panel, equipmentProfileCurrent });
   if (draft) wired.restoreDraft(draft.wired, draft.wiredPending);
   virtualWired.refresh(draft?.virtualWired);
-  panel.append(textElement("p", t("stock.equipmentProfileHint"), "hint"), select, structured.section, editor, save, exportProfile, importProfile, status,
+  panel.append(textElement("p", t("stock.equipmentProfileHint"), "hint"), select, newProfile, revertProfile, structured.section, editor, save, exportProfile, importProfile, status,
     wired.section, virtualWired.section, gateway.section);
   return { panel, captureDraft: () => ({
     open: panel.open, editor: editor.value, structured: structured.captureDraft(),

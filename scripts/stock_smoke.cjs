@@ -733,7 +733,15 @@ async function assertEquipmentProfileAndCapacity(page) {
   const reopened = JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue());
   assert.deepEqual(reopened.pump_nameplates, formProfile.pump_nameplates);
   assert.deepEqual(reopened.pump_curves.A.points, [{ flow_l_per_h: 5, setpoint: 10 }, { flow_l_per_h: 100, setpoint: 50 }]);
-  await page.locator("#stockEquipmentFields > summary").click();
+  await page.locator("#stockEquipmentProfileJson").fill('{"incomplete":true}');
+  await page.locator("#stockEquipmentRevert").click();
+  assert.deepEqual(JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue()), reopened);
+  await page.locator("#stockEquipmentNew").click();
+  assert.equal(await page.locator("#stockEquipmentProfile").inputValue(), "");
+  assert.equal(await page.locator("#stockEquipmentField-profile_id").inputValue(), "");
+  await page.locator("#stockEquipmentProfile").selectOption(profile.profile_id);
+  assert.deepEqual(JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue()), reopened);
+  await page.locator("#stockEquipmentFields").evaluate(element => { element.open = false; });
   await page.locator("#stockInjectionBasis").selectOption("final");
   await page.locator("#stockInjectionFlow").fill("1000");
   for (const channel of ["A", "B"]) {

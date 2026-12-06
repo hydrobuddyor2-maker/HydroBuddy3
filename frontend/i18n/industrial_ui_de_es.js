@@ -1,5 +1,7 @@
 export default {
   "de": {
+    "industrial.ui.New equipment profile": "Neues Geräteprofil",
+    "industrial.ui.Discard edits and reload selected profile": "Änderungen verwerfen und ausgewähltes Profil neu laden",
     "industrial.ui.Calibrated pump curve": "Kalibrierte Pumpenkennlinie",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "Nur gemessene Kalibrierpunkte eingeben; kein physischer Befehl ist zulässig.",
     "industrial.ui.Setpoint unit": "Sollwerteinheit",
@@ -401,6 +403,8 @@ export default {
     "industrial.ui.Source acid receipt": "Zugehöriger Säuredosisbeleg"
   },
   "es": {
+    "industrial.ui.New equipment profile": "Nuevo perfil de equipo",
+    "industrial.ui.Discard edits and reload selected profile": "Descartar cambios y recargar perfil seleccionado",
     "industrial.ui.Calibrated pump curve": "Curva calibrada de la bomba",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "Introduzca solo puntos medidos de calibración; no se autoriza ningún comando físico.",
     "industrial.ui.Setpoint unit": "Unidad de consigna",

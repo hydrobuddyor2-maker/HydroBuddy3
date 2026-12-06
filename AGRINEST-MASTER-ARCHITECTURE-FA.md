@@ -85,6 +85,26 @@
 
 گروه‌های طراحی: پوسته/داشبورد و تنظیمات؛ بانک مواد/فرمول و آب؛ Calculator و Solver؛ مخزن و گزارش؛ خاک؛ بافت؛ زمین؛ تجهیزات و سنسور/PLC؛ اقلیم آفلاین (قرائت/VPD/تاریخچه، نور، مهندسی، دریچه، دینامیک، پرده، حسگر) و اقلیم آنلاین. برای هر گروه همه حالت‌های واقعی ورودی، نتیجه، انتظار، خطا، داده ناقص، ذخیره/چاپ و کنترل‌های فعال/غیرفعال در موبایل و دسکتاپ استخراج شوند. شش زبان و RTL/LTR لحاظ شوند. تعداد نهایی فریم‌ها پس از ممیزی کنترل‌های پویا ثبت می‌شود. هیچ طرح فرضی یا دکمه بدون اتصال به عنوان قابلیت واقعی معرفی نشود. [طرح قبلی فیگما](https://www.figma.com/design/kTscAstTSkWvkM6XQFZT2V) صرفاً مرجع دیداری است؛ تطابق طرح نهایی هنوز تأیید نشده.
 
+### موجودی فرم‌ها و کنترل‌های صنعتی برای طراحی
+
+مبنای عملی، کنترل‌های پویا در همان رابط مشترک است. این جدول نقشه طراحی و اتصال است، نه پذیرش نهایی تک‌تک دکمه‌ها. تعداد فریم موبایل و دسکتاپ پس از مشاهده حالت‌های واقعی تعیین می‌شود.
+
+| فرم / حالت | شناسه‌ها و کنترل‌های اصلی | مسیر اجرایی |
+|---|---|---|
+| آماده‌سازی و مخازن | stockSolutionPanel؛ stockDeliveryMode، stockTankCount، stockVolume، stockFactor، stockIndependent، addStockC، suggestStocks، updateStocks، printStocks، copyStocks، stockFinalFlow، stockChemistryEnabled | stocks.js → /stock-solutions/plan؛ مستقیم، A/B، چند مخزن و نسخه سنتی |
+| پیش‌نویس تزریق | stockInjectionPanel؛ stockInjectionBasis، stockInjectionFlow، stockInjectionSharedMax، stockInjection-{channel}-{field}، stockInjectionCalculate، stockInjectionRestore، stockInjectionCopyReport، stockInjectionCopyJson، stockInjectionSave | injection_draft_view.js → /stock-solutions/plan؛ گزارش، ذخیره و بازسازی fingerprint |
+| پروفایل تجهیزات | stockEquipmentProfilesPanel؛ stockEquipmentProfile، stockEquipmentNew، stockEquipmentRevert، stockEquipmentFields، stockEquipmentProfileJson، stockEquipmentProfileSave، stockEquipmentExport، stockEquipmentImport | equipment_profile_view.js → /stock-solutions/equipment-profile/validate؛ ذخیره با قفل و revision |
+| پمپ، موتور و منحنی | stockEquipmentChannel (main/A–L/direct)، stockEquipmentField-pump_*، min/max/pressure، stockEquipmentPumpCurve، stockEquipmentField-curve_unit/pressure/flow_{index}/setpoint_{index}، stockEquipmentCurveAdd/Remove/Clear | همان EquipmentProfile و PumpSetpointCurve؛ نقاط واقعی، اعتبارسنجی ترتیب، فشار، بازه، بدون فرمان فیزیکی |
+| حسگر و کالیبراسیون | stockEquipmentField-raw_unit/raw_low/raw_high/flow_low_m3_h/flow_high_m3_h/pulses_per_liter؛ شناسه و پلاک؛ شیمی و حسگرهای EC، pH، دما؛ stockEquipmentRemoveChemistryModule، stockEquipmentRemoveTemperatureDeclarations، stockEquipmentRemoveReagent-{role} | همان profile؛ کالیبراسیون، شمارنده و حدود؛ بدون استنتاج داده اندازه‌گیری‌نشده |
+| اتصال سیمی و نقشه ثبات | stockWiredConnection، stockWired-{field}، stockWiredProbe، stockEquipmentInstrumentation، stockEquipmentField-* برای نقشه Modbus، stockEquipmentRemoveMapping-{sensor} | equipment_profile_view.js؛ TCP/RTU، فقط خواندن؛ پاسخ و قفل پروفایل |
+| اتصال BLE و مجازی | stockGatewayConnection، stockGatewayRead، stockGatewayRecover، stockEquipmentField-ble_*، stockEquipmentRemoveBleBinding، stockVirtualWiredChannel/Words/Run | ble_gateway.js، virtual_wired_view.js؛ اعتبارسنجی امضا/ثبات مجازی؛ بدون فرمان فیزیکی |
+| مانیتور مستقل | stockSensorMonitor، stockMonitorProfile، stockMonitorAccess، stockMonitorInterval، stockMonitorMaxAge، stockMonitorStart، stockMonitorStop، stockMonitorOutput | sensor_monitor_view.js؛ خواندن معتبر با زمان و کیفیت و انقضای نمایش. Stop اینجا توقف پایش است، نه E-stop دستگاه |
+| روش تزریق و مشاهده | stockSessionPreview، stockSessionMode، stockInjectionModeControls، data-injection-mode، stockMode_*، stockModeAddNutrientLimit، stockModeNutrientLimit-{row}-{field}، stockModeRemoveNutrientLimit-{row}، stockObservationForm، stockObservation_*، stockObservationReset، stockSessionInput | injection_session_view.js → /stock-solutions/plan؛ proportional/fixed_session/target_ec/hybrid؛ دستی و JSON؛ بدون dispatch |
+| بازبینی صنعتی و درخواست PLC | stockSessionCalculate، stockIndustrialReview، stockIndustrialConfirm، stockAcidPumpReview، stockSessionUseGateway، stockSessionLeaveGateway، stockPLCPanelRequest، stockPLCRequestEnable/Route/Action/Operator/Id/Revision، stockTestReceipt، stockSendSimulationRequest، stockSessionCopyReport | بازبینی، fingerprint، دریافت رسید، انتقال صرفاً شبیه‌سازی؛ claim/release/apply_recipe/stop به عنوان درخواست بررسی، نه فرمان واقعی |
+| ظرفیت اسید و شبیه‌سازی | stockAcidCapacityForm، stockAcidCapacityConfirm، stockAcidCapacityCalculate، stockAcidCapacitySimulate و فیلدهای snapshot/quality/communication | injection_session_view.js؛ session_preview و session_trace؛ عدم مجوز فیزیکی |
+
+حالت‌های لازم در Figma: فرم خالی، ویرایش، مقادیر معتبر/نامعتبر، انتخاب/تغییر کانال، نتیجه، انتظار، خطا، قطع اتصال، داده منقضی، تأیید/عدم تأیید، ذخیره و بازیابی؛ RTL/LTR، موبایل و دسکتاپ. برای کنترل‌های پویا از شناسه ثابت یا الگوی شناسه استفاده شود. ممنوع: نمایش دکمه فعال ارسال فرمان واقعی، باز کردن قفل PLC یا ادعای اتصال فیزیکی صرفاً بر مبنای فرم.
+
 ## ۷. ترتیب تکمیل و تحویل
 
 ۱. از لاگ CI واقعی شروع: نقص‌های بخش ۵ را ریشه‌یابی و اصلاح؛ آزمون بدون حذف یا تضعیف؛ تکرار تا قبولی.

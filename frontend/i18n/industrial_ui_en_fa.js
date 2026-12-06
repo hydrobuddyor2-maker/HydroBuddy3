@@ -1,5 +1,7 @@
 export default {
   "en": {
+    "industrial.ui.New equipment profile": "New equipment profile",
+    "industrial.ui.Discard edits and reload selected profile": "Discard edits and reload selected profile",
     "industrial.ui.Calibrated pump curve": "Calibrated pump curve",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "Enter measured calibration points only; no physical command is authorized.",
     "industrial.ui.Setpoint unit": "Setpoint unit",
@@ -401,6 +403,8 @@ export default {
     "industrial.ui.Source acid receipt": "Source acid receipt"
   },
   "fa": {
+    "industrial.ui.New equipment profile": "پروفایل جدید تجهیزات",
+    "industrial.ui.Discard edits and reload selected profile": "لغو ویرایش و بازیابی پروفایل انتخاب‌شده",
     "industrial.ui.Calibrated pump curve": "منحنی کالیبره پمپ",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "فقط نقاط کالیبراسیون اندازه‌گیری‌شده را وارد کنید؛ هیچ فرمان فیزیکی مجاز نیست.",
     "industrial.ui.Setpoint unit": "واحد نقطه تنظیم",

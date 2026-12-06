@@ -1,5 +1,7 @@
 export default {
   "nl": {
+    "industrial.ui.New equipment profile": "Nieuw apparatuurprofiel",
+    "industrial.ui.Discard edits and reload selected profile": "Bewerkingen verwerpen en geselecteerd profiel herladen",
     "industrial.ui.Calibrated pump curve": "Gekalibreerde pompcurve",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "Voer alleen gemeten kalibratiepunten in; geen fysiek commando is toegestaan.",
     "industrial.ui.Setpoint unit": "Instelwaarde-eenheid",
@@ -401,6 +403,8 @@ export default {
     "industrial.ui.Source acid receipt": "Origineel zuurdoseringsbewijs"
   },
   "zh": {
+    "industrial.ui.New equipment profile": "新建设备配置",
+    "industrial.ui.Discard edits and reload selected profile": "放弃编辑并重新加载选定配置",
     "industrial.ui.Calibrated pump curve": "校准泵曲线",
     "industrial.ui.Enter measured calibration points only; no physical command is authorized.": "仅输入实测校准点；不授权任何物理指令。",
     "industrial.ui.Setpoint unit": "设定值单位",
