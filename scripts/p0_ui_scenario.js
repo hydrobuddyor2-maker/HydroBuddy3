@@ -23,6 +23,50 @@ function field(selector, value) {
   input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 
+async function exerciseScientificForms(label) {
+  const q = selector => document.querySelector(selector);
+  q("#openSoilTest").click();
+  await until(() => !q("#soilCalculate").disabled, "Soil form ready");
+  field("#soilCrop", "pepper");
+  field("#soilStage", "fruiting");
+  field("#soilDepthStart", "۰");
+  field("#soilDepthEnd", "۳۰");
+  field('#soilMeasurements input[aria-label="P"]', "۵");
+  const soilRow = q('#soilMeasurements input[aria-label="P"]').closest("tr");
+  soilRow.querySelector("select").value = "olsen";
+  soilRow.querySelector("select").dispatchEvent(new Event("change", { bubbles: true }));
+  q("#soilCalculate").click();
+  await until(() => !q("#soilReportDownload").disabled, "Soil diagnosis report");
+  check(!q("#soilReportPrint").disabled && !q("#soilExport").disabled, "Soil output buttons");
+  check(q("#soilResult tr[data-rating='low']") !== null, "Soil phosphorus deficiency");
+  q("#soilReset").click();
+  check(q('#soilMeasurements input[aria-label="P"]').value === "" && q("#soilReportDownload").disabled, "Soil reset");
+  q("#openPlantTissue").click();
+  await until(() => !q("#tissueCalculate").disabled, "Tissue form ready");
+  field("#tissueMode", "diagnosis");
+  field("#tissueDiagnosisReference", "pepper_veg");
+  q("#tissueSampleMatch").click();
+  field("#tissueCultivar", "P0");
+  field('[data-tissue-element="N"]', "۲");
+  q("#tissueCalculate").click();
+  await until(() => !q("#tissueDiagnosisSave").disabled, "Leaf diagnostic calculation");
+  check(!q("#tissueExport").disabled && !q("#tissueReportPrint").disabled, "Leaf output buttons");
+  field("#tissueDiagnosisName", label + "_leaf");
+  q("#tissueDiagnosisSave").click();
+  const saved = [...q("#tissueSavedDiagnosis").options].find(o => o.textContent === label + "_leaf");
+  check(saved && !q("#tissueDiagnosisLoad").disabled, "Leaf sample saved");
+  const savedId = saved.value;
+  q("#tissueReset").click();
+  check(q('[data-tissue-element="N"]').value === "" && q("#tissueDiagnosisSave").disabled, "Leaf reset");
+  field("#tissueSavedDiagnosis", savedId);
+  q("#tissueDiagnosisLoad").click();
+  await until(() => !q("#tissueReportDownload").disabled, "Restore and calculate leaf test");
+  check(q('[data-tissue-element="N"]').value === "2" && q("#tissueCultivar").value === "P0" &&
+    q("#tissueSampleMatch").checked && q("#tissueDiagnosisReference").value === "pepper_veg", "Leaf context and values restored");
+  q("#tissueReset").click();
+  return { soil: true, leaf: true, save_restore: true, report_controls: true };
+}
+
 export async function exerciseOriginalUI(fixture, label, stockFertilizers = null) {
   await until(() => document.querySelector("#apiStatus").dataset.state === "ready", "Original application ready");
   document.querySelector("#openLandAssessment").click();
@@ -141,5 +185,6 @@ export async function exerciseOriginalUI(fixture, label, stockFertilizers = null
   const stockControls = await exerciseStockControls();
   const sessionSafety = await exerciseSessionSafety(api);
   const acidSessionSafety = await exerciseAcidSessionSafety(api, label + "_acid");
-  return { id: entry.id, fingerprint: detail.fingerprint, elements: result.achieved_elements_mg_per_l, fertilizers: result.fertilizers, stock, stockControls, sessionSafety, acidSessionSafety };
+  const science = await exerciseScientificForms(label);
+  return { id: entry.id, fingerprint: detail.fingerprint, elements: result.achieved_elements_mg_per_l, fertilizers: result.fertilizers, science, stock, stockControls, sessionSafety, acidSessionSafety };
 }

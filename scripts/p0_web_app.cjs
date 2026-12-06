@@ -94,6 +94,52 @@ async function verifyCoreGateway(page) {
   }, payload);
 }
 
+async function exerciseScientificForms(page, label) {
+  const q = selector => page.locator(selector);
+  await q("#openSoilTest").click();
+  const phosphorus = q('#soilMeasurements input[aria-label="P"]');
+  await phosphorus.waitFor();
+  await q("#soilCrop").fill("pepper");
+  await q("#soilStage").fill("fruiting");
+  await q("#soilDepthStart").fill("۰");
+  await q("#soilDepthEnd").fill("۳۰");
+  await phosphorus.fill("۵");
+  await q("#soilMeasurements tr").filter({ has: phosphorus }).locator("select").selectOption("olsen");
+  await q("#soilCalculate").click();
+  await q("#soilReportDownload:not([disabled])").waitFor({ timeout: 180000 });
+  assert.equal(await q("#soilReportPrint").isEnabled(), true);
+  assert.equal(await q("#soilExport").isEnabled(), true);
+  assert.equal(await q("#soilResult tr[data-rating='low']").count(), 1);
+  await q("#soilReset").click();
+  assert.equal(await phosphorus.inputValue(), "");
+  await q("#openPlantTissue").click();
+  await q("#tissueCalculate:not([disabled])").waitFor({ timeout: 180000 });
+  await q("#tissueMode").selectOption("diagnosis");
+  await q("#tissueDiagnosisReference").selectOption("pepper_veg");
+  await q("#tissueSampleMatch").check();
+  await q("#tissueCultivar").fill("P0");
+  const nitrogen = q('[data-tissue-element="N"]');
+  await nitrogen.fill("۲");
+  await q("#tissueCalculate").click();
+  await q("#tissueDiagnosisSave:not([disabled])").waitFor({ timeout: 180000 });
+  await q("#tissueDiagnosisName").fill(label + "_leaf");
+  await q("#tissueDiagnosisSave").click();
+  const savedId = await q("#tissueSavedDiagnosis").inputValue();
+  assert.notEqual(savedId, "");
+  await q("#tissueReset").click();
+  assert.equal(await nitrogen.inputValue(), "");
+  await q("#tissueSavedDiagnosis").selectOption(savedId);
+  await q("#tissueDiagnosisLoad").click();
+  await q("#tissueReportDownload:not([disabled])").waitFor({ timeout: 180000 });
+  assert.equal(await nitrogen.inputValue(), "2");
+  assert.equal(await q("#tissueCultivar").inputValue(), "P0");
+  assert.equal(await q("#tissueSampleMatch").isChecked(), true);
+  assert.equal(await q("#tissueReportPrint").isEnabled(), true);
+  assert.equal(await q("#tissueExport").isEnabled(), true);
+  await q("#tissueReset").click();
+  return { soil: true, leaf: true, save_restore: true, report_controls: true };
+}
+
 async function main() {
   const browser = await chromium.launch({ executablePath: process.env.HORTICALC_BROWSER_PATH || "/usr/bin/google-chrome", headless: true });
   const errors = [];
@@ -121,6 +167,7 @@ async function main() {
     connected.stockControls = await page.evaluate(exerciseStockControls);
     connected.sessionSafety = await exerciseSessionSafety(stockApi());
     connected.acidSessionSafety = await exerciseAcidSessionSafety(stockApi(), "C16_web_connected");
+    connected.science = await exerciseScientificForms(page, "web_connected");
     await page.screenshot({ path: results + "/web-connected.png" });
     await context.setOffline(true);
     // Cold reload remains offline: app, runtime and all wheels must come from cache.
@@ -139,6 +186,8 @@ async function main() {
     assert.deepEqual(offline.sessionSafety, connected.sessionSafety, "C15 cold offline safety parity");
     offline.acidSessionSafety = await exerciseAcidSessionSafety(stockApi(), "C16_web_offline");
     assert.deepEqual(offline.acidSessionSafety, connected.acidSessionSafety, "C16.7 cold offline safety parity");
+    offline.science = await exerciseScientificForms(page, "web_offline");
+    assert.deepEqual(offline.science, connected.science, "Scientific form connected/offline parity");
     await page.locator("[data-shell-view='solver']").click();
     await page.locator("#solverMode:not(.is-hidden)").waitFor();
     await page.locator("#clearCropFilters").click();
