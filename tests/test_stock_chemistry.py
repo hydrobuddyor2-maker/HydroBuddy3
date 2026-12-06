@@ -95,3 +95,36 @@ def test_complete_mix_does_not_certify_invalid_stream_inventory(volumes, names):
     )
     assert report["status"] == "inconsistent_stream_inventory"
     assert "derived_evidence" not in report
+
+
+@pytest.mark.parametrize(
+    "volume,density,carbon,charge",
+    [
+        (1e308, 10, 0, 0),
+        (1e308, 1, 10, 0),
+        (1e308, 1, 0, 10),
+        (1e-300, 1e-300, 0, 0),
+        (1, 1, 0, float("nan")),
+        (1, True, 0, 0),
+        (1, 10**400, 0, 0),
+    ],
+)
+def test_complete_mix_rejects_nonrepresentable_inventory(volume, density, carbon, charge):
+    evidence = {
+        "solvent_kg_per_l": density,
+        "inorganic_carbon_mmol_per_l": carbon,
+        "residual_charge_eq_per_kg_water": charge,
+    }
+    result = derive_complete_mix_evidence([("carrier", volume, evidence)], volume)
+    assert result["status"] == "inconsistent_stream_inventory"
+    assert "derived_evidence" not in result
+
+
+def test_complete_mix_rejects_invalid_charge_even_if_another_stream_is_missing_charge():
+    evidence = {"solvent_kg_per_l": 1, "inorganic_carbon_mmol_per_l": 0}
+    result = derive_complete_mix_evidence(
+        [("carrier", 90, evidence), ("stock", 10, {**evidence, "residual_charge_eq_per_kg_water": float("inf")})],
+        100,
+    )
+    assert result["status"] == "inconsistent_stream_inventory"
+    assert "derived_evidence" not in result

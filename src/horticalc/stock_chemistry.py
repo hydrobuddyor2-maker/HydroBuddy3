@@ -187,38 +187,59 @@ def derive_complete_mix_evidence(streams, final_liters):
         for _, _, evidence in streams
     ):
         return {"status": "insufficient_evidence", "missing": ["stream_solvent_mass_or_inorganic_carbon"]}
+    def finite_number(value):
+        try:
+            return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+        except OverflowError:
+            return False
+
     if (
-        not math.isfinite(final_liters)
+        not finite_number(final_liters)
         or final_liters <= 0
         or len({name for name, _, _ in streams}) != len(streams)
         or any(
-            not math.isfinite(volume)
+            not finite_number(volume)
             or volume <= 0
-            or not math.isfinite(evidence["solvent_kg_per_l"])
+            or not finite_number(evidence["solvent_kg_per_l"])
             or evidence["solvent_kg_per_l"] <= 0
-            or not math.isfinite(evidence["inorganic_carbon_mmol_per_l"])
+            or not finite_number(evidence["inorganic_carbon_mmol_per_l"])
             or evidence["inorganic_carbon_mmol_per_l"] < 0
+            or (
+                evidence.get("residual_charge_eq_per_kg_water") is not None
+                and not finite_number(evidence["residual_charge_eq_per_kg_water"])
+            )
             for _, volume, evidence in streams
         )
     ):
         return {"status": "inconsistent_stream_inventory", "reason": "invalid_or_duplicate_stream"}
-    delivered_liters = math.fsum(volume for _, volume, _ in streams)
-    if not math.isclose(delivered_liters, final_liters, rel_tol=1e-9, abs_tol=1e-9):
-        return {
-            "status": "inconsistent_stream_inventory",
-            "reason": "stream_volume_balance_failed",
-            "delivered_liters": delivered_liters,
-            "final_liters": final_liters,
-        }
-    masses = {name: volume * evidence["solvent_kg_per_l"] for name, volume, evidence in streams}
-    total = math.fsum(masses.values())
-    carbon = math.fsum(volume * evidence["inorganic_carbon_mmol_per_l"] for _, volume, evidence in streams)
-    derived = {"solvent_kg_per_l": total / final_liters, "inorganic_carbon_mmol_per_l": carbon / final_liters}
-    if all(evidence.get("residual_charge_eq_per_kg_water") is not None for _, _, evidence in streams):
-        derived["residual_charge_eq_per_kg_water"] = (
-            math.fsum(masses[name] * evidence["residual_charge_eq_per_kg_water"] for name, _, evidence in streams)
-            / total
-        )
+
+    invalid_arithmetic = {"status": "inconsistent_stream_inventory", "reason": "nonfinite_or_zero_solvent_inventory"}
+    try:
+        delivered_liters = math.fsum(volume for _, volume, _ in streams)
+        if not math.isfinite(delivered_liters):
+            return invalid_arithmetic
+        if not math.isclose(delivered_liters, final_liters, rel_tol=1e-9, abs_tol=1e-9):
+            return {
+                "status": "inconsistent_stream_inventory",
+                "reason": "stream_volume_balance_failed",
+                "delivered_liters": delivered_liters,
+                "final_liters": final_liters,
+            }
+        masses = {name: volume * evidence["solvent_kg_per_l"] for name, volume, evidence in streams}
+        if any(not math.isfinite(mass) or mass <= 0 for mass in masses.values()):
+            return invalid_arithmetic
+        total = math.fsum(masses.values())
+        carbon = math.fsum(volume * evidence["inorganic_carbon_mmol_per_l"] for _, volume, evidence in streams)
+        derived = {"solvent_kg_per_l": total / final_liters, "inorganic_carbon_mmol_per_l": carbon / final_liters}
+        if all(evidence.get("residual_charge_eq_per_kg_water") is not None for _, _, evidence in streams):
+            derived["residual_charge_eq_per_kg_water"] = (
+                math.fsum(masses[name] * evidence["residual_charge_eq_per_kg_water"] for name, _, evidence in streams)
+                / total
+            )
+        if not all(map(math.isfinite, derived.values())) or derived["solvent_kg_per_l"] <= 0:
+            return invalid_arithmetic
+    except (OverflowError, ValueError, ZeroDivisionError):
+        return invalid_arithmetic
     return {
         "status": "derived",
         "basis": "ideal_complete_mix_closed_carbon_additive_volume",
