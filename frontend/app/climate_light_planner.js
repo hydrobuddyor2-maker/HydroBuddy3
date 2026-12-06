@@ -58,7 +58,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
     return val;
   }
   const measurement = select([["canopy","lightCanopy"],["outdoor","lightOutdoor"]]);
-  const crop = select([["","none"], ...["seedlings","lettuce","spinach","basil","tomato","cucumber","zucchini","pepper","eggplant"].map(key => [key,"lightCrop_" + key])]);
+  const crop = select([["","none"], ...["seedlings","cuttings","microgreens","lettuce","spinach","parsley","cilantro","basil","impatiens","begonia","geranium","petunia","tomato","cucumber","zucchini","pepper","eggplant"].map(key => [key,"lightCrop_" + key])]);
   const target = numeric(), transmission = numeric(), lamp = numeric(), hours = numeric();
   const reference = node("input");
   reference.maxLength = 500;
@@ -114,9 +114,11 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
     metric("lightMean",result.mean_ppfd_over_recorded_intervals,"µmol/m²/s");
     if (result.crop_reference) {
       output.append(node("p", t("lightCropRange") + ": " + nf.format(result.crop_reference.min) + "–" + nf.format(result.crop_reference.max) + " mol/m²/day"));
-      output.append(node("p", result.crop_reference.source));
+      if (result.crop_reference_status) output.append(node("p", t("expert_" + result.crop_reference_status)));
     }
-    metric("lightTargetMet",result.target_met_percent,"%");
+    metric("lightTarget",result.target_dli,"mol/m²/day");
+    metric("lightMinimumMet",result.crop_minimum_met_percent,"%");
+    metric("lightExcess",result.crop_excess_mol_m2_day,"mol/m²/day");
     metric("lightDeficit",result.deficit_mol_m2_day,"mol/m²/day");
     metric("lightShade",result.optical_shade_required_percent,"%");
     metric("lightRunHours",result.supplemental_hours_required,"h");
@@ -127,7 +129,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
     if (result.dli_mol_m2_day === null) output.append(node("p",t("lightIncomplete")));
     if (result.conversion_is_spectral_estimate) output.append(node("p",t("lightSpectralEstimate")));
     output.append(node("p", t("lightAdvisory")));
-    output.append(node("p", result.source));
+    // Sources remain in the structured export and reference bank.
   }
   async function calculate() {
     invalidate();

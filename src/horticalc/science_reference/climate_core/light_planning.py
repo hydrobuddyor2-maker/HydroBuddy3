@@ -94,7 +94,9 @@ def calculate_light(plan: LightPlan):
     full = coverage == 1440
     target = plan.target_dli
     reference = CROPS.get(plan.crop)
-    # A range does not select a single target for the user.
+    # Use the nearest acceptable boundary for a corrective plan, not an arbitrary average.
+    if target is None and reference and full:
+        target = min(reference['max'],max(reference['min'],total))
     deficit = max(0.0,target-total) if full and target is not None else None
     shade = max(0.0,100*(1-target/total)) if full and target is not None and total>0 else None
     hours = deficit/(plan.supplemental_ppfd*0.0036) if deficit is not None and plan.supplemental_ppfd is not None else None
@@ -106,7 +108,9 @@ def calculate_light(plan: LightPlan):
             "integrated_partial_mol_m2":total,"dli_mol_m2_day":total if full else None,
             "mean_ppfd_over_recorded_intervals":total*1e6/(coverage*60),
             "crop_reference":reference,"crop_reference_status":status,"target_dli":target,
-            "target_reference":plan.target_reference,
+            "target_reference":plan.target_reference or (reference["source"] if reference and target is not None else None),
+            "crop_minimum_met_percent":100*total/reference["min"] if full and reference else None,
+            "crop_excess_mol_m2_day":max(0,total-reference["max"]) if full and reference else None,
             "target_met_percent":100*total/target if full and target is not None else None,
             "deficit_mol_m2_day":deficit,"optical_shade_required_percent":shade,
             "supplemental_hours_required":hours,"remaining_deficit_at_available_hours":remaining,

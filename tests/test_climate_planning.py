@@ -122,3 +122,23 @@ def test_local_reference_and_expert_correction(api_client):
     assert corrected["physics"]["leaf_vpd_kpa"] == pytest.approx(0.6, abs=1e-8)
     assert expert["automatic_actuator_commands"] == []
     assert api_client.post("/climate/manual-reading", json={**data, "crop": "invalid"}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("ppfd", "expected_target", "status"),
+    [(100, 20, "below"), (250, 21.6, "within"), (500, 30, "above")],
+)
+def test_automatic_light_correction_at_crop_boundaries(api_client, ppfd, expected_target, status):
+    payload = {
+        "measurement_location": "canopy",
+        "crop": "pepper",
+        "intervals": [{"start_minute": 0, "end_minute": 1440, "value": ppfd, "unit": "ppfd"}],
+    }
+    response = api_client.post("/climate/light", json=payload)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["target_dli"] == pytest.approx(expected_target)
+    assert result["crop_reference_status"] == status
+    assert result["crop_minimum_met_percent"] == pytest.approx(ppfd * 0.0864 / 20 * 100)
+    assert result["crop_excess_mol_m2_day"] == pytest.approx(max(0, ppfd * 0.0864 - 30))
+    assert result["deficit_mol_m2_day"] == pytest.approx(max(0, expected_target - ppfd * 0.0864))
