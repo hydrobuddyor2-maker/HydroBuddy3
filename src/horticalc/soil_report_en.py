@@ -106,6 +106,7 @@ FINDINGS = {
     "carbonate_review": "Substantial carbonate can limit micronutrient availability; check extraction method and crop symptoms.",
     "texture_sum": "Sand, silt and clay do not sum to 100%; verify the results.",
     "texture_sum_ok": "Particle fractions are consistent with 100%; consider texture in irrigation and sampling.",
+    "texture_method_unconfirmed": "The hydrometer method is not confirmed for all three fractions; texture-specific classification and advice are withheld.",
     "phosphorus_environment": "Olsen phosphorus reaches the reported Iranian environmental risk threshold; assess site conditions. This is not plant toxicity.",
     "missing_crop": "Crop is not specified; crop-specific advice is limited.",
     "missing_stage": "Growth stage is not specified; stage-specific advice is limited.",

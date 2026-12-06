@@ -401,3 +401,35 @@ def test_soil_report_generalizes_to_new_numbers(api_client, capsys, changes, exp
         print("\nSOIL REPORT INPUT:", changes)
         print("SOIL REPORT SUMMARY:", lab["summary_fa"])
         print("SOIL REPORT ACTIONS:", advice)
+
+
+@pytest.mark.parametrize("method, expected", [("hydrometer", "sandy_loam"), ("unknown", None)])
+def test_soil_texture_uses_consistent_method_gate(api_client, method, expected):
+    data = {"profile": "iran_lab_general", "measurements": {
+        "sand": measurement(66, "hydrometer", "%"),
+        "silt": measurement(24, method, "%"),
+        "clay": measurement(10, "hydrometer", "%"),
+    }}
+    response = api_client.post("/soil-test/diagnose", json={"data": data})
+    assert response.status_code == 200, response.text
+    report = response.json()
+    assert report["derived_metrics"].get("texture_usda") == expected
+    assert (report["laboratory_report"]["texture_fa"] is not None) == (expected is not None)
+    codes = {item["code"] for item in report["findings"]}
+    assert ("texture_method_unconfirmed" in codes) == (expected is None)
+
+
+@pytest.mark.parametrize("method", ["ammonium_acetate", "ammonium_acetate_1n"])
+def test_soil_exchangeable_sodium_accepts_documented_method_alias(api_client, method):
+    data = {"measurements": {
+        "EC": measurement(5, "saturated_paste_extract_25c", "dS/m"),
+        "CEC": measurement(20, method, "cmolc/kg"),
+        "Na_exchangeable": measurement(4, method, "cmolc/kg"),
+    }}
+    response = api_client.post("/soil-test/diagnose", json={"data": data})
+    assert response.status_code == 200, response.text
+    report = response.json()
+    assert report["derived_metrics"]["ESP_used_percent"] == pytest.approx(20)
+    assert report["sodium_report"]["classification"] == "saline_sodic"
+    assert report["measurements"]["CEC"]["method"] == method
+    assert report["sodium_report"]["gypsum_dose"] is None

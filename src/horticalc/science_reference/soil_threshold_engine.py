@@ -26,9 +26,9 @@ def soil_thresholds(rows,report):
     output=[];crop=(report.get("crop") or "").strip().lower()
     cal=rows.get("TNV",{});calcareous=cal.get("method")=="back_titration" and cal.get("value",0)>0
     prof=report.get("profile")
-    from .soil_expert_report import texture_class, BANK as EXPERT_BANK
+    from .soil_expert_report import measured_texture, BANK as EXPERT_BANK
     crop=EXPERT_BANK["aliases"].get(crop,crop)
-    tex=texture_class(*(rows[k]["value"] for k in ("sand","silt","clay"))) if all(k in rows and rows[k]["method"]=="hydrometer" for k in ("sand","silt","clay")) else None
+    tex=measured_texture(rows)
     group=next((g for g,classes in BANK["texture_groups"].items() if tex in classes),None)
     for key,row in rows.items():
         rules=[r for r in BANK["soil_rules"] if r["key"]==key]

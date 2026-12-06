@@ -22,6 +22,13 @@ def texture_class(sand,silt,clay):
     if clay>=40 and sand<=45 and silt<40:return "clay"
     return None
 
+def measured_texture(rows):
+    """Use the same method gate for all reports and texture-specific rules."""
+    keys = ("sand", "silt", "clay")
+    if not all(key in rows and rows[key]["method"] == "hydrometer" for key in keys):
+        return None
+    return texture_class(*(rows[key]["value"] for key in keys))
+
 def expert_report(rows, metrics, table, findings, plan, report, threshold_results=(), operational=()):
     titles=["شیمی خاک و محیط ریشه","فیزیک خاک و مدیریت آب","حاصلخیزی و ذخیره عناصر","تفسیر تفصیلی عناصر","تداخل‌های تغذیه‌ای","تفسیر اختصاصی محصول و مرحله رشد","کودها و مواد اصلاحی","کنترل کیفیت و اطلاعات ناقص","برنامه اجرایی و پایش","جمع‌بندی کارشناسی"]
     sections=[dict(number=i+1,title_fa=t,items=[]) for i,t in enumerate(titles)]
@@ -49,8 +56,8 @@ def expert_report(rows, metrics, table, findings, plan, report, threshold_result
     if "CEC" in rows:
         add(1,"cec","ظرفیت تبادل کاتیونی",fmt("CEC"),"CEC شاخص نگهداری کاتیون‌ها است و به رس، ماده آلی و روش وابسته است.","در کنار کاتیون‌های تبادلی و روش معتبر بررسی شود؛ از نسبت ایده‌آل ثابت برای تجویز کود استفاده نشود.","organic")
     tex=None
-    if all(k in rows for k in ("sand","silt","clay")):
-        tex=texture_class(*(v(k) for k in ("sand","silt","clay")))
+    if all(k in rows and rows[k]["method"] == "hydrometer" for k in ("sand","silt","clay")):
+        tex=measured_texture(rows)
         metrics["texture_usda"]=tex
         names={"sand":"شنی","loamy_sand":"شن لومی","sandy_loam":"لوم شنی","loam":"لوم","silt_loam":"لوم سیلتی","silt":"سیلت","sandy_clay_loam":"لوم رسی شنی","clay_loam":"لوم رسی","silty_clay_loam":"لوم رسی سیلتی","sandy_clay":"رس شنی","silty_clay":"رس سیلتی","clay":"رسی"}
         coarse=tex in {"sand","loamy_sand","sandy_loam"}

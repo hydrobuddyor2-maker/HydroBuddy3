@@ -2,9 +2,9 @@
 from math import isfinite
 import json
 from pathlib import Path
-from .soil_expert_report import expert_report
+from .soil_expert_report import expert_report, measured_texture
 from .soil_consultation import consultation
-from .soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, laboratory_report, BANK as THRESHOLD_BANK
+from .soil_threshold_engine import soil_thresholds, sodium_report, operational_assessment, laboratory_report, method_match, BANK as THRESHOLD_BANK
 
 FAO = "https://www.fao.org/4/i3284e/i3284e.pdf#page=260"
 IRAN = "https://pubmed.ncbi.nlm.nih.gov/37318653/"
@@ -120,7 +120,7 @@ def extract_diagnostics(rows, crop, add):
     from math import sqrt, isclose
     def value(key, method):
         r = rows.get(key)
-        return r["value"] if r and r["method"] == method else None
+        return r["value"] if r and method_match(r["method"], method) else None
     def ext(key):
         return value(key, "saturated_paste_extract")
     metrics = {}
@@ -285,7 +285,7 @@ def farmer_action_plan(rows, metrics, findings, crop):
             "روش آزمایش و نتیجه بافت گیاهی را دریافت کنید.", "https://www.fao.org/4/i3284e/i3284e.pdf#page=260")
     if all(k in rows for k in ("sand","silt","clay")):
         sand,silt,clay=(rows[k]["value"] for k in ("sand","silt","clay"))
-        if abs(sand+silt+clay-100)<=1 and 7<=clay<27 and 28<=silt<50 and sand<=52:
+        if measured_texture(rows) == "loam":
             metrics["texture_screen"]="loam"
             add("loam_management",4,"بافت لومی بر اساس ترکیب ذرات",
                 f"شن {sand:g}، سیلت {silt:g}، رس {clay:g} درصد؛ در محدوده مرجع بافت لومی.",
@@ -433,6 +433,8 @@ def diagnose_manual(report):
             add(2,"texture_sum","مجموع درصد شن، رس و سیلت با ۱۰۰ درصد سازگار نیست.")
         else:
             add(4,"texture_sum_ok","مجموع اجزای بافت خاک با ۱۰۰ درصد سازگار است؛ بافت در برنامه آبیاری و نمونه‌برداری لحاظ شود.")
+        if any(rows[k]["method"] != "hydrometer" for k in texture):
+            add(3,"texture_method_unconfirmed","روش هیدرومتر برای هر سه جزء بافت تأیید نشده است؛ طبقه‌بندی و توصیه اختصاصی بافت انجام نمی‌شود.")
     for key, row in rows.items():
         if row.get("lab_status") == "high":
             add(3,"lab_high_"+key,f"{NAMES[key]}: {row['value']:g} {row['unit']}؛ آزمایشگاه مقدار بالا گزارش کرده است. این برچسب به تنهایی اثبات سمیت نیست.")
