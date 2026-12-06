@@ -37,6 +37,7 @@ import {
   RELATIVE_MINIMAX_MODEL,
   NNLS_TUNING_MODEL,
   isPrioritizedModel,
+  isSolverResultApplicable,
   normalizedPriority,
   solverModelLabel,
   serializeTargetPriorities,
@@ -745,11 +746,7 @@ function resetSolverTargets() {
   renderSolverResults(null);
 }
 
-function resultCanApply(result = lastSolveResult) {
-  return result?.nutrient_diagnostics?.feasibility?.application_status === "verified_targets"
-    && (!lastRecommendation || lastRecommendation.delivery_checks?.can_apply === true)
-    && (!result.delivery_checks || result.delivery_checks.can_apply === true);
-}
+const resultCanApply = (result = lastSolveResult) => isSolverResultApplicable(result, lastRecommendation);
 
 function updateSolverResultActions() {
   const hasResult = !!(lastSolveResult && Array.isArray(lastSolveResult.fertilizers));

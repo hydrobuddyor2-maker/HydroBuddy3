@@ -42,3 +42,9 @@ export function serializeTargetPriorities(definitions, excludedKeys, selections)
     return [[key, { ...priorities }]];
   }));
 }
+
+export function isSolverResultApplicable(result, lastRecommendation) {
+  return result?.nutrient_diagnostics?.feasibility?.application_status === "verified_targets"
+    && (!lastRecommendation || lastRecommendation.delivery_checks?.can_apply === true)
+    && (!result.delivery_checks || result.delivery_checks.can_apply === true);
+}
