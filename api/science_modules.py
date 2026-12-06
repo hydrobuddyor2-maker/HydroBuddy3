@@ -9,6 +9,8 @@ from pydantic import BaseModel, ConfigDict
 from horticalc.climate_journal import JournalConflict, load_day, save_reading
 from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
+from horticalc.science_reference.climate_core.engineering import GreenhouseBalance, greenhouse_balance
+from horticalc.science_reference.climate_core.light_planning import LightPlan, calculate_light, light_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
 from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
@@ -112,3 +114,25 @@ def climate_schema() -> dict:
         "native_models_available_in_this_api": False,
         "field_use_approved": False,
     }
+
+
+
+@router.get("/climate/light/capabilities")
+def climate_light_schema() -> dict:
+    return light_capabilities()
+
+
+@router.post("/climate/light")
+def climate_light(payload: LightPlan) -> dict:
+    try:
+        return calculate_light(payload)
+    except ValueError as exc:
+        raise HTTPException(422, detail=str(exc)) from exc
+
+
+@router.post("/climate/engineering")
+def climate_engineering(payload: GreenhouseBalance) -> dict:
+    try:
+        return greenhouse_balance(payload)
+    except ValueError as exc:
+        raise HTTPException(422, detail=str(exc)) from exc

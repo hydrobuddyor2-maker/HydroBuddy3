@@ -74,6 +74,7 @@ from horticalc.injection_session import (
 )
 from horticalc.injection_trace import SessionTraceSettings, preview_session_trace
 from horticalc.inventory_uncertainty import validate_inventory_options
+from horticalc.lab_nutrition import LabNutritionContext, apply_lab_priorities, mark_lab_draft, restrict_lab_proposal
 from horticalc.material_quality import (
     active_catalogue_reference_map,
     audit_material,
@@ -103,7 +104,6 @@ from horticalc.paths import (
     shipped_water_profiles_dir,
     user_solver_history_path,
 )
-from horticalc.lab_nutrition import LabNutritionContext, apply_lab_priorities, mark_lab_draft, restrict_lab_proposal
 from horticalc.plant_tissue import TissueRequest, calculate_tissue
 from horticalc.recommendation import recommend_fertilizers, review_solved_delivery
 from horticalc.solution_chemistry import validate_solution_chemistry_schema

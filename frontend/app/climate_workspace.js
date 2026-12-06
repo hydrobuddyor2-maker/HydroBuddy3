@@ -1,4 +1,5 @@
 import { parseAssayInput } from "./formatting.js";
+import { mountLightPlanner } from "./climate_light_planner.js";
 
 const fields = [
   ["air_temp_c", "°C"], ["rh_percent", "%"], ["leaf_temp_c", "°C"],
@@ -279,6 +280,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     }
   }
 
+  mountLightPlanner({ api, i18n, exportReport });
   q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
   for (const id of ["climateZone", "climateStation"]) q(id).addEventListener("input", () => {
     clearReport();
@@ -290,8 +292,8 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   q("climateReset").addEventListener("click", reset);
   q("climateHistory").addEventListener("toggle", () => { if (q("climateHistory").open) void loadHistory(); });
   q("climateHistoryDate").addEventListener("change", loadHistory);
-  q("climateHistoryExport").addEventListener("click", () => exportReport(dayReport, "horticalc-climate-day.json"));
-  q("climateExport").addEventListener("click", () => exportReport(report, "horticalc-climate-report.json"));
+  q("climateHistoryExport").addEventListener("click", () => exportReport(dayReport, "agrinest-nutrilab-climate-day.json"));
+  q("climateExport").addEventListener("click", () => exportReport(report, "agrinest-nutrilab-climate-report.json"));
   i18n.onLocaleChange(() => {
     for (const [key, { title, unit }] of inputs) title.textContent = `${t(key)} (${unit})`;
     if (report) renderReading(report);
