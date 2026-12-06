@@ -96,6 +96,7 @@ export const solve = (payload, message) => postJson("/solve", payload, message);
 export const recommend = (payload, message) => postJson("/solve/recommend", payload, message);
 export const planStocks = (payload, message) => postJson("/stock-solutions/plan", payload, message);
 export const validateEquipmentProfile = (payload, message) => postJson("/stock-solutions/equipment-profile/validate", payload, message);
+export const convertFlowmeterSample = (payload, message) => postJson("/stock-solutions/flowmeter/convert", payload, message);
 export const probeWiredConnection = (payload, message) => postJson("/stock-solutions/modbus/connection-probe", payload, message);
 export const previewModbusRead = (payload, message) => postJson("/stock-solutions/modbus/read-preview", payload, message);
 export const readWiredMonitor = (payload, message) => postJson("/stock-solutions/modbus/monitor", payload, message);

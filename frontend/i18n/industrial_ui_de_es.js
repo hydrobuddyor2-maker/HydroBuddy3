@@ -1,5 +1,10 @@
 export default {
   "de": {
+    "industrial.ui.Flowmeter calibration check": "Durchflussmesserkalibrierung prüfen",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "Nur berechnete Werte; keine Live-Sensormessung.",
+    "industrial.ui.Convert entered flowmeter reading": "Eingegebenen Durchflussmesswert umrechnen",
+    "industrial.ui.Cumulative pulse count (optional)": "Kumulative Impulszahl (optional)",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "Ungültiger Messwert oder Impulszahl",
     "industrial.ui.New equipment profile": "Neues Geräteprofil",
     "industrial.ui.Discard edits and reload selected profile": "Änderungen verwerfen und ausgewähltes Profil neu laden",
     "industrial.ui.Calibrated pump curve": "Kalibrierte Pumpenkennlinie",
@@ -403,6 +408,11 @@ export default {
     "industrial.ui.Source acid receipt": "Zugehöriger Säuredosisbeleg"
   },
   "es": {
+    "industrial.ui.Flowmeter calibration check": "Comprobar calibración del caudalímetro",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "Solo valores calculados; no es una lectura en vivo.",
+    "industrial.ui.Convert entered flowmeter reading": "Convertir lectura introducida del caudalímetro",
+    "industrial.ui.Cumulative pulse count (optional)": "Recuento acumulado de pulsos (opcional)",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "Lectura o recuento de pulsos no válido",
     "industrial.ui.New equipment profile": "Nuevo perfil de equipo",
     "industrial.ui.Discard edits and reload selected profile": "Descartar cambios y recargar perfil seleccionado",
     "industrial.ui.Calibrated pump curve": "Curva calibrada de la bomba",

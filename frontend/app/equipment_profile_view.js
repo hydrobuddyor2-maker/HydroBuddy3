@@ -2,6 +2,7 @@ import { industrialText, industrialError, diagnosticLabel, diagnosticWarning } f
 import { gatewayCheckpointBackend, hasAuthenticatedBinding, readGatewayEvidence, reviewGatewayCheckpoint } from "./ble_gateway.js";
 import { isLocalRuntime } from "../runtime/client.js";
 import { virtualWiredControls } from "./virtual_wired_view.js";
+import { flowmeterConversionControls } from "./flowmeter_conversion_view.js";
 import { parseAssayInput, numericDraft } from "./formatting.js";
 
 const key = "horticalc.equipment_profiles.v1";
@@ -693,10 +694,12 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
   let editGeneration = 0;
   let gateway;
   let virtualWired;
+  let flowmeterConversion;
   const invalidateEdit = () => {
     editGeneration += 1;
     gateway?.invalidate();
     virtualWired?.invalidate();
+    flowmeterConversion?.invalidate();
   };
   const onPending = (pending) => {
     panel.dataset.wiredPending = String(pending);
@@ -711,6 +714,7 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
     onProfileChange(bound.profile);
     refresh();
     virtualWired?.refresh();
+    flowmeterConversion?.refresh();
   } });
   editor.addEventListener("input", () => {
     invalidateEdit();
@@ -735,6 +739,7 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
     status.textContent = "";
     wired.refresh();
     virtualWired?.refresh();
+    flowmeterConversion?.refresh();
     clear();
   }
   select.addEventListener("change", loadSelectedProfile);
@@ -780,6 +785,7 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
       refresh();
       wired.refresh();
       virtualWired?.refresh();
+      flowmeterConversion?.refresh();
       status.textContent = t("stock.equipmentSaved");
       clear();
     } catch (error) {
@@ -823,14 +829,21 @@ export function equipmentProfileControls({ api, t, textElement, request, clear, 
   gateway = gatewayConnectionControls({ api, t, textElement, request, panel,
     getGeneration: () => editGeneration, onGatewayRead });
   virtualWired = virtualWiredControls({ api, t, textElement, request, panel, equipmentProfileCurrent });
+  flowmeterConversion = flowmeterConversionControls({ api, t, textElement, getItem: () => {
+    const profile = request.equipment_profile;
+    if (panel.dataset.profilePending === "true" || panel.dataset.wiredPending === "true"
+        || !profile || !equipmentProfileCurrent(profile)) return null;
+    return profiles().find(item => item.profile.profile_id === profile.profile_id) ?? null;
+  } });
   if (draft) wired.restoreDraft(draft.wired, draft.wiredPending);
   virtualWired.refresh(draft?.virtualWired);
+  flowmeterConversion.refresh(draft?.flowmeterConversion);
   panel.append(textElement("p", t("stock.equipmentProfileHint"), "hint"), select, newProfile, revertProfile, structured.section, editor, save, exportProfile, importProfile, status,
-    wired.section, virtualWired.section, gateway.section);
+    flowmeterConversion.section, wired.section, virtualWired.section, gateway.section);
   return { panel, captureDraft: () => ({
     open: panel.open, editor: editor.value, structured: structured.captureDraft(),
     profilePending: panel.dataset.profilePending === "true",
     wiredPending: panel.dataset.wiredPending === "true", wired: wired.captureDraft(),
-    virtualWired: virtualWired.captureDraft(),
+    virtualWired: virtualWired.captureDraft(), flowmeterConversion: flowmeterConversion.captureDraft(),
   }) };
 }

@@ -646,6 +646,24 @@ async function assertEquipmentProfileAndCapacity(page) {
   await page.locator("#stockEquipmentProfileStatus", { hasText: "validated and saved" }).waitFor();
   assert.equal(await page.locator("#stockEquipmentProfile").inputValue(), profile.profile_id);
   const initialProfile = JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue());
+  await page.locator("#stockFlowmeterConversion > summary").click();
+  await page.locator("#stockFlowmeterChannel").selectOption("main");
+  await page.locator("#stockFlowmeterRaw").fill("۱۲");
+  const conversion = page.waitForResponse(response => response.url().endsWith("/stock-solutions/flowmeter/convert"));
+  await page.locator("#stockFlowmeterConvert").click();
+  const converted = await conversion;
+  assert.equal(converted.status(), 200);
+  const calibrated = await converted.json();
+  assert.equal(calibrated.flow_m3_h, 5);
+  assert.equal(calibrated.live_measurement, false);
+  assert.equal(calibrated.counter_volume_m3, null);
+  await page.locator("#stockFlowmeterResult", { hasText: "5 m³/h" }).waitFor();
+  await page.locator("#stockFlowmeterRaw").fill("21");
+  const outside = page.waitForResponse(response => response.url().endsWith("/stock-solutions/flowmeter/convert"));
+  await page.locator("#stockFlowmeterConvert").click();
+  assert.equal((await outside).status(), 400);
+  await page.locator("#stockFlowmeterResult", { hasText: "outside the declared calibration range" }).waitFor();
+  await page.locator("#stockFlowmeterConversion > summary").click();
   assert.equal(await page.locator("#stockInjectionSharedMax").inputValue(), "30");
   for (const channel of ["A", "B"]) {
     assert.equal(await page.locator(`#stockInjection-${channel}-min_flow_l_per_h`).inputValue(), "5");

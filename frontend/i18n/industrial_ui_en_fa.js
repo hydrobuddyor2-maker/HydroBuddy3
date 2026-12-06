@@ -1,5 +1,10 @@
 export default {
   "en": {
+    "industrial.ui.Flowmeter calibration check": "Flowmeter calibration check",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "Calculated values only; not a live sensor reading.",
+    "industrial.ui.Convert entered flowmeter reading": "Convert entered flowmeter reading",
+    "industrial.ui.Cumulative pulse count (optional)": "Cumulative pulse count (optional)",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "Invalid flowmeter reading or pulse count",
     "industrial.ui.New equipment profile": "New equipment profile",
     "industrial.ui.Discard edits and reload selected profile": "Discard edits and reload selected profile",
     "industrial.ui.Calibrated pump curve": "Calibrated pump curve",
@@ -403,6 +408,11 @@ export default {
     "industrial.ui.Source acid receipt": "Source acid receipt"
   },
   "fa": {
+    "industrial.ui.Flowmeter calibration check": "بررسی کالیبراسیون دبی‌سنج",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "فقط مقادیر محاسباتی؛ نه قرائت زنده حسگر.",
+    "industrial.ui.Convert entered flowmeter reading": "تبدیل قرائت واردشده دبی‌سنج",
+    "industrial.ui.Cumulative pulse count (optional)": "تعداد پالس تجمعی (اختیاری)",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "قرائت دبی‌سنج یا تعداد پالس نامعتبر است",
     "industrial.ui.New equipment profile": "پروفایل جدید تجهیزات",
     "industrial.ui.Discard edits and reload selected profile": "لغو ویرایش و بازیابی پروفایل انتخاب‌شده",
     "industrial.ui.Calibrated pump curve": "منحنی کالیبره پمپ",

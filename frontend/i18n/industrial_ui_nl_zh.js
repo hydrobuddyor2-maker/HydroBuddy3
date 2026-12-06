@@ -1,5 +1,10 @@
 export default {
   "nl": {
+    "industrial.ui.Flowmeter calibration check": "Debietmeterkalibratie controleren",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "Alleen berekende waarden; geen live sensormeting.",
+    "industrial.ui.Convert entered flowmeter reading": "Ingevoerde debietmeterwaarde omrekenen",
+    "industrial.ui.Cumulative pulse count (optional)": "Cumulatieve pulstelling (optioneel)",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "Ongeldige meetwaarde of pulstelling",
     "industrial.ui.New equipment profile": "Nieuw apparatuurprofiel",
     "industrial.ui.Discard edits and reload selected profile": "Bewerkingen verwerpen en geselecteerd profiel herladen",
     "industrial.ui.Calibrated pump curve": "Gekalibreerde pompcurve",
@@ -403,6 +408,11 @@ export default {
     "industrial.ui.Source acid receipt": "Origineel zuurdoseringsbewijs"
   },
   "zh": {
+    "industrial.ui.Flowmeter calibration check": "检查流量计校准",
+    "industrial.ui.Calculated values only; not a live sensor reading.": "仅为计算值，并非实时传感器读数。",
+    "industrial.ui.Convert entered flowmeter reading": "转换输入的流量计读数",
+    "industrial.ui.Cumulative pulse count (optional)": "累计脉冲数（可选）",
+    "industrial.ui.Invalid flowmeter reading or pulse count": "流量计读数或脉冲数无效",
     "industrial.ui.New equipment profile": "新建设备配置",
     "industrial.ui.Discard edits and reload selected profile": "放弃编辑并重新加载选定配置",
     "industrial.ui.Calibrated pump curve": "校准泵曲线",
