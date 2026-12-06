@@ -11,6 +11,7 @@ export function receiptProbeControls({ report, profile, api, textElement, curren
   const label = t(simulation ? "industrial.sendSimulation" : "industrial.testReceipt");
   const button = textElement("button", label, "btn btn--outline");
   button.type = "button";
+  button.id = simulation ? "stockSendSimulationRequest" : "stockTestReceipt";
   const status = textElement("p", "");
   status.setAttribute("role", "status");
   button.addEventListener("click", async () => {

@@ -330,8 +330,11 @@ function equipmentFields(editor, t, textElement, draft = null) {
     }
     if (invalidLabel !== null) invalidNumbers.set(JSON.stringify(path), { path, label: invalidLabel });
     let target = candidate;
-    for (const name of path.slice(0, -1)) {
-      if (!target[name] || typeof target[name] !== "object" || Array.isArray(target[name])) target[name] = {};
+    for (const [index, name] of path.slice(0, -1).entries()) {
+      const arrayExpected = typeof path[index + 1] === "number";
+      if (!target[name] || typeof target[name] !== "object" || Array.isArray(target[name]) !== arrayExpected) {
+        target[name] = arrayExpected ? [] : {};
+      }
       target = target[name];
     }
     const last = path[path.length - 1];
@@ -468,6 +471,51 @@ function equipmentFields(editor, t, textElement, draft = null) {
       parent.append(label);
     }
   }
+  function renderPumpCurve(id) {
+    const group = document.createElement("details");
+    group.id = "stockEquipmentPumpCurve";
+    const root = ["pump_curves", id];
+    const curve = valueAt(root);
+    group.open = Boolean(curve);
+    group.append(textElement("summary", industrialText(t, "Calibrated pump curve")));
+    group.append(textElement("p", industrialText(t, "Enter measured calibration points only; no physical command is authorized."), "hint"));
+    field(group, "curve_unit", "Setpoint unit", [...root, "unit"], "text", ["Hz", "rpm", "percent", "mA"]);
+    field(group, "curve_pressure", "Curve pressure (bar)", [...root, "pressure_bar"], "number");
+    const points = Array.isArray(curve?.points) ? curve.points : [];
+    for (const [index] of points.entries()) {
+      const row = document.createElement("fieldset");
+      row.append(textElement("legend", industrialText(t, "Calibration point {n}", { n: index + 1 })));
+      field(row, "curve_flow_" + index, "Curve flow (L/h)", [...root, "points", index, "flow_l_per_h"], "number");
+      field(row, "curve_setpoint_" + index, "Measured setpoint", [...root, "points", index, "setpoint"], "number");
+      group.append(row);
+    }
+    const add = textElement("button", industrialText(t, "Add calibration point"), "btn btn--outline");
+    const remove = textElement("button", industrialText(t, "Remove last calibration point"), "btn btn--outline");
+    const clearCurve = textElement("button", industrialText(t, "Remove pump curve"), "btn btn--outline");
+    add.id = "stockEquipmentCurveAdd";
+    remove.id = "stockEquipmentCurveRemove";
+    clearCurve.id = "stockEquipmentCurveClear";
+    for (const button of [add, remove, clearCurve]) button.type = "button";
+    add.disabled = points.length >= 100;
+    remove.disabled = !points.length;
+    clearCurve.disabled = !curve;
+    add.addEventListener("click", () => {
+      const current = valueAt([...root, "points"]);
+      const rows = Array.isArray(current) ? current : [];
+      if (rows.length >= 100) return;
+      changeAt([...root, "points"], [...rows, {}]);
+      render();
+    });
+    remove.addEventListener("click", () => {
+      const current = valueAt([...root, "points"]);
+      if (!Array.isArray(current) || !current.length) return;
+      changeAt([...root, "points"], current.slice(0, -1));
+      render();
+    });
+    clearCurve.addEventListener("click", () => { changeAt(root, undefined); render(); });
+    group.append(add, remove, clearCurve);
+    fields.append(group);
+  }
   function render() {
     fields.replaceChildren();
     field(fields, "profile_id", "Profile ID", ["profile_id"]);
@@ -559,6 +607,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
         ["max_flow_l_per_h", "stock.injectionMax"], ["calibrated_pressure_bar", "stock.injectionCalibratedPressure"]]) {
         field(fields, name, t(label), ["pumps", id, name], "number");
       }
+      renderPumpCurve(id);
     }
     for (const [name, label, kind, choices] of meterFields) field(fields, name, label, ["flowmeters", id, name], kind, choices);
     if (["modbus_tcp", "modbus_rtu"].includes(candidate.transport)) {
@@ -608,6 +657,7 @@ function equipmentFields(editor, t, textElement, draft = null) {
 
 export function equipmentProfileControls({ api, t, textElement, request, clear, notifications, onGatewayRead, onProfileChange = () => {}, draft = null }) {
   const panel = document.createElement("details");
+  panel.id = "stockEquipmentProfilesPanel";
   panel.append(textElement("summary", t("stock.equipmentProfiles")));
   const select = document.createElement("select");
   select.id = "stockEquipmentProfile";

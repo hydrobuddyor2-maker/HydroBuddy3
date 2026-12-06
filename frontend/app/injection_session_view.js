@@ -512,6 +512,7 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
   }
   const reset = textElement("button", industrialText(t, "Clear entered observations"), "btn btn--outline");
   reset.type = "button";
+  reset.id = "stockObservationReset";
   reset.addEventListener("click", () => {
     for (const control of fields.values()) {
       if (control === enabled) continue;
@@ -569,6 +570,7 @@ export function createSessionPreviewView({ getEquipment = () => null, direct = f
   gatewayButton.disabled = true;
   const leaveGateway = textElement("button", t("industrial.returnEntered"), "btn btn--outline");
   leaveGateway.type = "button";
+  leaveGateway.id = "stockSessionLeaveGateway";
   leaveGateway.hidden = true;
   leaveGateway.addEventListener("click", () => {
     useGateway = false;
@@ -698,6 +700,7 @@ export function createSessionPreviewView({ getEquipment = () => null, direct = f
     data.style.overflowWrap = "anywhere";
     const copy = textElement("button", t("stock.sessionCopy"), "btn btn--outline");
     copy.type = "button";
+    copy.id = "stockSessionCopyReport";
     copy.addEventListener("click", async () => {
       if (!requestGate.isCurrent(version) || !isCurrent()) return;
       try { await notifications.copyText(JSON.stringify(report, null, 2)); }

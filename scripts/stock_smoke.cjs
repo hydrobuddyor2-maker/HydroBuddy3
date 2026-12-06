@@ -696,6 +696,23 @@ async function assertEquipmentProfileAndCapacity(page) {
   await page.locator("#stockEquipmentField-pump_motor_model").press("Tab");
   await page.locator("#stockEquipmentChannel").selectOption("A");
   assert.equal(await page.locator("#stockEquipmentField-pump_motor_serial_number").inputValue(), "000123");
+  await page.locator("#stockEquipmentPumpCurve > summary").click();
+  await page.locator("#stockEquipmentCurveAdd").click();
+  await page.locator("#stockEquipmentCurveAdd").click();
+  await page.locator("#stockEquipmentField-curve_unit").selectOption("Hz");
+  await page.locator("#stockEquipmentField-curve_pressure").fill("۲");
+  await page.locator("#stockEquipmentField-curve_flow_0").fill("۵");
+  await page.locator("#stockEquipmentField-curve_setpoint_0").fill("10");
+  await page.locator("#stockEquipmentField-curve_flow_1").fill("100");
+  await page.locator("#stockEquipmentField-curve_setpoint_1").fill("50");
+  await page.locator("#stockEquipmentCurveAdd").click();
+  await page.locator("#stockEquipmentCurveRemove").click();
+  assert.deepEqual(JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue()).pump_curves.A,
+    { points: [{ flow_l_per_h: 5, setpoint: 10 }, { flow_l_per_h: 100, setpoint: 50 }], unit: "Hz", pressure_bar: 2 });
+  await page.locator("#stockEquipmentChannel").selectOption("B");
+  assert.equal(await page.locator("#stockEquipmentField-curve_unit").inputValue(), "");
+  await page.locator("#stockEquipmentChannel").selectOption("A");
+  assert.equal(await page.locator("#stockEquipmentField-curve_setpoint_1").inputValue(), "50");
   await page.locator("#stockEquipmentField-name").fill("Greenhouse A edited");
   await page.locator("#stockEquipmentField-name").press("Tab");
   await page.locator("#stockEquipmentField-revision").fill("2");
@@ -715,6 +732,7 @@ async function assertEquipmentProfileAndCapacity(page) {
   await page.locator("#stockEquipmentProfile").selectOption(profile.profile_id);
   const reopened = JSON.parse(await page.locator("#stockEquipmentProfileJson").inputValue());
   assert.deepEqual(reopened.pump_nameplates, formProfile.pump_nameplates);
+  assert.deepEqual(reopened.pump_curves.A.points, [{ flow_l_per_h: 5, setpoint: 10 }, { flow_l_per_h: 100, setpoint: 50 }]);
   await page.locator("#stockEquipmentFields > summary").click();
   await page.locator("#stockInjectionBasis").selectOption("final");
   await page.locator("#stockInjectionFlow").fill("1000");

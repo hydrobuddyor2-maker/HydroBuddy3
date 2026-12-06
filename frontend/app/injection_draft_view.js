@@ -239,6 +239,7 @@ export function createInjectionDraftView({ api, t, notifications, injectionPanel
       output.replaceChildren(...lines.map((line) => textElement("p", line)));
       const copy = textElement("button", t("stock.injectionCopy"), "btn btn--outline");
       copy.type = "button";
+      copy.id = "stockInjectionCopyReport";
       copy.addEventListener("click", async () => {
         if (!stillCurrent()) return;
         try { await notifications.copyText(lines.join("\n")); }
