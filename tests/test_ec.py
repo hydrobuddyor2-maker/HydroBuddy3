@@ -173,9 +173,7 @@ def test_atc_requires_exact_18_degrees():
     result = compute_ec({"K+": 1}, temps_c=(17.99,))
     assert result["atc"] == {}
     exact = compute_ec({"K+": 1}, temps_c=(18.0,))
-    assert exact["atc"]["ec25_from_18_mS_per_cm"] == pytest.approx(
-        exact["ec_mS_per_cm"]["18.0"] / (1 - 7 * 0.019)
-    )
+    assert exact["atc"]["ec25_from_18_mS_per_cm"] == pytest.approx(exact["ec_mS_per_cm"]["18.0"] / (1 - 7 * 0.019))
 
 
 @pytest.mark.parametrize("alpha", [1 / 7, 0.2, -1e308])

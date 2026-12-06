@@ -187,6 +187,7 @@ def derive_complete_mix_evidence(streams, final_liters):
         for _, _, evidence in streams
     ):
         return {"status": "insufficient_evidence", "missing": ["stream_solvent_mass_or_inorganic_carbon"]}
+
     def finite_number(value):
         try:
             return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
