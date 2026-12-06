@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict
 from horticalc.climate_journal import JournalConflict, load_day, save_reading
 from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
+from horticalc.science_reference.climate_core.dynamics import ClimateScenario, VentilationPlan, simulate, vent_plan
 from horticalc.science_reference.climate_core.engineering import GreenhouseBalance, greenhouse_balance
 from horticalc.science_reference.climate_core.light_planning import LightPlan, calculate_light, light_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
@@ -141,3 +142,13 @@ def climate_engineering(payload: GreenhouseBalance) -> dict:
 @router.get("/climate/reference-bank")
 def climate_reference_bank() -> dict:
     return reference_bank()
+
+
+@router.post("/climate/ventilation-plan")
+def climate_ventilation_plan(payload: VentilationPlan) -> dict:
+    return vent_plan(payload)
+
+
+@router.post("/climate/scenario")
+def climate_scenario(payload: ClimateScenario) -> dict:
+    return simulate(payload)

@@ -1,5 +1,6 @@
 import { parseAssayInput } from "./formatting.js";
 import { mountLightPlanner } from "./climate_light_planner.js";
+import { mountClimateEngineering } from "./climate_engineering.js";
 
 const fields = [
   ["air_temp_c", "°C"], ["rh_percent", "%"], ["leaf_temp_c", "°C"],
@@ -321,6 +322,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     } catch (error) { q("climateStatus").textContent = error.message; }
   });
   mountLightPlanner({ api, i18n, exportReport });
+  mountClimateEngineering({ api, i18n, exportReport });
   q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
   for (const id of ["climateZone", "climateStation"]) q(id).addEventListener("input", () => {
     clearReport();
