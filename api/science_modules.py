@@ -6,6 +6,8 @@ from typing import Annotated, Any
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict
 
+from api.climate_cloud import router as cloud_router
+
 from horticalc.climate_journal import JournalConflict, load_day, save_reading
 from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
@@ -17,8 +19,6 @@ from horticalc.science_reference.climate_core.reference_bank import reference_ba
 from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
-
-from api.climate_cloud import router as cloud_router
 
 router = APIRouter()
 router.include_router(cloud_router)

@@ -1,5 +1,8 @@
 export default {
   "en": {
+    "science.modeOffline": "Offline calculations",
+    "science.modeOnline": "Online AI review",
+    "science.modeOnlineNotice": "Calculate locally first; only explicit consent and review sends findings online.",
     "science.cloudTitle": "Cloud AI review",
     "science.cloudBoth": "Compare both models",
     "science.cloudNemotron": "Nemotron 3 Ultra",
@@ -111,6 +114,9 @@ export default {
     "science.lightSpectrum_calibrated": "Measured calibration"
   },
   "fa": {
+    "science.modeOffline": "محاسبات آفلاین",
+    "science.modeOnline": "هوش مصنوعی آنلاین",
+    "science.modeOnlineNotice": "ابتدا محاسبه محلی؛ ارسال نتایج فقط با رضایت و اجرای بررسی آنلاین.",
     "science.cloudTitle": "بررسی هوش مصنوعی ابری",
     "science.cloudBoth": "مقایسه هر دو مدل",
     "science.cloudNemotron": "Nemotron 3 Ultra",
@@ -222,6 +228,9 @@ export default {
     "science.lightSpectrum_calibrated": "کالیبراسیون اندازه‌گیری‌شده"
   },
   "de": {
+    "science.modeOffline": "Offline-Berechnung",
+    "science.modeOnline": "Online-KI-Prüfung",
+    "science.modeOnlineNotice": "Zuerst lokal berechnen; Übertragung nur mit Einwilligung und Start.",
     "science.cloudTitle": "KI-Cloudprüfung",
     "science.cloudBoth": "Beide Modelle vergleichen",
     "science.cloudNemotron": "Nemotron 3 Ultra",
@@ -333,6 +342,9 @@ export default {
     "science.lightSpectrum_calibrated": "Gemessene Kalibrierung"
   },
   "es": {
+    "science.modeOffline": "Cálculos sin conexión",
+    "science.modeOnline": "Revisión IA en línea",
+    "science.modeOnlineNotice": "Primero cálculo local; envío solo con consentimiento y ejecución.",
     "science.cloudTitle": "Revisión IA en nube",
     "science.cloudBoth": "Comparar ambos modelos",
     "science.cloudNemotron": "Nemotron 3 Ultra",
@@ -444,6 +456,9 @@ export default {
     "science.lightSpectrum_calibrated": "Calibración medida"
   },
   "nl": {
+    "science.modeOffline": "Offlineberekening",
+    "science.modeOnline": "Online AI-beoordeling",
+    "science.modeOnlineNotice": "Eerst lokaal rekenen; verzenden alleen met toestemming en starten.",
     "science.cloudTitle": "Cloud-AI-beoordeling",
     "science.cloudBoth": "Beide modellen vergelijken",
     "science.cloudNemotron": "Nemotron 3 Ultra",
@@ -555,6 +570,9 @@ export default {
     "science.lightSpectrum_calibrated": "Gemeten kalibratie"
   },
   "zh": {
+    "science.modeOffline": "离线计算",
+    "science.modeOnline": "在线AI复核",
+    "science.modeOnlineNotice": "先本地计算；仅同意并运行复核后发送结果。",
     "science.cloudTitle": "云端AI复核",
     "science.cloudBoth": "比较两个模型",
     "science.cloudNemotron": "Nemotron 3 Ultra",

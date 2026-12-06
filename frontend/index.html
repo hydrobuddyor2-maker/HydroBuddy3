@@ -1132,7 +1132,11 @@
         <h2 id="climateTitle" data-i18n="contextTools.climate">Climate</h2>
         <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
       </header>
-      <p data-i18n="science.localNotice">Local calculation; no internet required.</p>
+      <div class="climate-actions" role="group" aria-label="Climate mode">
+        <button type="button" id="climateOfflineMode" aria-pressed="true" data-i18n="science.modeOffline">Offline calculations</button>
+        <button type="button" id="climateOnlineMode" aria-pressed="false" data-i18n="science.modeOnline">Online AI review</button>
+      </div>
+      <p id="climateModeNotice" data-i18n="science.localNotice">Local calculation; no internet required.</p>
       <fieldset class="climate-card">
         <legend data-i18n="science.readingContext">Greenhouse and time</legend>
         <div class="climate-grid">
@@ -1182,7 +1186,7 @@
         <summary data-i18n="science.dynTitle">Dynamic climate scenario</summary>
         <div id="climateDynamicForm"></div>
       </details>
-      <details id="climateCloudPlanner" class="climate-card">
+      <details id="climateCloudPlanner" class="climate-card" hidden>
         <summary data-i18n="science.cloudTitle">Cloud AI review</summary>
         <div id="climateCloudForm"></div>
       </details>

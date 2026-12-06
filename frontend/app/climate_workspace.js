@@ -81,6 +81,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   const inputs = new Map();
   let report;
   let cloud;
+  let onlineMode = false;
   let dayReport;
   let readingRevision = 0;
   let journalRevision = 0;
@@ -327,6 +328,21 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   mountLightPlanner({ api, i18n, exportReport });
   mountClimateEngineering({ api, i18n, exportReport });
   cloud = mountClimateCloud({ api, i18n, getReading: () => report?.reading });
+  function setMode(online) {
+    onlineMode = online;
+    q("climateOfflineMode").setAttribute("aria-pressed", String(!online));
+    q("climateOnlineMode").setAttribute("aria-pressed", String(online));
+    q("climateModeNotice").removeAttribute("data-i18n");
+    q("climateModeNotice").textContent = t(online ? "modeOnlineNotice" : "localNotice");
+    for (const id of ["climateLightPlanner","climateEngineeringPlanner","climateVentPlanner",
+      "climateDynamicPlanner","climateHistory"]) q(id).hidden = online;
+    q("climateCloudPlanner").hidden = !online;
+    q("climateCloudPlanner").open = online;
+    if (!online) cloud.invalidate();
+  }
+  q("climateOfflineMode").addEventListener("click", () => setMode(false));
+  q("climateOnlineMode").addEventListener("click", () => setMode(true));
+  setMode(false);
   q("openClimate").addEventListener("click", () => q("climateDialog").showModal());
   for (const id of ["climateZone", "climateStation"]) q(id).addEventListener("input", () => {
     clearReport();
@@ -341,6 +357,7 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
   q("climateHistoryExport").addEventListener("click", () => exportReport(dayReport, "agrinest-nutrilab-climate-day.json"));
   q("climateExport").addEventListener("click", () => exportReport(report, "agrinest-nutrilab-climate-report.json"));
   i18n.onLocaleChange(() => {
+    q("climateModeNotice").textContent = t(onlineMode ? "modeOnlineNotice" : "localNotice");
     refreshCropLabels();
     for (const [key, { title, unit }] of inputs) title.textContent = `${t(key)} (${unit})`;
     if (report) renderReading(report);
