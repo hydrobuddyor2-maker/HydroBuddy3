@@ -85,6 +85,7 @@ export async function downloadRaster(box,scene){
   return validateRaster({kind:"raster",box,source,scene:{id:scene.id,datetime:scene.datetime},retrieved:new Date().toISOString(),grid,bands,resolution_m:20,cloud_masked:true});
 }
 export function validateRaster(d){
+  if(!Array.isArray(d?.box)||d.box.length!==4)throw invalid();
   bounds(...d.box);
   if(d.kind!=="raster"||d.source!==sourceFor(d.scene?.id)||!Number.isFinite(Date.parse(d.scene.datetime))||
       !Number.isFinite(Date.parse(d.retrieved))||d.resolution_m!==20||d.cloud_masked!==true)throw invalid();
@@ -106,8 +107,14 @@ export function rasterIndex(d,index){
   for(let i=0;i<n;i++){
     if(!GOOD.has(scl[i])||av[i]===a.nodata||bv[i]===b.nodata)continue;
     const x=av[i]*a.scale+a.offset,y=bv[i]*b.scale+b.offset;
-    if(x<0||y<0||x+y<=0)continue;
-    const value=(x-y)/(x+y);pixels[i]=value;count++;sum+=value;min=Math.min(min,value);max=Math.max(max,value);
+    if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x+y<=0)continue;
+    const total=x+y;
+    // The same normalized difference without overflow when both finite inputs
+    // are unusually large. Non-finite reflectance is not valid pixel evidence.
+    const scale=Math.max(x,y);
+    const value=Number.isFinite(total)?(x-y)/total:(x/scale-y/scale)/(x/scale+y/scale);
+    if(!Number.isFinite(value))continue;
+    pixels[i]=value;count++;sum+=value;min=Math.min(min,value);max=Math.max(max,value);
   }
   return {pixels,count,mean:count?sum/count:null,min:count?min:null,max:count?max:null,valid_percent:100*count/n};
 }

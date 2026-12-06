@@ -57,4 +57,34 @@ test("Offline raster uses calibrated reflectance and excludes cloud/nodata",asyn
   const bands=Object.fromEntries(BAND_KEYS.map(k=>[k,{href:"https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/test/"+k+".tif",scale:k==="scl"?1:.0001,offset:k==="scl"?0:-.1,nodata:0,raw:pack(k==="scl"?[4,9,4]:k==="nir"?[5000,5000,0]:[2000,2000,2000])}]));
   const d={kind:"raster",box,source:"https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/"+id,scene:{id,datetime:"2025-01-01T00:00:00Z"},retrieved:"2025-01-02T00:00:00Z",grid:{epsg:32640,width:3,height:1,west:500000,north:3000000},bands,resolution_m:20,cloud_masked:true};
   assert.equal(validateRaster(d),d);const result=rasterIndex(d,"ndvi");assert.equal(result.count,1);assert.ok(Math.abs(result.mean-.6)<1e-10);assert.ok(Number.isNaN(result.pixels[1]));assert.ok(Number.isNaN(result.pixels[2]));assert.throws(()=>rasterIndex(d,"unknown"));
+  assert.throws(()=>validateRaster({...d,box:[...box,0]}),/invalidProvider/);
+
+  // The original implementation counted an overflowing reflectance as valid
+  // and returned NaN in the summary instead of reporting missing evidence.
+  const extreme=structuredClone(d);
+  extreme.bands.nir={...extreme.bands.nir,raw:pack([2,2,2]),scale:1e308,offset:0};
+  extreme.bands.red={...extreme.bands.red,raw:pack([1,1,1]),scale:8e307,offset:0};
+  let checked=rasterIndex(extreme,"ndvi");
+  assert.equal(checked.count,0);
+  assert.equal(checked.valid_percent,0);
+  assert.equal(checked.mean,null);
+  assert.ok(checked.pixels.every(Number.isNaN));
+  extreme.bands.nir.scale=8e307;
+  checked=rasterIndex(extreme,"ndvi");
+  assert.equal(checked.count,2);
+  assert.ok(Math.abs(checked.mean-1/3)<1e-12);
+  assert.ok(Number.isFinite(checked.min)&&Number.isFinite(checked.max));
+});
+
+
+test("stored satellite index report rejects values that cannot be rendered as finite numbers",async()=>{
+  const {validateData}=await import("../../frontend/app/land_layers.js");
+  const id="S2A_MSIL2A_20250101T000000";
+  const item={kind:"index",box,index:"ndvi",scene:{id,datetime:"2025-01-01T00:00:00Z",cloud_percent:0},
+    source:indexURL(id,"ndvi"),retrieved:"2025-01-02T00:00:00Z",cloud_masked:false,
+    values:{mean:0.5,min:0,max:1,count:10}};
+  assert.deepEqual(validateData(item),item);
+  for(const extra of [{std:null},{valid_pixels:"10"},{unknown:5},{std:Infinity}]){
+    assert.throws(()=>validateData({...item,values:{...item.values,...extra}}),/invalidProvider/);
+  }
 });

@@ -158,7 +158,7 @@ export function mountLandAssessment({ i18n }) {
   });
   q("landOfflineIndex").addEventListener("click",()=>{if(record?.data?.kind==="raster")try{render();status(t("offlineIndex"));}catch(error){fail(error);}});
   q("landMap").addEventListener("click",()=>online(box=>fetchSoilMap(box,q("landProperty").value,q("landDepth").value,q("landStatistic").value),"soilgrids"));
-  q("landSaveField").addEventListener("click",async()=>{try{record=makeRecord(field(),null);render();await persist(record);}catch(error){fail(error);}});
+  q("landSaveField").addEventListener("click",async()=>{try{const next=makeRecord(field(),null);revision++;record=next;render();await persist(record);}catch(error){fail(error);}});
   q("landRestore").addEventListener("click",()=>{
     const r=records.find(r=>r.id===q("landRecords").value);if(r){restore(r);return;}
     try{const old=localStorage.getItem(STORAGE_KEY);if(!old){status(t("empty"));return;}const d=validateData(JSON.parse(old));
@@ -176,7 +176,8 @@ export function mountLandAssessment({ i18n }) {
   });
   q("landImport").addEventListener("change",async()=>{
     const file=q("landImport").files[0];if(!file)return;
-    try{if(file.size>5000000)throw new Error("invalidProvider");const r=reportRecord(JSON.parse(await file.text()));const copy=makeRecord(r.field,r.data);restore(copy);await persist(copy);}catch(error){fail(error);}finally{q("landImport").value="";}
+    const version=++revision;
+    try{if(file.size>5000000)throw new Error("invalidProvider");const r=reportRecord(JSON.parse(await file.text()));if(version!==revision)return;const copy=makeRecord(r.field,r.data);restore(copy);await persist(copy);}catch(error){if(version===revision)fail(error);}finally{q("landImport").value="";}
   });
   q("landReset").addEventListener("click",()=>{
     clearMap();for(const id of [...coords,"landName","landCrop","landNotes","landLon","landLat"])q(id).value="";

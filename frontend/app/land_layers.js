@@ -117,7 +117,11 @@ export function validateData(item) {
       (scene.cloud_percent!==null && (!Number.isFinite(scene.cloud_percent)||scene.cloud_percent<0||scene.cloud_percent>100))) throw new Error("invalidProvider");
   } else if (item.kind==="index") {
     if (item.source!==indexURL(item.scene?.id,item.index) || !Number.isFinite(Date.parse(item.scene.datetime)) || item.cloud_masked!==false) throw new Error("invalidProvider");
-    cleanStats(item.values);
+    const values=cleanStats(item.values);
+    // Persisted records must contain only the finite, recognized statistics
+    // produced by fetchIndex; malformed extras cannot reach the renderer.
+    if(Object.keys(item.values).some(key=>!Object.prototype.hasOwnProperty.call(values,key)))throw new Error("invalidProvider");
+    return {...item,values};
   } else throw new Error("invalidProvider");
   return item;
 }
