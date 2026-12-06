@@ -1,6 +1,6 @@
 # AGENTS — current owner rules
 
-Read the [current master roadmap](AGRINEST-MASTER-ARCHITECTURE-FA.md), [current Work handoff](AGRINEST-NEXT-SESSION-PROMPT-FA.md) and [project library](docs/project/README.md) before changing anything. The current master and explicit owner instructions supersede archived plans. Historical evidence is not a new task list.
+Read the [single current master roadmap and audit](AGRINEST-MASTER-ARCHITECTURE-FA.md) before changing anything. Explicit owner instructions and current source supersede historical plans.
 
 ## Authority and change control
 
@@ -21,7 +21,7 @@ One product core: src/horticalc; API and UI are adapters, not competing scientif
 
 Plan → Edit → Verify. Source of truth: src/horticalc/, api/, frontend/, data/, recipes/, scripts/, tests/ and .github/. Use existing utilities and patterns; no additional dependencies, scientific algorithm changes, architecture redesign or features outside approved scope. Migrate persisted records explicitly when necessary; no silent compatibility shims. Use shared formatting, units, clipboard and translation services; keep user inputs and scientific identifiers unchanged by locale.
 
-Current user instructions and API/data contracts belong in README.md, CONTRIBUTING.md, RELEASE.md, SECURITY.md and docs/. Current roadmap and handoff are the only active development plans. Historical snapshots are retained in the HydroBuddy2 archive. Use the current project records for active work. Add actual change evidence to the project library: identifier, baseline, file/function/line, root cause, before/after command, counts, environment, exact SHA, result, known limits and rollback. Never erase history or imply a skipped job passed.
+Current user instructions and API/data contracts belong in README.md, CONTRIBUTING.md, RELEASE.md, SECURITY.md and docs/. The single master roadmap is the only active development plan. Do not accumulate separate handoffs, historical reports or copies inside the source. Keep current verified status in that roadmap and actual change evidence in commits and CI: baseline, affected file/function, root cause, commands, counts, exact SHA, result and limits. Never imply a skipped job passed.
 
 Run the canonical test entrypoint:
 ```bash

@@ -10,7 +10,7 @@
 
 **STOP if any rule cannot be followed. No completion claim without verified tests.**
 
-[Mandatory contributor instructions](AGENTS.md). [Current project roadmap](AGRINEST-MASTER-ARCHITECTURE-FA.md) · [Work handoff](AGRINEST-NEXT-SESSION-PROMPT-FA.md) · [Project records](docs/project/README.md).
+[Mandatory contributor instructions](AGENTS.md). [Single current master roadmap and audit](AGRINEST-MASTER-ARCHITECTURE-FA.md).
 
 Horticalc is a local, open-source fertilizer calculator for horticultural
 nutrient solutions. It turns fertilizer analyses, water data, batch volume,
