@@ -84,10 +84,14 @@ async function verifyTissue(page) {
   assert.match(await downloadText(page, "#tissueReportDownload"), /DRIS/);
   await page.locator("#tissueDiagnosisName").fill("Acceptance sample");
   await page.locator("#tissueDiagnosisSave").click();
+  await page.locator("#tissueNutritionEnabled").check();
   await page.locator("#tissueReset").click();
+  assert.equal(await page.locator("#tissueNutritionEnabled").isChecked(), false);
   assert.equal(await field.inputValue(), "");
   await page.locator("#tissueSavedDiagnosis").selectOption("0");
+  await page.locator("#tissueNutritionEnabled").check();
   await page.locator("#tissueDiagnosisLoad").click();
+  assert.equal(await page.locator("#tissueNutritionEnabled").isChecked(), false);
   await page.locator("#tissueReportDownload:not([disabled])").waitFor();
   assert.equal(await field.inputValue(), "2");
   assert.equal(await page.locator("#tissueSampleMatch").isChecked(), true);
