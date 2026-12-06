@@ -10,7 +10,7 @@ from horticalc.climate_journal import JournalConflict, load_day, save_reading
 from horticalc.paths import user_dir
 from horticalc.science_reference.climate_core.climate_monitor import analyze_climate_timeseries, climate_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
-from horticalc.science_reference.soil_interpreter import ELEMENTS, NAMES, PROPERTIES, diagnose_manual
+from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
 
@@ -40,11 +40,13 @@ def soil_schema() -> dict:
             "clay": ["hydrometer"],
             "SAR": ["saturated_paste_extract"],
         }
+        if key in METALS_BANK:
+            known.append(METALS_BANK[key]["method"])
         methods[key] = {
             "unit": PROPERTIES.get(key, "mg/kg_dry_soil"),
             "methods": ["unknown", *sorted(set(known + extras.get(key, [])))],
             "name_fa": NAMES.get(key, key),
-            "name_en": name_en(key),
+            "name_en": METALS_BANK[key]["name_en"] if key in METALS_BANK else name_en(key),
         }
     return {
         "measurements": methods,

@@ -105,7 +105,12 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     const body = table.createTBody();
     for (const row of lab.rows) {
       const tr = body.insertRow();
-      const bounds = row.bands.map(b => (b.upper === null ? "∞" : (b.inclusive ? "≤ " : "< ") + b.upper) + ": " + (fa ? b.label_fa : t("rating_" + b.status))).join(" | ");
+      const bounds = row.bands.map((b, index) => {
+        const previous = row.bands[index - 1];
+        const lower = previous ? (previous.inclusive ? "> " : "≥ ") + previous.upper : "";
+        const upper = b.upper === null ? "" : (b.inclusive ? "≤ " : "< ") + b.upper;
+        return [lower, upper].filter(Boolean).join(" / ") + ": " + (fa ? b.label_fa : t("rating_" + b.status));
+      }).join(" | ");
       const values = [fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key, row.value + " " + row.unit, methodLabel(row.method), bounds || "—", fa ? row.status_fa : t("rating_" + row.status)];
       for (const value of values) tr.insertCell().textContent = value;
       tr.dataset.rating = row.status;

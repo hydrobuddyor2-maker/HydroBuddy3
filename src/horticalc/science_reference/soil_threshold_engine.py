@@ -139,9 +139,11 @@ def operational_assessment(rows, results):
     return output
 
 # One report presentation from the existing numeric classifier. No case-name rules.
-def laboratory_report(rows, results, operational, metrics, findings, names, report):
+def laboratory_report(rows, results, operational, metrics, findings, names, report, metal_assessments):
     fa={"low":"کمبود","very_low":"خیلی کم","adequate":"مطلوب","high":"بیش‌بود","very_high":"خیلی زیاد","medium":"متوسط","unknown":"روش آزمایش مشخص نیست","acidic":"اسیدی","slightly_alkaline":"کمی قلیایی (مطلوب)","alkaline":"قلیایی","lime_low":"آهک کم","lime_medium":"آهک متوسط","lime_high":"آهکی","non_saline":"غیرشور","slight_salinity":"اندکی شور","moderate_salinity":"شور متوسط","strong_salinity":"شور شدید","extreme_salinity":"بسیار شور","possible_toxicity":"خطر سمیت","adequate_or_higher":"بالاتر از حد کمبود","borderline":"مرزی","measured":"ثبت شد"}
     en={"low":"Low","very_low":"Very low","adequate":"Adequate","high":"High","very_high":"Very high","medium":"Medium","unknown":"Method not specified","acidic":"Acidic","slightly_alkaline":"Slightly alkaline (target range)","alkaline":"Alkaline","lime_low":"Low lime","lime_medium":"Moderate lime","lime_high":"Calcareous","non_saline":"Non-saline","slight_salinity":"Slightly saline","moderate_salinity":"Moderately saline","strong_salinity":"Strongly saline","extreme_salinity":"Extremely saline","possible_toxicity":"Toxicity risk","adequate_or_higher":"At or above critical level","borderline":"Marginal","measured":"Recorded"}
+    fa.update({"metal_above":"بالاتر از حد آلودگی","metal_below":"در حد مجاز این شاخص"})
+    en.update({"metal_above":"Above contamination limit","metal_below":"Within this contamination limit"})
     low_advice={"OC":("کمپوست بالغ کم‌نمک و کود سبز برای افزایش ماده آلی؛ فسفر کمپوست کنترل شود.","Build organic matter with mature low-salt compost and cover crops; check compost P."),"N_total":("ذخیره نیتروژن کم است؛ کود نیتروژنی در چند نوبت متناسب با نیاز محصول مصرف شود.","Low nitrogen reserve; split nitrogen applications according to crop demand."),"P":("کود فسفاته متناسب با نیاز محصول در برنامه تغذیه لحاظ شود.","Plan phosphorus fertilization for crop demand."),"K":("تأمین پتاسیم متناسب با محصول و شوری؛ کوددهی تقسیط شود.","Supply potassium according to crop and salinity; split applications."),"Fe":("برای خاک قلیایی از فرم مناسب آهن مانند EDDHA در صورت نیاز گیاه استفاده شود.","For alkaline soil, use suitable iron such as EDDHA when crop demand requires it."),"Zn":("تأمین روی با فرم مناسب در برنامه تغذیه لحاظ شود.","Plan suitable zinc supply."),"Cu":("تأمین مس با دوز متناسب و کنترل تجمع انجام شود.","Supply copper in appropriate amounts and avoid accumulation."),"Mn":("تأمین منگنز و مدیریت pH منطقه ریشه انجام شود.","Address manganese supply and root-zone pH.")}
     nutrient_keys={"P","K","Fe","Zn","Cu","Mn","B","Mo","S","Ca","Mg","N","NO3_N","NH4_N"}
     output=[]
@@ -150,7 +152,7 @@ def laboratory_report(rows, results, operational, metrics, findings, names, repo
         relevant=[r for r in results if r["key"]==key]
         lab=[r for r in relevant if r["scope"]=="iran_lab_report"]
         chosen=next((r for r in lab if r["status"] is not None and r["applicability"]=="reference_applied"),None)
-        if not lab and key in op and op[key]["mode"]!="provisional_assumed_method":
+        if not chosen and row["method"]!="unknown" and key in op and op[key]["mode"]!="provisional_assumed_method":
             chosen=next((r for r in relevant if r["rule_id"]==op[key]["selected_rule"] and r["status"] is not None),None)
         status=chosen["status"] if chosen else "unknown" if lab or key in nutrient_keys or row["method"]=="unknown" else "measured"
         if status not in fa:status=op.get(key,{}).get("status","measured")
@@ -177,12 +179,14 @@ def laboratory_report(rows, results, operational, metrics, findings, names, repo
         risk=[r for r in relevant if r.get("status")=="possible_toxicity" and r.get("possible_toxicity_threshold") is not None]
         if risk:
             a=("خطر سمیت؛ مصرف تقویتی متوقف و حساسیت محصول بررسی شود.","Toxicity risk; stop supplemental application and check crop sensitivity.")
-        # Explicit total-metal limits are already evaluated by the independent contamination path.
-        metal=next((x for x in findings if x["code"] in {"metal_high_"+key,"metal_screen_"+key}),None)
+        metal=metal_assessments.get(key)
         if metal:
-            status="high" if metal["code"].startswith("metal_high_") else "adequate_or_higher"
-            if status=="high":a=("ارزیابی آلودگی و ایمنی محصول پیش از عرضه؛ بدون ارزیابی تخصصی آبشویی انجام نشود.","Assess contamination and food safety before marketing; do not leach without specialist evaluation.")
-            else:a=("از حد غربال آلودگی عبور نکرده است؛ سلامت محصول جداگانه ارزیابی شود.","Below the contamination screening limit; food safety is a separate assessment.")
+            status=metal["status"]
+            if metal["limit"] is not None:
+                bounds=[dict(interval=f"تا {metal['limit']:g}",status="metal_below",label_fa=fa["metal_below"],upper=metal["limit"],inclusive=True),dict(interval=f"بیشتر از {metal['limit']:g}",status="metal_above",label_fa=fa["metal_above"],upper=None,inclusive=False)]
+            if status=="metal_above":a=("ارزیابی آلودگی و ایمنی محصول پیش از عرضه؛ بدون ارزیابی تخصصی آبشویی انجام نشود.","Assess contamination and food safety before marketing; do not leach without specialist evaluation.")
+            elif status=="metal_below":a=("در حد عددی این شاخص؛ سلامت محصول جداگانه ارزیابی شود.","Within this contamination limit; food safety is a separate assessment.")
+            else:a=("pH، روش و گونه شیمیایی فلز را مشخص کنید.","Specify pH, analytical method and metal species.")
         output.append(dict(key=key,name_fa=names[key],value=row["value"],unit=row["unit"],method=row["method"],status=status,status_fa=fa.get(status,status),status_en=en.get(status,status),bands=bounds,action_fa=a[0],action_en=a[1],toxicity_risk=bool(risk),risk_limits=[r["possible_toxicity_threshold"] for r in risk],toxicity_confirmed=False,source=chosen["source"] if chosen else metal["source"] if metal else None))
     groups=[]
     for states,label in [({"low","very_low"},"کمبود"),({"adequate"},"مطلوب"),({"high","very_high"},"بیش‌بود یا مقدار زیاد")]:
@@ -193,6 +197,8 @@ def laboratory_report(rows, results, operational, metrics, findings, names, repo
         if item:groups.insert(0,f"{item['name_fa']} {item['value']:g} {item['unit']}؛ {item['status_fa']}")
     tex={"sand":"شنی","loamy_sand":"شنی لومی","sandy_loam":"لوم شنی","loam":"لومی","silt_loam":"لوم سیلتی","silt":"سیلتی","sandy_clay_loam":"لوم رسی شنی","clay_loam":"لوم رسی","silty_clay_loam":"لوم رسی سیلتی","sandy_clay":"رس شنی","silty_clay":"رس سیلتی","clay":"رسی"}.get(metrics.get("texture_usda"))
     if tex:groups.append("بافت خاک: "+tex)
+    metals_high=[x["name_fa"] for x in output if x["status"]=="metal_above"]
+    if metals_high:groups.insert(0,"آلودگی: "+"، ".join(metals_high))
     actions=list(dict.fromkeys(x["action_fa"] for x in output if x["status"] not in {"adequate","measured","unknown","non_saline","slightly_alkaline","lime_low"}))
     if metrics.get("texture_usda") in {"sand","loamy_sand","sandy_loam"}:actions.append("آبیاری و کوددهی در چند نوبت کوتاه‌تر برای کاهش آبشویی و حفظ رطوبت ریشه انجام شود.")
     if metrics.get("crop_ece_threshold_ds_m") is not None and rows.get("EC",{}).get("value",0)>metrics["crop_ece_threshold_ds_m"]:actions.insert(0,f"شوری از آستانه محصول ({metrics['crop_ece_threshold_ds_m']:g} dS/m) بیشتر است؛ مدیریت شوری اولویت دارد.")

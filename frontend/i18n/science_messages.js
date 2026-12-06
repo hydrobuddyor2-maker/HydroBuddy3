@@ -1,5 +1,7 @@
 export default {
   "en": {
+    "science.rating_metal_above": "Above contamination limit",
+    "science.rating_metal_below": "Within this contamination limit",
     "science.iranLab": "Iranian laboratory interpretation",
     "science.parameter": "Parameter",
     "science.labRange": "Limits",
@@ -100,6 +102,8 @@ export default {
     "science.sodicity": "Sodicity"
   },
   "fa": {
+    "science.rating_metal_above": "بالاتر از حد آلودگی",
+    "science.rating_metal_below": "در حد مجاز این شاخص",
     "science.iranLab": "تفسیر آزمایشگاهی ایران",
     "science.parameter": "پارامتر",
     "science.labRange": "حدود عددی",
@@ -200,6 +204,8 @@ export default {
     "science.sodicity": "سدیمی بودن"
   },
   "de": {
+    "science.rating_metal_above": "Über der Belastungsgrenze",
+    "science.rating_metal_below": "Innerhalb dieser Belastungsgrenze",
     "science.iranLab": "Iranische Laborbewertung",
     "science.parameter": "Parameter",
     "science.labRange": "Grenzen",
@@ -300,6 +306,8 @@ export default {
     "science.sodicity": "Sodizität"
   },
   "es": {
+    "science.rating_metal_above": "Por encima del límite de contaminación",
+    "science.rating_metal_below": "Dentro de este límite",
     "science.iranLab": "Interpretación de laboratorio iraní",
     "science.parameter": "Parámetro",
     "science.labRange": "Límites",
@@ -400,6 +408,8 @@ export default {
     "science.sodicity": "Sodicidad"
   },
   "nl": {
+    "science.rating_metal_above": "Boven verontreinigingsgrens",
+    "science.rating_metal_below": "Binnen deze verontreinigingsgrens",
     "science.iranLab": "Iraanse laboratoriuminterpretatie",
     "science.parameter": "Parameter",
     "science.labRange": "Grenzen",
@@ -500,6 +510,8 @@ export default {
     "science.sodicity": "Sodiciteit"
   },
   "zh": {
+    "science.rating_metal_above": "超过污染限值",
+    "science.rating_metal_below": "在该污染限值内",
     "science.iranLab": "伊朗实验室解读",
     "science.parameter": "参数",
     "science.labRange": "限值",

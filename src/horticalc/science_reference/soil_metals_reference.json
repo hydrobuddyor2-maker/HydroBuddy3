@@ -90,5 +90,153 @@
       "method": "validated_total_soil",
       "source": "https://ccme.ca/en/results/123%2C9%2C12%2C71%2C124%2C139%2C229%2C61%2C129/ch/4/print"
     }
+  },
+  "iran_agricultural": {
+    "source": "https://afa-co.ir/جدول-استاندارد-فلزات-سنگین-در-خاک/",
+    "source_context": "Reproduced agricultural-use columns of Iran DOE soil pollution limits (2020 notice), laboratory publication; secondary transcription, not legal certification.",
+    "ph_policy": "pH < 7 acidic; pH > 7 non-acidic; exactly 7 uses lower of both defined limits as conservative screening; missing pH not inferred. No cross-species chromium conversion.",
+    "unit": "mg/kg_dry_soil",
+    "rules": {
+      "Sb_total": {
+        "name_fa": "آنتیموان کل",
+        "name_en": "Total antimony",
+        "method": "validated_total_soil",
+        "acidic": 10,
+        "nonacidic": 10
+      },
+      "As_total": {
+        "name_fa": "آرسنیک کل",
+        "name_en": "Total arsenic",
+        "method": "validated_total_soil",
+        "acidic": 18,
+        "nonacidic": 40
+      },
+      "Ba_total": {
+        "name_fa": "باریم کل",
+        "name_en": "Total barium",
+        "method": "validated_total_soil",
+        "acidic": 300,
+        "nonacidic": 600
+      },
+      "Be_total": {
+        "name_fa": "بریلیم کل",
+        "name_en": "Total beryllium",
+        "method": "validated_total_soil",
+        "acidic": 5,
+        "nonacidic": 5
+      },
+      "Cd_total": {
+        "name_fa": "کادمیوم کل",
+        "name_en": "Total cadmium",
+        "method": "validated_total_soil",
+        "acidic": 1,
+        "nonacidic": 5
+      },
+      "Cr_total": {
+        "name_fa": "کروم کل",
+        "name_en": "Total chromium",
+        "method": "validated_total_soil",
+        "acidic": 110,
+        "nonacidic": null
+      },
+      "Co_total": {
+        "name_fa": "کبالت کل",
+        "name_en": "Total cobalt",
+        "method": "validated_total_soil",
+        "acidic": 40,
+        "nonacidic": 50
+      },
+      "Cu_total": {
+        "name_fa": "مس کل",
+        "name_en": "Total copper",
+        "method": "validated_total_soil",
+        "acidic": 100,
+        "nonacidic": 200
+      },
+      "Hg_total": {
+        "name_fa": "جیوه کل",
+        "name_en": "Total mercury",
+        "method": "validated_total_soil",
+        "acidic": 5,
+        "nonacidic": 7
+      },
+      "Pb_total": {
+        "name_fa": "سرب کل",
+        "name_en": "Total lead",
+        "method": "validated_total_soil",
+        "acidic": 50,
+        "nonacidic": 75
+      },
+      "Mo_total": {
+        "name_fa": "مولیبدن کل",
+        "name_en": "Total molybdenum",
+        "method": "validated_total_soil",
+        "acidic": 10,
+        "nonacidic": 40
+      },
+      "Ni_total": {
+        "name_fa": "نیکل کل",
+        "name_en": "Total nickel",
+        "method": "validated_total_soil",
+        "acidic": 50,
+        "nonacidic": 110
+      },
+      "Se_total": {
+        "name_fa": "سلنیوم کل",
+        "name_en": "Total selenium",
+        "method": "validated_total_soil",
+        "acidic": 4,
+        "nonacidic": 4
+      },
+      "Ag_total": {
+        "name_fa": "نقره کل",
+        "name_en": "Total silver",
+        "method": "validated_total_soil",
+        "acidic": 4,
+        "nonacidic": 10
+      },
+      "Tl_total": {
+        "name_fa": "تالیوم کل",
+        "name_en": "Total thallium",
+        "method": "validated_total_soil",
+        "acidic": 5,
+        "nonacidic": 5
+      },
+      "Sn_total": {
+        "name_fa": "قلع کل",
+        "name_en": "Total tin",
+        "method": "validated_total_soil",
+        "acidic": 50,
+        "nonacidic": 50
+      },
+      "V_total": {
+        "name_fa": "وانادیوم کل",
+        "name_en": "Total vanadium",
+        "method": "validated_total_soil",
+        "acidic": 100,
+        "nonacidic": 200
+      },
+      "Zn_total": {
+        "name_fa": "روی کل",
+        "name_en": "Total zinc",
+        "method": "validated_total_soil",
+        "acidic": 200,
+        "nonacidic": 500
+      },
+      "Cr_VI": {
+        "name_fa": "کروم شش‌ظرفیتی",
+        "name_en": "Hexavalent chromium",
+        "method": "validated_cr_vi",
+        "acidic": null,
+        "nonacidic": 2
+      },
+      "Cr_III": {
+        "name_fa": "کروم سه‌ظرفیتی",
+        "name_en": "Trivalent chromium",
+        "method": "validated_cr_iii",
+        "acidic": null,
+        "nonacidic": 110
+      }
+    }
   }
 }

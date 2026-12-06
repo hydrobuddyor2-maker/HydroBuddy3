@@ -92,7 +92,20 @@ PROPERTIES.update({"SP":"%","gypsum":"%","CEC":"cmolc/kg","ESP":"%","Na_exchange
 NAMES.update({"SP":"درصد اشباع","gypsum":"گچ","CEC":"ظرفیت تبادل کاتیونی (CEC)","ESP":"درصد سدیم تبادلی (ESP)","Na_exchangeable":"سدیم تبادلی","SAR":"نسبت جذب سدیم (SAR)","Ca_extract":"کلسیم محلول","Mg_extract":"منیزیم محلول","Na_extract":"سدیم محلول","K_extract":"پتاسیم محلول","Cl_extract":"کلراید محلول","CO3_extract":"کربنات محلول","HCO3_extract":"بی‌کربنات محلول","SO4_extract":"سولفات محلول","NO3_extract":"نیترات محلول","Mn_extract":"منگنز محلول","RSC":"کربنات سدیم باقیمانده (RSC)","hardness":"سختی کل عصاره"})
 PROPERTIES.update({k+"_exchangeable":"cmolc/kg" for k in ("Ca","Mg","K")})
 NAMES.update({"Ca_exchangeable":"کلسیم تبادلی","Mg_exchangeable":"منیزیم تبادلی","K_exchangeable":"پتاسیم تبادلی"})
-METALS_BANK = json.loads(Path(__file__).with_name("soil_metals_reference.json").read_text(encoding="utf-8"))["rules"]
+METALS_DATA = json.loads(Path(__file__).with_name("soil_metals_reference.json").read_text(encoding="utf-8"))
+IRAN_METALS = METALS_DATA["iran_agricultural"]
+METALS_BANK = {**IRAN_METALS["rules"], **METALS_DATA["rules"]}
+
+def metal_reference(key, rows, profile):
+    if profile != "iran_lab_general":
+        rule = METALS_DATA["rules"].get(key)
+        return (rule["limit_mg_kg_dry_soil"],rule["source"],"غربالگری آلودگی خاک کشاورزی") if rule else (None,IRAN_METALS["source"],"حد ثبت نشده")
+    rule = IRAN_METALS["rules"].get(key)
+    ph = rows.get("pH",{})
+    if not rule or ph.get("method")!="saturated_paste_extract":return None,IRAN_METALS["source"],"pH و روش عصاره اشباع لازم است"
+    v = ph["value"]
+    limit = rule["acidic"] if v<7 else rule["nonacidic"] if v>7 else min(rule["acidic"],rule["nonacidic"]) if rule["acidic"] is not None and rule["nonacidic"] is not None else None
+    return limit,IRAN_METALS["source"],"حد آلودگی خاک کشاورزی ایران"
 PROPERTIES.update({k:"mg/kg_dry_soil" for k in METALS_BANK})
 NAMES.update({k:v["name_fa"] for k,v in METALS_BANK.items()})
 SODICITY_SOURCE = "https://extension.oregonstate.edu/catalog/pnw-601-managing-salt-affected-soils-crop-production"
@@ -319,11 +332,11 @@ def farmer_measurement_table(rows, profile, metrics, findings, plan, review):
             source=SODICITY_SOURCE
         elif key in METALS_BANK:
             m=METALS_BANK[key]
-            if row["method"]==m["method"]:
-                reference=f"حد غربالگری کانادا {m['limit_mg_kg_dry_soil']:g}"
-                status="بالاتر از حد غربالگری" if v>m["limit_mg_kg_dry_soil"] else "عبور نکرده از حد غربالگری"
-                source=m["source"]
-            else: status="روش اندازه‌گیری معتبر لازم است"
+            limit,source,description=metal_reference(key,rows,profile)
+            if row["method"]==m["method"] and limit is not None:
+                reference=f"{description}: {limit:g}"
+                status="بالاتر از حد آلودگی" if v>limit else "در حد مجاز این شاخص"
+            else: status="روش یا حد متناسب با نمونه مشخص نیست"
         lab=LAB_LABELS.get(row.get("lab_status"))
         if lab and reference is None: status="گزارش آزمایشگاه: "+lab+"؛ تفسیر مستقل مشروط"
         mapping={"EC":"salt_management","SAR":"sodium_management","Mn":"manganese_method","sand":"loam_management","silt":"loam_management","clay":"loam_management"}
@@ -550,21 +563,23 @@ def diagnose_manual(report):
     if ec and ec["method"] == "saturated_paste_extract_25c" and ec["value"] >= 8:
         next_steps.append("ابتدا عدد شوری را با آزمایشگاه و نمونه‌برداری دوباره از عمق مشخص منطقه ریشه تأیید کنید. پیش از برنامه آبشویی، آب، زهکشی و خطر سدیمی بودن را بررسی کنید.")
     next_steps.append("قبل از تعدیل عددی محلول، روش استخراج، عمق، محصول و مرحله رشد، کالیبراسیون محلی و آب آبیاری را مشخص کنید. mg/kg خاک از mg/L محلول کسر نمی‌شود.")
+    metal_assessments={}
     for key, rule in METALS_BANK.items():
-        row = rows.get(key)
-        if row is None:
+        row=rows.get(key)
+        if row is None:continue
+        name,value=rule["name_fa"],row["value"]
+        limit,source,description=metal_reference(key,rows,profile)
+        if row["method"]!=rule["method"] or limit is None:
+            add(3,"metal_unverified_"+key,f"{name}: {value:g} mg/kg؛ روش یا حد متناسب با نمونه مشخص نیست.",source)
+            metal_assessments[key]={"limit":None,"status":"unknown","source":source}
             continue
-        name, value = rule["name_fa"], row["value"]
-        if row["method"] != rule["method"]:
-            add(3,"metal_unverified_"+key,f"{name}: {value:g} mg/kg؛ روش اندازه‌گیری کل یا گونه شیمیایی تأیید نشده، مقایسه عددی معتبر نیست.",rule["source"])
-            continue
-        limit = rule["limit_mg_kg_dry_soil"]
-        lead_note = " برای سرب ۶۱ حد غربالگری محافظه‌کارانه چندمسیره و ۷۰ حد موقت مسیر فقط خاک است." if key == "Pb_total" else ""
-        if value > limit:
-            add(1,"metal_high_"+key,f"{name}: {value:g} mg/kg؛ بالاتر از حد غربالگری خاک کشاورزی کانادا ({limit:g})."+lead_note+" نمونه را در آزمایشگاه معتبر تأیید کنید؛ منبع آلودگی، آب، کود و کمپوست را بررسی کنید و پیش از عرضه محصول خوراکی، آزمایش بافت خوراکی و نظر مرجع محلی را بگیرید. بدون ارزیابی تخصصی آبشویی یا تغییر pH انجام نشود.",rule["source"])
-            next_steps.append(f"برای {name} ارزیابی آلودگی و ایمنی محصول توسط متخصص انجام شود.")
+        exceeded=value>limit
+        metal_assessments[key]={"limit":limit,"status":"metal_above" if exceeded else "metal_below","source":source}
+        if exceeded:
+            add(1,"metal_high_"+key,f"{name}: {value:g} mg/kg؛ بالاتر از {description} ({limit:g}). ارزیابی آلودگی و ایمنی محصول پیش از عرضه؛ بدون ارزیابی تخصصی آبشویی انجام نشود.",source)
+            next_steps.append(f"برای {name} ارزیابی آلودگی و ایمنی محصول انجام شود.")
         else:
-            add(4,"metal_screen_"+key,f"{name}: {value:g} mg/kg؛ از حد غربالگری خاک کشاورزی کانادا ({limit:g}) عبور نکرده است."+lead_note+" این نتیجه تأیید سلامت محصول، نبود سمیت یا انطباق قانونی ایران نیست.",rule["source"])
+            add(4,"metal_screen_"+key,f"{name}: {value:g} mg/kg؛ در حد عددی این شاخص ({limit:g}).",source)
     metrics = extract_diagnostics(rows, report.get("crop"), add)
     findings.sort(key=lambda row:row["priority"])
     action_plan = farmer_action_plan(rows, metrics, findings, report.get("crop"))
@@ -574,8 +589,8 @@ def diagnose_manual(report):
     operational = operational_assessment(rows,threshold_results)
     expert_sections = expert_report(rows,metrics,measurement_table,findings,action_plan,report,threshold_results,operational)
     professional = consultation(rows,measurement_table,operational,threshold_results,metrics,report,action_plan,expert_sections)
-    lab_report = laboratory_report(rows,threshold_results,operational,metrics,findings,NAMES,report)
-    return {"laboratory_report":lab_report,"professional_report":professional,"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
+    lab_report = laboratory_report(rows,threshold_results,operational,metrics,findings,NAMES,report,metal_assessments)
+    return {"laboratory_report":lab_report,"metal_assessments":metal_assessments,"professional_report":professional,"findings":findings,"derived_metrics":metrics,"sample_metadata":metadata,"sample_depth_cm":depth,"crop":report.get("crop"),"stage":report.get("stage"),"profile":profile,"measurements":rows,"nutrient_review":nutrient_review,"next_steps_fa":next_steps,"farmer_action_plan":action_plan,"farmer_measurement_table":measurement_table,"expert_sections":expert_sections,"threshold_results":threshold_results,"operational_assessment":operational,"sodium_report":sodium,
             "manual_transfer_only":True,"hydrobuddy_modified":False,
             "field_use_approved":False,"numeric_fertilizer_recommendation":None,
             "summary_fa": findings[0]["message_fa"] if findings else "اطلاعات کافی برای نتیجه وجود ندارد."}
