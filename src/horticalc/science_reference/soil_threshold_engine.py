@@ -116,7 +116,7 @@ def operational_assessment(rows, results):
         # A critical-level-only source cannot rule out excess. Prefer an explicit
         # upper-range classification when no locally applicable source supplies one.
         upper=[r for r in compatible if groups[r["status"]]=="high"]
-        pool=applied if applied else upper if upper else compatible
+        pool=applied if applied else regional if regional else upper if upper else compatible
         ranked=sorted(pool,key=lambda r:(0 if r in applied else 1 if r["rule_id"].startswith("ucd_") and r.get("interpretation_kind")=="response_probability" else 2 if r in regional else 3,0 if r["rule_id"].startswith("iran_") else 1))
         chosen=ranked[0] if ranked else None
         mode="matched_reference" if chosen and chosen in applied else "method_matched_screen" if chosen else "unavailable"

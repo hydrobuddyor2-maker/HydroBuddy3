@@ -128,3 +128,16 @@ def test_climate_journal_keeps_days_zones_and_stations_separate(api_client, isol
     assert len(entries) == 1 and entries[0]["reading"] == reading
     assert entries[0]["physics"]["leaf_vpd_kpa"] == pytest.approx(1.2255487636)
     assert api_client.get(path, params={**query, "day": "2026-12-05"}).json()["entries"] == []
+
+
+@pytest.mark.parametrize("value,expected", [(6, "below_risk_screen"), (6.01, "possible_toxicity")])
+def test_hot_water_boron_risk_not_confirmed_toxicity(api_client, value, expected):
+    response = api_client.post(
+        "/soil-test/diagnose", json={"data": {"measurements": {"B": measurement(value, "hot_water")}}}
+    )
+    assert response.status_code == 200, response.text
+    result = response.json()
+    row = next(item for item in result["threshold_results"] if item["rule_id"] == "nmsu_risk_B")
+    assert row["status"] == expected
+    assert row["toxicity_confirmed"] is False
+    assert result["numeric_fertilizer_recommendation"] is None
