@@ -4,6 +4,15 @@ import { equipmentProfileCurrent, readEquipmentProfiles } from "./equipment_prof
 import { isLocalRuntime } from "../runtime/client.js";
 import { createGatewayMonitorReader, gatewayCheckpointBackend, hasAuthenticatedBinding, reviewGatewayCheckpoint } from "./ble_gateway.js";
 
+// Missing, malformed or future-dated evidence must not become a fresh sample.
+export function monitorResponseAge(observedAge, elapsed, maximumAge) {
+  if (!Number.isFinite(observedAge) || observedAge < 0
+      || !Number.isFinite(elapsed) || elapsed < 0
+      || !Number.isFinite(maximumAge) || maximumAge <= 0) return null;
+  const age = observedAge + elapsed;
+  return Number.isFinite(age) && age < maximumAge ? age : null;
+}
+
 // Read-only monitoring. Values, units, freshness and continuity come from HortiCalc.
 export function createSensorMonitorView({ api, textElement, t, getLocale }) {
   const panel = document.createElement("details");
@@ -158,8 +167,8 @@ export function createSensorMonitorView({ api, textElement, t, getLocale }) {
           || result.hardware_command !== false || result.history_persisted !== !diagnostic || result.authorization !== "not_authorized") {
         throw new Error(t("monitor.invalidContext"));
       }
-      const responseAge = result.max_observation_age_s + Math.max(0, globalThis.performance.now() / 1000 - started);
-      if (!Number.isFinite(responseAge) || responseAge >= maxAge) throw new Error(t("monitor.expiredDisplay"));
+      const responseAge = monitorResponseAge(result.max_observation_age_s, globalThis.performance.now() / 1000 - started, maxAge);
+      if (responseAge === null) throw new Error(t("monitor.expiredDisplay"));
       if (diagnostic) halt(t("monitor.signedFault"));
       render(result);
       if (!diagnostic) {
