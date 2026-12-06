@@ -43,10 +43,10 @@ function renderTissueContext() {
 }
 
 function setTissueContext(context) {
-  const previous = wueDraft();
+  const previous = tissueContext;
   tissueContext = context ? JSON.parse(JSON.stringify(context)) : null;
   renderTissueContext();
-  if (previous || wueDraft()) onWueChange();
+  if (previous || tissueContext) onWueChange();
 }
 
 let soilContext = null;
@@ -78,8 +78,15 @@ function renderSoilContext() {
   }
 }
 function setSoilContext(context) {
+  const previous = soilContext;
   soilContext = context ? JSON.parse(JSON.stringify(context)) : null;
   renderSoilContext();
+  if (previous || soilContext) onWueChange();
+}
+function labPayload() {
+  const soil = soilContext?.input;
+  const tissue = tissueContext?.mode === "diagnosis" ? tissueContext.input : null;
+  return soil || tissue ? { lab_context: { ...(soil ? { soil } : {}), ...(tissue ? { tissue } : {}) } } : {};
 }
 function reportText() {
   renderTissueContext();
@@ -92,6 +99,7 @@ function reportText() {
 return {
   render() { renderTissueContext(); renderSoilContext(); },
   reportText,
+  labPayload,
   wueDraft,
   renderTargetScale(value, down, up, factor) {
     const draft = Boolean(wueDraft());

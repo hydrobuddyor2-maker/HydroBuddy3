@@ -7,7 +7,7 @@ const commercial = ["N_NO3", "N_NH4", "P", "K", "Mg", "Ca", "S", "Fe", "Mn", "Zn
 const storageKey = "horticalc.tissue.profiles.v1";
 const diagnosisStorageKey = "horticalc.tissue.diagnoses.v1";
 
-// Session-only opt-in: diagnosis is advisory; WUE supplies temporary, unapproved solver targets.
+// Session-only opt-in: diagnosis supplies optimizer priorities; WUE supplies temporary, unapproved targets.
 export function tissueNutritionContext(enabled, mode, result, input) {
   if (!enabled || !result || !input || !["tissue", "diagnosis"].includes(mode)) return null;
   if (mode === "tissue" && result.method !== "hydrobuddy-tissue-wue-dry-mass") return null;

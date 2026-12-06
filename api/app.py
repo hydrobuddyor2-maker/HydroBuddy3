@@ -103,6 +103,7 @@ from horticalc.paths import (
     shipped_water_profiles_dir,
     user_solver_history_path,
 )
+from horticalc.lab_nutrition import LabNutritionContext, apply_lab_priorities, mark_lab_draft, restrict_lab_proposal
 from horticalc.plant_tissue import TissueRequest, calculate_tissue
 from horticalc.recommendation import recommend_fertilizers, review_solved_delivery
 from horticalc.solution_chemistry import validate_solution_chemistry_schema
@@ -410,6 +411,7 @@ class CalculationResponse(BaseModel):
 
 class SolveRequest(BaseModel):
     tissue_wue: TissueRequest | None = None
+    lab_context: LabNutritionContext | None = None
     stock_settings: StockSettings | None = None
     ph_adjuster_names: List[str] = Field(default_factory=list, max_length=MAX_COLLECTION_ITEMS)
     inventory_uncertainty: Dict[str, Any] | None = Field(default=None, max_length=4)
@@ -1704,6 +1706,12 @@ def _solve_inputs(payload: SolveRequest) -> tuple[dict, dict | None]:
         "solver_config": _validated_solver_config(payload.solver_config),
     }
 
+    if payload.lab_context is not None and (payload.lab_context.soil is not None or payload.lab_context.tissue is not None):
+        try:
+            recipe["_lab_priority_review"] = apply_lab_priorities(recipe, payload.lab_context)
+        except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
     return _resolve_active_catalogue_references(recipe), water_profile_data
 
 
@@ -1743,9 +1751,12 @@ def _restrict_tissue_wue_proposal(proposal: dict[str, Any], source: TissueReques
 def fertilizer_screen(payload: SolveRequest) -> dict:
     recipe, water_profile_data = _solve_inputs(payload)
     try:
-        return screen_fertilizer_selection(
+        screen = screen_fertilizer_selection(
             recipe, ferts=FERTILIZERS, mm=MOLAR_MASSES, water_profile_data=water_profile_data
         )
+        if "_lab_priority_review" in recipe:
+            screen["lab_priority_review"] = recipe["_lab_priority_review"]
+        return screen
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -1768,6 +1779,8 @@ def recommend(payload: RecommendationRequest) -> dict:
         )
         if payload.tissue_wue is not None:
             _restrict_tissue_wue_proposal(proposal, payload.tissue_wue)
+        if "_lab_priority_review" in recipe:
+            restrict_lab_proposal(proposal, recipe["_lab_priority_review"])
         return proposal
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -1784,7 +1797,9 @@ def solve(payload: SolveRequest) -> SolveResponse:
             ferts=FERTILIZERS,
             mm=MOLAR_MASSES,
             water_profile_data=water_profile_data,
-            evaluate_remedies=payload.evaluate_remedies and payload.tissue_wue is None,
+            evaluate_remedies=payload.evaluate_remedies
+            and payload.tissue_wue is None
+            and "_lab_priority_review" not in recipe,
         )
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
@@ -1792,6 +1807,9 @@ def solve(payload: SolveRequest) -> SolveResponse:
     result_data = result.to_dict()
     if payload.tissue_wue is not None:
         _mark_tissue_wue_draft(result_data, payload.tissue_wue)
+    if "_lab_priority_review" in recipe:
+        mark_lab_draft(result_data, recipe["_lab_priority_review"])
+    if payload.tissue_wue is not None or "_lab_priority_review" in recipe:
         # No delivery plan or ordinary restorable/acceptable solver history for a scientific draft.
         return SolveResponse(**result_data)
 

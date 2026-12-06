@@ -166,6 +166,15 @@ async function copyNutritionReport(page) {
   return page.evaluate(() => globalThis.navigator.clipboard.readText());
 }
 
+async function solveLinkedReport(page) {
+  const pending = page.waitForResponse(response => new URL(response.url()).pathname === "/solve" && response.request().method() === "POST");
+  await page.locator("#solveBtn").click();
+  const response = await pending;
+  assert.equal(response.status(), 200, await response.text());
+  await page.locator("#copySolverResults:not([disabled])").waitFor();
+  return response;
+}
+
 async function verifyCombinedNutritionReport(page) {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.locator("#openSoilTest").click();
@@ -194,13 +203,17 @@ async function verifyCombinedNutritionReport(page) {
   await page.locator("#solverAutoApply").uncheck();
   await page.locator("#solverAutoRecommend").uncheck();
   await page.locator('[data-target-key="K"]').fill("50");
+  await page.locator('[data-target-key="N_total"]').fill("100");
+  await page.locator('[data-target-key="P"]').fill("20");
   await page.locator("#solverAllowedClear").click();
   await page.locator('#solverAllowedFertilizers input[value="KNO₃"]').check();
-  const pending = page.waitForResponse(response => new URL(response.url()).pathname === "/solve" && response.request().method() === "POST");
-  await page.locator("#solveBtn").click();
-  const response = await pending;
-  assert.equal(response.status(), 200, await response.text());
-  await page.locator("#copySolverResults:not([disabled])").waitFor();
+  const response = await solveLinkedReport(page);
+  assert.ok(response.request().postDataJSON().lab_context.soil);
+  assert.ok(response.request().postDataJSON().lab_context.tissue);
+  const review = (await response.json()).nutrient_diagnostics.lab_priority_review;
+  assert.equal(review.soil_linked, true);
+  assert.equal(review.tissue_linked, true);
+  assert.equal(review.field_use_approved, false);
   let report = await copyNutritionReport(page);
   assert.match(report, /5 mg\/kg_dry_soil/);
   assert.match(report, /pepper_veg/);
@@ -208,6 +221,9 @@ async function verifyCombinedNutritionReport(page) {
   await page.locator("#soilNutritionEnabled").uncheck();
   assert.equal(await page.locator("#soilReportDownload").isEnabled(), true);
   await page.locator("[data-shell-view='solver']").click();
+  const tissueOnly = await solveLinkedReport(page);
+  assert.equal(tissueOnly.request().postDataJSON().lab_context.soil, undefined);
+  assert.equal((await tissueOnly.json()).nutrient_diagnostics.lab_priority_review.tissue_linked, true);
   report = await copyNutritionReport(page);
   assert.doesNotMatch(report, /5 mg\/kg_dry_soil/);
   assert.match(report, /pepper_veg/);
@@ -215,6 +231,9 @@ async function verifyCombinedNutritionReport(page) {
   await page.locator("#tissueNutritionEnabled").uncheck();
   assert.equal(await page.locator("#tissueReportDownload").isEnabled(), true);
   await page.locator("[data-shell-view='solver']").click();
+  const disconnected = await solveLinkedReport(page);
+  assert.equal(disconnected.request().postDataJSON().lab_context, undefined);
+  assert.equal((await disconnected.json()).nutrient_diagnostics.lab_priority_review, undefined);
   report = await copyNutritionReport(page);
   assert.doesNotMatch(report, /pepper_veg|5 mg\/kg_dry_soil/);
   await page.locator("#openSoilTest").click();

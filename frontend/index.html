@@ -626,12 +626,12 @@
           <p class="hint" data-i18n="solver.hint">Set target values, allow fertilizers, and check the result directly in the calculator.</p>
           <section id="solverSoilContext" class="table-card" aria-labelledby="solverSoilContextTitle" hidden>
             <h3 id="solverSoilContextTitle" data-i18n="contextTools.soil">Soil test</h3>
-            <p class="hint" data-i18n="tissue.soilCaution">Provisional soil screening. Verify methods and local calibration. No automatic nutrient adjustment.</p>
+            <p class="hint" data-i18n="tissue.soilCaution">Matched soil findings change numerical optimization priorities only; no inferred fertilizer rate.</p>
             <div id="solverSoilContextRows" aria-live="polite"></div>
           </section>
           <section id="solverTissueContext" class="table-card" aria-labelledby="solverTissueContextTitle" hidden>
             <h3 id="solverTissueContextTitle" data-i18n="contextTools.tissue">Plant tissue</h3>
-            <p class="hint" data-i18n="tissue.linkHint">Diagnosis is shared for advice. WUE supplies temporary draft targets to the solver; no automatic fertilizer application.</p>
+            <p class="hint" data-i18n="tissue.linkHint">Diagnosis changes numerical priorities; WUE supplies temporary targets. No automatic fertilizer application.</p>
             <div id="solverTissueContextRows" aria-live="polite"></div>
           </section>
           <section id="solverAcidSimulationReview" class="table-card" tabindex="-1" hidden></section>
@@ -968,7 +968,7 @@
       <div class="actions"><button type="button" id="soilReportDownload" disabled data-i18n="tissue.reportDownload">Download farmer report</button><button type="button" id="soilReportPrint" disabled data-i18n="tissue.reportPrint">Print farmer report</button></div>
       <div class="water-flow">
         <label><input id="soilNutritionEnabled" type="checkbox" /> <span data-i18n="tissue.soilLink">Share soil report with nutrition (optional)</span></label>
-        <p class="hint" data-i18n="tissue.soilCaution">Provisional soil screening. Verify methods and local calibration. No automatic nutrient adjustment.</p>
+        <p class="hint" data-i18n="tissue.soilCaution">Matched soil findings change numerical optimization priorities only; no inferred fertilizer rate.</p>
       </div>
     </section>
     <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">
@@ -1024,7 +1024,7 @@
       <div class="actions"><button type="button" id="tissueReportDownload" disabled data-i18n="tissue.reportDownload">Download farmer report</button><button type="button" id="tissueReportPrint" disabled data-i18n="tissue.reportPrint">Print farmer report</button></div>
       <div class="water-flow">
         <label><input id="tissueNutritionEnabled" type="checkbox" /> <span data-i18n="tissue.linkEnabled">Share tissue results with nutrition (optional)</span></label>
-        <p class="hint" data-i18n="tissue.linkHint">Diagnosis is shared for advice. WUE supplies temporary draft targets to the solver; no automatic fertilizer application.</p>
+        <p class="hint" data-i18n="tissue.linkHint">Diagnosis changes numerical priorities; WUE supplies temporary targets. No automatic fertilizer application.</p>
       </div>
     </section>
       </section>

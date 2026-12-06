@@ -127,7 +127,7 @@ const tissueContextView = createTissueContextView(t, i18n.getLocale, () => {
   updateSolverTargetScaleDisplay();
   renderSolverTargetsTable();
   renderSolverResults(null);
-  if (tissueContextView.wueDraft()) scheduleRecommendation();
+  scheduleRecommendation();
 });
 const nutrientFormatter = NUTRIENT_FORMATTER;
 const inventory = createInventoryControls({
@@ -272,7 +272,7 @@ function buildSolvePayload(recommending = false) {
     phAdjusterNames: [...solverAdjusters],
     ureaAsNh4: solverUreaToggle.checked,
     solverConfig: buildCurrentSolverConfig(),
-  }), ...(draft ? { tissue_wue: draft.input } : {}) };
+  }), ...(draft ? { tissue_wue: draft.input } : {}), ...tissueContextView.labPayload() };
 }
 
 function editNutrientValues() {

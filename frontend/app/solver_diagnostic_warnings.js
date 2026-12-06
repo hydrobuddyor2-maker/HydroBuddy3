@@ -3,6 +3,17 @@ function scientificDraftWarnings(diagnostics, t) {
   const lines = [];
   if (diagnostics.feasibility.application_status === "draft_only") lines.push(t("solver.diagnostic.draft_only"));
   if (diagnostics.tissue_wue_draft) lines.push(t("tissue.wueDraft"));
+  const review = diagnostics.lab_priority_review;
+  if (review) {
+    lines.push(t("tissue.labPriorityDraft"));
+    for (const decision of review.decisions) {
+      const evidence = decision.evidence.map(row => row.laboratory + " " + row.value + " " + row.unit).join(" / ");
+      const effect = decision.applied
+        ? t("solver.priority.resultSummary", { under: decision.direction === "under" ? decision.priority : "–", over: decision.direction === "over" ? decision.priority : "–" })
+        : t("tissue.labPriority." + decision.reason);
+      lines.push(decision.element + ": " + evidence + " — " + effect);
+    }
+  }
   return lines;
 }
 
