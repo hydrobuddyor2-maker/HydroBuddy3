@@ -37,7 +37,7 @@ from .stock_chemistry import (
 )
 from .stock_solubility import screen_stock_solubility, screen_stock_temperature_range
 from .validation import non_negative_float, positive_float
-from .water_evidence import WaterValue, validate_water_values
+from .water_evidence import WaterValue, parse_water_value, validate_water_values
 
 PREPARATION_TEMPERATURE_C = 25.0
 TankId = Literal["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"]
@@ -954,7 +954,8 @@ def _apply_prepared_stock(tanks, assignments, doses, liters):
         concentrations = prepared["amounts_per_l"]
         if set(concentrations) != names:
             raise ValueError(f"Prepared stock {tank_id} does not match assigned materials")
-        factors = [concentrations[name] / (doses[name] / liters) for name in sorted(names)]
+        recipe_concentrations = {name: positive_float(doses[name] / liters, "recipe concentration") for name in names}
+        factors = [concentrations[name] / recipe_concentrations[name] for name in sorted(names)]
         factor = factors[0]
         if factor <= 1 or not math.isfinite(factor):
             raise ValueError(f"Prepared stock {tank_id} cannot be used as a concentrate for this recipe")
@@ -1438,7 +1439,7 @@ def plan_stock_solutions(
             key: (
                 value * water_fraction
                 if isinstance(value, float)
-                else f"<{float(value[1:]) * water_fraction:g}"
+                else parse_water_value(f"<{float(value[1:]) * water_fraction!r}", key)
                 if isinstance(value, str) and value.startswith("<")
                 else value
             )

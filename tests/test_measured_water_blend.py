@@ -111,3 +111,27 @@ def test_independent_source_contributions_preserve_unknowns(api_client):
     assert report["balanced"]
     assert report["elements"]["K"]["known_sum_mg_per_l"] == pytest.approx(100)
     assert report["elements"]["K"]["final_residual_mg_per_l"] == pytest.approx(0, abs=1e-9)
+
+
+def test_stock_dilution_preserves_full_detection_limit_precision(api_client):
+    fertilizer = "Yara Tera CALCINIT"
+    limit = 0.01234567890123
+    response = api_client.post(
+        "/stock-solutions/plan",
+        json={
+            "recipe": {
+                "liters": 100,
+                "fertilizers": [{"name": fertilizer, "grams": 20}],
+                "water_mg_l": {"Mn": f"<{limit!r}"},
+                "ro_mg_per_l": {"Mn": f"<{limit!r}"},
+                "osmosis_percent": 65,
+            },
+            "settings": {"tanks": {"A": {"liters": 1, "factor": 100}}, "assignments": {fertilizer: "A"}},
+        },
+    )
+    assert response.status_code == 200, response.text
+    final = response.json()["final_solution"]
+    expected = limit * 0.99
+    assert float(final["water_evidence"]["Mn"]["value"][1:]) == expected
+    assert float(final["water_blend"]["ro_evidence"]["Mn"][1:]) == expected
+    assert final["water_elements_verified_mg_per_l"]["Mn"] is None
