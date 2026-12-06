@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { copyResultText } = require("./stock_copy_smoke.cjs");
 const fs = require("node:fs");
 const { URL } = require("node:url");
 const { chromium } = require("playwright");
@@ -160,14 +161,8 @@ async function verifyTissue(page) {
 }
 
 async function copyNutritionReport(page) {
-  const copied = page.locator("#copySolverResultsStatus", { hasText: "Copied" });
-  await copied.waitFor({ state: "detached" });
-  await page.evaluate(() => globalThis.navigator.clipboard.writeText(""));
-  await page.locator("#copySolverResults").click();
-  await copied.waitFor();
-  const report = await page.evaluate(() => globalThis.navigator.clipboard.readText());
-  assert.ok(report.trim(), "The solver reported a successful copy without report text");
-  return report;
+  const confirmation = page.locator("#copySolverResultsStatus", { hasText: "Copied" });
+  return copyResultText(page, "#copySolverResults", { confirmation, normalize: false });
 }
 
 async function solveLinkedReport(page) {

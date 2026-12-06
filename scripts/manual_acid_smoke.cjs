@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { copyResultText } = require("./stock_copy_smoke.cjs");
 const { assertAcidFeedbackReview } = require("./acid_feedback_smoke.cjs");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
@@ -56,10 +57,7 @@ const executablePath = process.env.HORTICALC_BROWSER_PATH || candidates.find(can
     assert.ok(Math.abs(plan.delivery.irrigation_acid.water_alkalinity_mg_l_as_caco3 - 120) < 1e-6);
     await page.locator("#stockPreparationSummary", { hasText: "Estimated product per m³ of treated water" }).waitFor();
     await page.locator("#stockConfirmManualAcidDoses").waitFor();
-    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.locator("#copyStocks").click();
-    await page.waitForFunction(async () => (await globalThis.navigator.clipboard.readText()).includes("HNO3"));
-    const sheet = await page.evaluate(() => globalThis.navigator.clipboard.readText());
+    const sheet = await copyResultText(page, "#copyStocks", { contains: "HNO3", normalize: false });
     assert.match(sheet, /Remaining need/);
     assert.match(sheet, /Initial water alkalinity used: 120 mg\/L as CaCO3/);
     assert.match(sheet, /Estimated product per m³ of treated water/);
