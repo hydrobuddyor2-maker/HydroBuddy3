@@ -20,6 +20,7 @@ export function diagnosticWarningLines(result, t, formatNutrient) {
   }
   const manual = result?.nutrient_diagnostics?.manual_nutrient_limits;
   if (feasibility.application_status === "draft_only") lines.push(t("solver.diagnostic.draft_only"));
+  if (result.nutrient_diagnostics?.tissue_wue_draft) lines.push(t("tissue.wueDraft"));
   const declaredReview = Object.entries(feasibility.constraint_checks || {}).filter(([, check]) => check.basis === "declared");
   for (const [element, check] of declaredReview) {
     lines.push(t("solver.diagnostic.manualLimitDetails", {

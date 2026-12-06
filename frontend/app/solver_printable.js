@@ -136,3 +136,19 @@ export function buildReviewedSolverPrintableText(options) {
   const heading = verified ? "" : manual ? t("solver.diagnostic.manualAdvisory") : t("solver.diagnostic.draft_only");
   return [heading, text, review, deliveryText].filter(Boolean).join("\n\n");
 }
+
+export async function buildCurrentSolverPrintableText({ result, request, api, t, units, allowManualReport, isCurrent, getScienceReport }) {
+  const calculateData = {
+    liters: request.liters,
+    fertilizers: result.fertilizers,
+    ph_adjuster_names: request.ph_adjuster_names || [],
+    urea_as_nh4: request.urea_as_nh4,
+    water_mg_l: request.water_profile.mg_per_l,
+    ro_mg_per_l: request.water_profile.ro_mg_per_l,
+    osmosis_percent: request.water_profile.osmosis_percent,
+  };
+  const calculation = result?.delivery_plan?.final_solution || await api.calculate(calculateData, t("errors.calculateFailed"));
+  if (!isCurrent()) return null;
+  const report = buildReviewedSolverPrintableText({ result, calculation, liters: calculateData.liters, osmosisPercent: calculateData.osmosis_percent, t, units, allowManualReport });
+  return [report, getScienceReport()].filter(Boolean).join("\n\n");
+}

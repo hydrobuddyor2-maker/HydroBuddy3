@@ -103,6 +103,7 @@ from horticalc.paths import (
     shipped_water_profiles_dir,
     user_solver_history_path,
 )
+from horticalc.plant_tissue import TissueRequest, calculate_tissue
 from horticalc.recommendation import recommend_fertilizers, review_solved_delivery
 from horticalc.solution_chemistry import validate_solution_chemistry_schema
 from horticalc.solver import screen_fertilizer_selection, solve_recipe_data
@@ -408,6 +409,7 @@ class CalculationResponse(BaseModel):
 
 
 class SolveRequest(BaseModel):
+    tissue_wue: TissueRequest | None = None
     stock_settings: StockSettings | None = None
     ph_adjuster_names: List[str] = Field(default_factory=list, max_length=MAX_COLLECTION_ITEMS)
     inventory_uncertainty: Dict[str, Any] | None = Field(default=None, max_length=4)
@@ -1677,9 +1679,19 @@ def _solve_inputs(payload: SolveRequest) -> tuple[dict, dict | None]:
         payload.fertilizers_allowed,
         field_name="fertilizers_allowed",
     )
+    targets = payload.targets
+    if payload.tissue_wue is not None:
+        try:
+            derived = calculate_tissue(payload.tissue_wue)["targets_mg_per_l"]
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        derived = {key: value for key, value in derived.items() if value is not None}
+        if targets and targets != derived:
+            raise HTTPException(status_code=400, detail="WUE targets must match the measured composition and WUE")
+        targets = derived
     recipe = {
         "liters": payload.liters,
-        "targets": _validated_float_mapping(payload.targets, ALLOWED_TARGET_KEYS, "Invalid target key"),
+        "targets": _validated_float_mapping(targets, ALLOWED_TARGET_KEYS, "Invalid target key"),
         "fertilizers_allowed": fertilizers_allowed,
         "nutrient_bounds_mg_per_l": payload.nutrient_bounds_mg_per_l,
         "fertilizer_prices_per_kg": payload.fertilizer_prices_per_kg,
@@ -1693,6 +1705,38 @@ def _solve_inputs(payload: SolveRequest) -> tuple[dict, dict | None]:
     }
 
     return _resolve_active_catalogue_references(recipe), water_profile_data
+
+
+def _mark_tissue_wue_draft(result_data: dict[str, Any], source: TissueRequest) -> None:
+    # Preserve the numerical solver result and record why it is not a field prescription.
+    diagnostics = result_data["nutrient_diagnostics"]
+    feasibility = diagnostics["feasibility"]
+    if "tissue_wue_draft" not in diagnostics:
+        diagnostics["tissue_wue_draft"] = {
+            "method": "hydrobuddy-tissue-wue-dry-mass",
+            "input": source.model_dump(),
+            "field_use_approved": False,
+            "mathematical_application_status": feasibility["application_status"],
+        }
+    if feasibility["application_status"] == "verified_targets":
+        feasibility["application_status"] = "draft_only"
+    if diagnostics.get("manual_nutrient_limits") is not None:
+        diagnostics["manual_nutrient_limits"]["can_export_with_warning"] = False
+
+
+def _restrict_tissue_wue_proposal(proposal: dict[str, Any], source: TissueRequest) -> None:
+    _mark_tissue_wue_draft(proposal["result"], source)
+    for result in (proposal.get("comparison") or {}).values():
+        if isinstance(result, dict) and "nutrient_diagnostics" in result:
+            _mark_tissue_wue_draft(result, source)
+    checks = [proposal["delivery_checks"]]
+    checks.extend(item["delivery_checks"] for item in proposal.get("alternatives", {}).values())
+    for check in checks:
+        check["can_apply"] = False
+        check["can_export_manual"] = False
+        check["blocking_reasons"] = sorted({*check["blocking_reasons"], "scientific_wue_draft"})
+    proposal["delivery_plan"] = None
+    proposal["physical_approval"] = False
 
 
 @app.post("/solve/fertilizer-screen")
@@ -1719,9 +1763,12 @@ def recommend(payload: RecommendationRequest) -> dict:
             if payload.stock_settings is not None
             else None
         )
-        return recommend_fertilizers(
+        proposal = recommend_fertilizers(
             recipe, ferts=FERTILIZERS, mm=MOLAR_MASSES, water_profile_data=water_profile_data, stock_settings=settings
         )
+        if payload.tissue_wue is not None:
+            _restrict_tissue_wue_proposal(proposal, payload.tissue_wue)
+        return proposal
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -1737,12 +1784,16 @@ def solve(payload: SolveRequest) -> SolveResponse:
             ferts=FERTILIZERS,
             mm=MOLAR_MASSES,
             water_profile_data=water_profile_data,
-            evaluate_remedies=payload.evaluate_remedies,
+            evaluate_remedies=payload.evaluate_remedies and payload.tissue_wue is None,
         )
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     result_data = result.to_dict()
+    if payload.tissue_wue is not None:
+        _mark_tissue_wue_draft(result_data, payload.tissue_wue)
+        # No delivery plan or ordinary restorable/acceptable solver history for a scientific draft.
+        return SolveResponse(**result_data)
 
     if payload.stock_settings is not None:
         settings = StockSettings(

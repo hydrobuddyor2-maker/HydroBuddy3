@@ -3,10 +3,19 @@ export function soilNutritionContext(enabled, input, result) {
   return JSON.parse(JSON.stringify({ input, result }));
 }
 
-export function createTissueContextView(t, getLocale) {
+export function createTissueContextView(t, getLocale, onWueChange = () => {}) {
 let tissueContext = null;
 const tissueContextPanel = document.querySelector("#solverTissueContext");
 const tissueContextRows = document.querySelector("#solverTissueContextRows");
+
+function wueDraft() {
+  if (tissueContext?.mode !== "tissue") return null;
+  const { input, result } = tissueContext;
+  if (result.method !== "hydrobuddy-tissue-wue-dry-mass" || result.field_use_approved !== false) return null;
+  const targets = Object.fromEntries(Object.entries(result.targets_mg_per_l || {}).filter(([, value]) => value != null));
+  if (!Object.keys(targets).length || Object.values(targets).some(value => !Number.isFinite(value) || value < 0)) return null;
+  return { input, targets };
+}
 
 function renderTissueContext() {
   if (!tissueContextPanel || !tissueContextRows) return;
@@ -25,6 +34,7 @@ function renderTissueContext() {
       append(row.element + ": " + (row.value ?? "—") + " " + row.unit + " — " + t("tissue." + row.status) + (row.action ? " — " + t("tissue." + row.action) : ""));
     }
   } else {
+    append(t("tissue.wueDraft"));
     append("WUE: " + tissueContext.input.wue_g_dry_per_l + " g/L");
     for (const [key, value] of Object.entries(result.targets_mg_per_l || {})) {
       append(key + ": " + (value ?? "—") + " mg/L");
@@ -33,8 +43,10 @@ function renderTissueContext() {
 }
 
 function setTissueContext(context) {
+  const previous = wueDraft();
   tissueContext = context ? JSON.parse(JSON.stringify(context)) : null;
   renderTissueContext();
+  if (previous || wueDraft()) onWueChange();
 }
 
 let soilContext = null;
@@ -80,6 +92,13 @@ function reportText() {
 return {
   render() { renderTissueContext(); renderSoilContext(); },
   reportText,
+  wueDraft,
+  renderTargetScale(value, down, up, factor) {
+    const draft = Boolean(wueDraft());
+    if (value) value.textContent = `${(draft ? 1 : factor).toFixed(2)}x`;
+    if (down) down.disabled = draft;
+    if (up) up.disabled = draft;
+  },
   actions: { setTissueContext, setSoilContext },
 };
 }

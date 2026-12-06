@@ -378,6 +378,7 @@ async function applyNutrientSolutionProfile(
 }
 
 function buildTargetProfile(name, includeSetup) {
+  if (solver.hasWueDraft) throw new Error(i18n.t("tissue.wueDraft"));
   solver.requireValidInputs();
   return buildNutrientSolutionPayload({
     name,

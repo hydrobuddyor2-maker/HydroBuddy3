@@ -30,7 +30,7 @@ import {
   solverResultDisplayKeys,
 } from "./solver_payload.js";
 import { renderNutrientLimitInputs, renderRecommendationStatus, renderSolverFixedAmountRows, renderSolverTables } from "./solver_rendering.js";
-import { buildReviewedSolverPrintableText, deliveryReviewText, manualReportAllowed } from "./solver_printable.js";
+import { buildCurrentSolverPrintableText, deliveryReviewText, manualReportAllowed } from "./solver_printable.js";
 import {
   DEFAULT_TARGET_PRIORITY,
   HIERARCHICAL_MODEL,
@@ -123,7 +123,12 @@ const invalidFixedAmounts = new Map();
 const solverAdjusters = new Set();
 const solveRequests = createLatestRequestGate();
 const t = (key, params) => i18n.t(key, params);
-const tissueContextView = createTissueContextView(t, i18n.getLocale);
+const tissueContextView = createTissueContextView(t, i18n.getLocale, () => {
+  updateSolverTargetScaleDisplay();
+  renderSolverTargetsTable();
+  renderSolverResults(null);
+  if (tissueContextView.wueDraft()) scheduleRecommendation();
+});
 const nutrientFormatter = NUTRIENT_FORMATTER;
 const inventory = createInventoryControls({
   panel: qs("#solverInventory"),
@@ -212,10 +217,11 @@ function applyConfig(config = {}) {
 }
 
 function updateSolverTargetScaleDisplay() {
-  if (solverTargetScaleValue) solverTargetScaleValue.textContent = `${solverTargetScaleFactor.toFixed(2)}x`;
+  tissueContextView.renderTargetScale(solverTargetScaleValue, solverTargetScaleDownButton, solverTargetScaleUpButton, solverTargetScaleFactor);
 }
 
 function applySolverTargetScaleFactor(nextFactor) {
+  if (tissueContextView.wueDraft()) return;
   solverTargetScaleFactor = applyScaledValues(
     solverTargetDefinitions,
     nextFactor,
@@ -237,7 +243,7 @@ function buildNutrientLimits() {
 }
 
 function inputError() {
-  if (invalidTargets.size) return t("solver.invalidTarget");
+  if (!tissueContextView.wueDraft() && invalidTargets.size) return t("solver.invalidTarget");
   if (solverAllowedFertilizers.some((name) => invalidFixedAmounts.has(name))) return t("calculator.invalidDose");
   return null;
 }
@@ -249,14 +255,15 @@ function requireValidInputs() {
 
 function buildSolvePayload(recommending = false) {
   requireValidInputs();
-  return createSolvePayload({
+  const draft = tissueContextView.wueDraft();
+  return { ...createSolvePayload({
     nutrientLimits: buildNutrientLimits(),
     inventoryOptions: inventory.options(units.liters),
     solutionChemistry: chemistry.options(),
     fertilizerPrices: economics.prices(recommending ? null : solverAllowedFertilizers),
     fertilizerStock: economics.stock(),
     liters: units.liters,
-    targetValues: solverTargetValues,
+    targetValues: draft?.targets ?? solverTargetValues,
     waterMgPerL: water.buildWaterPayload(),
     roMgPerL: water.buildRoPayload?.(),
     osmosisPercent: water.requireOsmosisPercent(),
@@ -265,7 +272,7 @@ function buildSolvePayload(recommending = false) {
     phAdjusterNames: [...solverAdjusters],
     ureaAsNh4: solverUreaToggle.checked,
     solverConfig: buildCurrentSolverConfig(),
-  });
+  }), ...(draft ? { tissue_wue: draft.input } : {}) };
 }
 
 function editNutrientValues() {
@@ -284,6 +291,7 @@ function renderSolverTargetsTable() {
     ?.closest(".solver-comparison-grid")
     ?.classList.toggle("solver-comparison-grid--priorities", priorityEnabled);
   solverTargetsTable.innerHTML = "";
+  const draft = tissueContextView.wueDraft();
   solverTargetDefinitions.forEach((field) => {
     const row = document.createElement("tr");
 
@@ -298,11 +306,12 @@ function renderSolverTargetsTable() {
     input.step = "0.1";
     input.dataset.targetKey = field.key;
     bindNonnegativeInput(input, {
-      invalidText: invalidTargets.get(field.key),
+      invalidText: draft ? null : invalidTargets.get(field.key),
       message: t("solver.invalidTarget"),
       parse: parseAssayInput,
-      readDisplay: () => solverTargetValues[field.key] ?? "",
+      readDisplay: () => (draft?.targets ?? solverTargetValues)[field.key] ?? "",
       onEdit(value, invalidText) {
+        if (draft) return;
         if (invalidText !== null) invalidTargets.set(field.key, invalidText);
         else {
           invalidTargets.delete(field.key);
@@ -317,6 +326,7 @@ function renderSolverTargetsTable() {
         editNutrientValues();
       },
     });
+    input.disabled = Boolean(draft);
     valueCell.appendChild(input);
 
     const reportOnly = REPORT_ONLY_TARGETS.has(field.key);
@@ -591,21 +601,8 @@ function persistSolverAutoApplyPreference() {
 
 async function buildSolverClipboardText() {
   const result = lastSolveResult;
-  const request = lastSolveRequest;
-  const calculateData = {
-    liters: request.liters,
-    fertilizers: result.fertilizers,
-    ph_adjuster_names: request.ph_adjuster_names || [],
-    urea_as_nh4: request.urea_as_nh4,
-    water_mg_l: request.water_profile.mg_per_l,
-    ro_mg_per_l: request.water_profile.ro_mg_per_l,
-    osmosis_percent: request.water_profile.osmosis_percent,
-  };
-
-  const calculation = result?.delivery_plan?.final_solution || await api.calculate(calculateData, t("errors.calculateFailed"));
-  if (result !== lastSolveResult) return null;
-  const report = buildReviewedSolverPrintableText({ result, calculation, liters: calculateData.liters, osmosisPercent: calculateData.osmosis_percent, t, units, allowManualReport: strictReportInput?.checked === false });
-  return [report, tissueContextView.reportText()].filter(Boolean).join("\n\n");
+  return buildCurrentSolverPrintableText({ result, request: lastSolveRequest, api, t, units,
+    allowManualReport: strictReportInput?.checked === false, isCurrent: () => result === lastSolveResult, getScienceReport: tissueContextView.reportText });
 }
 
 async function copySolverResultsToClipboard() {
@@ -658,7 +655,7 @@ async function runSolve({ allowAutoApply = true, stockSettings } = {}) {
 
 async function recommendFromBank({ automatic = false } = {}) {
   if (recommendationTimer) window.clearTimeout(recommendationTimer);
-  if (!Object.values(solverTargetValues).some((value) => Number.isFinite(value) && value > 0)) {
+  if (!Object.values(tissueContextView.wueDraft()?.targets ?? solverTargetValues).some((value) => Number.isFinite(value) && value > 0)) {
     if (!automatic) notifications.reportError(null, t("solver.recommendationTargetsRequired"));
     return;
   }
@@ -747,12 +744,12 @@ function resetSolverTargets() {
   renderSolverResults(null);
 }
 
-const resultCanApply = (result = lastSolveResult) => isSolverResultApplicable(result, lastRecommendation);
+const resultCanApply = (result = lastSolveResult) => !tissueContextView.wueDraft() && isSolverResultApplicable(result, lastRecommendation);
 
 function updateSolverResultActions() {
   const hasResult = !!(lastSolveResult && Array.isArray(lastSolveResult.fertilizers));
   const canApply = hasResult && lastSolveResult.fertilizers.length > 0 && resultCanApply();
-  const manual = hasResult && !canApply && manualReportAllowed(lastSolveResult);
+  const manual = hasResult && !canApply && !tissueContextView.wueDraft() && manualReportAllowed(lastSolveResult);
   if (strictReportInput) {
     strictReportInput.disabled = !manual;
     if (!manual) strictReportInput.checked = true;
@@ -1051,6 +1048,7 @@ return {
     }));
   },
   get targets() { return { ...solverTargetValues }; },
+  get hasWueDraft() { return Boolean(tissueContextView.wueDraft()); },
   get ureaAsNh4() { return solverUreaToggle.checked; },
   get activeFixedAmountCount() { return activeSolverOverrideCount(); },
   missingFertilizers,
