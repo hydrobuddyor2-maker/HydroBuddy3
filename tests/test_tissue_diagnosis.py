@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 33
+    assert len(bank.json()["references"]) == 37
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
@@ -125,6 +125,10 @@ def test_published_toxicity_boundary(reference_id, element, boundary):
         ("uf_beet_5weeks", "B", 650.01, "toxicity"),
         ("uf_beet_5weeks", "P", 0.25, "below"),
         ("uf_beet_5weeks", "P", 0.19, "deficient"),
+        ("uf_watermelon_layby", "Mn", 800.0, "above"),
+        ("uf_watermelon_layby", "Mn", 800.01, "toxicity"),
+        ("uf_watermelon_first_flower", "Mn", 800.01, "above"),
+        ("uf_watermelon_harvest", "N", 2.5, "sufficient"),
     ],
 )
 def test_new_stage_and_toxicity_references(api_client, reference_id, element, value, expected):
