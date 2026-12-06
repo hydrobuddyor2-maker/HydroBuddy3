@@ -624,6 +624,11 @@
             <button id="solveBtn" class="btn btn--solver-primary" type="button" data-i18n="solver.solve">Run solver</button>
           </div>
           <p class="hint" data-i18n="solver.hint">Set target values, allow fertilizers, and check the result directly in the calculator.</p>
+          <section id="solverSoilContext" class="table-card" aria-labelledby="solverSoilContextTitle" hidden>
+            <h3 id="solverSoilContextTitle" data-i18n="contextTools.soil">Soil test</h3>
+            <p class="hint" data-i18n="tissue.soilCaution">Provisional soil screening. Verify methods and local calibration. No automatic nutrient adjustment.</p>
+            <div id="solverSoilContextRows" aria-live="polite"></div>
+          </section>
           <section id="solverTissueContext" class="table-card" aria-labelledby="solverTissueContextTitle" hidden>
             <h3 id="solverTissueContextTitle" data-i18n="contextTools.tissue">Plant tissue</h3>
             <p class="hint" data-i18n="tissue.linkHint">Read-only scientific context. Does not change targets or fertilizer doses.</p>
@@ -956,7 +961,11 @@
       <button type="button" id="soilCalculate" data-i18n="tissue.calculate">Calculate</button>
       <button type="button" id="soilReset" data-i18n="tissue.reset">Reset</button>
       <button type="button" id="soilExport" disabled data-i18n="science.export">Export report (JSON)</button>
-      <p id="soilStatus" role="status"></p><div id="soilResult"></div>
+      <p id="soilStatus" role="status"></p><div id="soilResult" aria-live="polite"></div>
+      <div class="water-flow">
+        <label><input id="soilNutritionEnabled" type="checkbox" /> <span data-i18n="tissue.soilLink">Share soil report with nutrition (optional)</span></label>
+        <p class="hint" data-i18n="tissue.soilCaution">Provisional soil screening. Verify methods and local calibration. No automatic nutrient adjustment.</p>
+      </div>
     </section>
     <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">
       <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>

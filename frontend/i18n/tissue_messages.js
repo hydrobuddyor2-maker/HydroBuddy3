@@ -1,5 +1,7 @@
 export default {
   "en": {
+    "tissue.soilLink": "Share soil report with nutrition (optional)",
+    "tissue.soilCaution": "Provisional soil screening. Verify laboratory methods and local calibration. No automatic nutrient adjustment.",
     "tissue.linkEnabled": "Share tissue results with nutrition (optional)",
     "tissue.linkHint": "Read-only scientific context. Does not change targets or fertilizer doses.",
     "tissue.scope": "Reference composition and dry matter WUE; not a deficiency diagnosis.",
@@ -117,6 +119,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blueberry — UF/IFAS"
   },
   "fa": {
+    "tissue.soilLink": "اتصال اختیاری گزارش خاک به تغذیه",
+    "tissue.soilCaution": "تفسیر اولیه خاک؛ روش آزمایش و کالیبراسیون محلی را تأیید کنید. هیچ تغییر خودکار تغذیه انجام نمی‌شود.",
     "tissue.linkEnabled": "اتصال اختیاری داده‌های بافت گیاهی به تغذیه",
     "tissue.linkHint": "داده علمی فقط برای بررسی منتقل می‌شود؛ اهداف و دوز کود تغییر نمی‌کنند.",
     "tissue.scope": "ترکیب مرجع و کارایی مصرف آب بر پایه ماده خشک؛ تشخیص کمبود نیست.",
@@ -234,6 +238,8 @@ export default {
     "tissue.uf_blueberry_highbush": "بلوبری های‌بوش — دانشگاه فلوریدا"
   },
   "de": {
+    "tissue.soilLink": "Bodenbericht optional mit Ernährung teilen",
+    "tissue.soilCaution": "Vorläufige Bodenbewertung. Labormethoden und lokale Kalibrierung prüfen. Keine automatische Nährstoffanpassung.",
     "tissue.linkEnabled": "Gewebedaten optional mit Ernährung teilen",
     "tissue.linkHint": "Nur wissenschaftlicher Lesekontext. Ändert keine Ziele oder Düngerdosen.",
     "tissue.scope": "Referenzzusammensetzung und Trockenmasse-WUE; keine Mangeldiagnose.",
@@ -351,6 +357,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Kulturheidelbeere — UF/IFAS"
   },
   "es": {
+    "tissue.soilLink": "Compartir informe de suelo con nutrición (opcional)",
+    "tissue.soilCaution": "Evaluación preliminar del suelo. Verificar métodos y calibración local. Sin ajuste automático de nutrientes.",
     "tissue.linkEnabled": "Compartir datos foliares con nutrición (opcional)",
     "tissue.linkHint": "Contexto científico de solo lectura. No cambia objetivos ni dosis.",
     "tissue.scope": "Composición de referencia y WUE de materia seca; no diagnostica deficiencias.",
@@ -468,6 +476,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Arándano highbush — UF/IFAS"
   },
   "nl": {
+    "tissue.soilLink": "Bodemrapport optioneel delen met voeding",
+    "tissue.soilCaution": "Voorlopige bodembeoordeling. Controleer methoden en lokale kalibratie. Geen automatische voedingsaanpassing.",
     "tissue.linkEnabled": "Weefselgegevens optioneel delen met voeding",
     "tissue.linkHint": "Alleen wetenschappelijke context. Wijzigt geen doelen of meststofdoseringen.",
     "tissue.scope": "Referentiesamenstelling en WUE van droge stof; geen gebrekdiagnose.",
@@ -585,6 +595,8 @@ export default {
     "tissue.uf_blueberry_highbush": "Highbush blauwe bes — UF/IFAS"
   },
   "zh": {
+    "tissue.soilLink": "与营养模块共享土壤报告（可选）",
+    "tissue.soilCaution": "初步土壤筛查。核实实验方法及本地校准。不自动调整养分。",
     "tissue.linkEnabled": "与营养模块共享组织分析结果（可选）",
     "tissue.linkHint": "仅供科学参考，不改变营养目标或肥料剂量。",
     "tissue.scope": "参考组织成分和干物质水分利用效率；不用于缺素诊断。",

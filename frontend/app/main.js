@@ -559,7 +559,7 @@ async function init() {
   profiles.mount();
   shell.mount({ version: resources.appVersion });
   history.mount();
-  scienceModules = mountScienceModules({ api, i18n });
+  scienceModules = mountScienceModules({ api, i18n, onNutritionContext: solver.setSoilContext });
   mountLandAssessment({ i18n });
   plantTissue = mountPlantTissue({ api, i18n, onNutritionContext: solver.setTissueContext });
   const migrationMessage = i18n.t("catalogue.migrationFailed");

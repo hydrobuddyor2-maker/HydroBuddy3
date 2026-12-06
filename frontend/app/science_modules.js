@@ -1,8 +1,9 @@
+import { soilNutritionContext } from "./science_context_view.js";
 import { parseAssayInput } from "./formatting.js";
 
 import { mountClimateWorkspace } from "./climate_workspace.js";
 
-export function mountScienceModules({ api, i18n }) {
+export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }) {
   const q = (id) => document.getElementById(id);
   const t = (key) => i18n.t("science." + key);
   const soilRows = new Map();
@@ -10,6 +11,11 @@ export function mountScienceModules({ api, i18n }) {
   let soilReport;
   let soilRevision = 0;
   let opening = false;
+  let soilInput = null;
+  const linkEnabled = q("soilNutritionEnabled");
+  function syncNutrition() { onNutritionContext(soilNutritionContext(linkEnabled.checked, soilInput, soilReport)); }
+  linkEnabled.checked = false;
+  linkEnabled.addEventListener("change", syncNutrition);
 
   function node(tag, value) {
     const el = document.createElement(tag);
@@ -29,6 +35,8 @@ export function mountScienceModules({ api, i18n }) {
   function invalidate() {
     soilRevision++;
     soilReport = null;
+    soilInput = null;
+    syncNutrition();
     q("soilResult").replaceChildren();
     q("soilStatus").textContent = "";
     q("soilExport").disabled = true;
@@ -125,10 +133,13 @@ export function mountScienceModules({ api, i18n }) {
     invalidate();
     const revision = soilRevision;
     try {
-      const data = await api.postJson("/soil-test/diagnose", soilPayload(), t("invalid"));
+      const input = soilPayload();
+      const data = await api.postJson("/soil-test/diagnose", input, t("invalid"));
       if (revision !== soilRevision) return;
       soilReport = data;
+      soilInput = input.data;
       renderSoil(data);
+      syncNutrition();
       q("soilExport").disabled = false;
       q("soilStatus").textContent = t("done");
     } catch (error) { if (revision === soilRevision) q("soilStatus").textContent = t("invalid") + ": " + error.message; }
@@ -154,5 +165,6 @@ export function mountScienceModules({ api, i18n }) {
     }
     if (soilReport) renderSoil(soilReport);
   });
+  syncNutrition();
   return { activateSoil };
 }

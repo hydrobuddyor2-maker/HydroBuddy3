@@ -1,3 +1,8 @@
+export function soilNutritionContext(enabled, input, result) {
+  if (!enabled || !input || !result || result.field_use_approved !== false || !result.measurements || !result.professional_report) return null;
+  return JSON.parse(JSON.stringify({ input, result }));
+}
+
 export function createTissueContextView(t) {
 let tissueContext = null;
 const tissueContextPanel = document.querySelector("#solverTissueContext");
@@ -32,5 +37,34 @@ function setTissueContext(context) {
   renderTissueContext();
 }
 
-return { render: renderTissueContext, set: setTissueContext };
+let soilContext = null;
+function renderSoilContext() {
+  const panel = document.querySelector("#solverSoilContext");
+  const rows = document.querySelector("#solverSoilContextRows");
+  if (!panel || !rows) return;
+  panel.hidden = !soilContext;
+  rows.replaceChildren();
+  if (!soilContext) return;
+  const { input, result } = soilContext;
+  const append = (value) => {
+    const line = document.createElement("p");
+    line.textContent = value;
+    rows.append(line);
+  };
+  append([input.crop, input.stage, input.profile, (input.sample_depth_cm || []).join("–")].filter(Boolean).join(" | "));
+  for (const [key, row] of Object.entries(input.measurements || {})) {
+    append(key + ": " + row.value + " " + row.unit + " | " + row.method);
+  }
+  for (const row of result.report_en?.actions || []) {
+    append(row.element + " — " + row.status + " — " + row.action);
+  }
+}
+function setSoilContext(context) {
+  soilContext = context ? JSON.parse(JSON.stringify(context)) : null;
+  renderSoilContext();
+}
+return {
+  render() { renderTissueContext(); renderSoilContext(); },
+  actions: { setTissueContext, setSoilContext },
+};
 }

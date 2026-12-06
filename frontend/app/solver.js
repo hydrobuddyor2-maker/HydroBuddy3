@@ -1071,6 +1071,6 @@ return {
   setPhAdjusters: setSolverAdjusters,
   setFertilizers,
   setUreaAsNh4: setSolverUreaAsNh4,
-  setTissueContext: tissueContextView.set,
+  ...tissueContextView.actions,
 };
 }
