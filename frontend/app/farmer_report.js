@@ -3,6 +3,18 @@ export function farmerReportText(root) {
   return ["Agrinest NutriLab", ...Array.from(root.children, (node) => node.tagName === "TABLE" ? Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")).join("\n") : node.textContent.trim()).filter(Boolean)].join("\n\n");
 }
 
+export function printFarmerReport(root, i18n) {
+  const sheet = document.createElement("pre");
+  sheet.id = "sciencePrintableSheet";
+  sheet.dir = i18n.getLocale() === "fa" ? "rtl" : "ltr";
+  sheet.textContent = farmerReportText(root);
+  document.getElementById(sheet.id)?.remove();
+  document.body.append(sheet);
+  const cleanup = () => sheet.remove();
+  window.addEventListener("afterprint", cleanup, { once: true });
+  try { window.print(); } catch (error) { cleanup(); throw error; }
+}
+
 export function createFarmerReportActions({ prefix, root, i18n }) {
   const download = document.getElementById(prefix + "ReportDownload");
   const print = document.getElementById(prefix + "ReportPrint");
@@ -19,15 +31,7 @@ export function createFarmerReportActions({ prefix, root, i18n }) {
   });
   print.addEventListener("click", () => {
     if (print.disabled) return;
-    const sheet = document.createElement("pre");
-    sheet.id = "sciencePrintableSheet";
-    sheet.dir = i18n.getLocale() === "fa" ? "rtl" : "ltr";
-    sheet.textContent = farmerReportText(root);
-    document.getElementById(sheet.id)?.remove();
-    document.body.append(sheet);
-    const cleanup = () => sheet.remove();
-    window.addEventListener("afterprint", cleanup, { once: true });
-    try { window.print(); } catch (error) { cleanup(); throw error; }
+    printFarmerReport(root, i18n);
   });
   return { clear, ready };
 }

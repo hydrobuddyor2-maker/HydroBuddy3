@@ -1,3 +1,4 @@
+import { printFarmerReport } from "./farmer_report.js";
 export function mountClimateCloud({ api, i18n, getReading }) {
   const root = document.getElementById("climateCloudForm");
   const t = key => i18n.t("science." + key);
@@ -29,13 +30,14 @@ export function mountClimateCloud({ api, i18n, getReading }) {
   const run = translated("button","cloudAnalyze");
   const refresh = translated("button","cloudCheck");
   const copy = translated("button","lightCopy");
-  for (const b of [run,refresh,copy]) b.type = "button";
+  const print = translated("button","climatePrint");
+  for (const b of [run,refresh,copy,print]) b.type = "button";
   function invalidate() {
     revision++;
     report = null;
     status.textContent = "";
     output.replaceChildren();
-    copy.disabled = true;
+    copy.disabled = print.disabled = true;
   }
   function render() {
     output.replaceChildren();
@@ -51,7 +53,7 @@ export function mountClimateCloud({ api, i18n, getReading }) {
         nf.format(action.target) + " " + action.unit));
     }
     if (report.agreement !== null) output.append(el("p",t(report.agreement ? "cloudAgree" : "cloudDisagree")));
-    copy.disabled = false;
+    copy.disabled = print.disabled = false;
   }
   refresh.addEventListener("click",async()=>{
     invalidate();
@@ -83,9 +85,10 @@ export function mountClimateCloud({ api, i18n, getReading }) {
     try {await window.navigator.clipboard.writeText("Agrinest NutriLab\n"+output.innerText);}
     catch (error) {status.textContent=error.message;}
   });
+  print.addEventListener("click",()=>{if(report) printFarmerReport(output,i18n);});
   provider.addEventListener("change",invalidate);
   consent.addEventListener("change",invalidate);
-  root.append(translated("p","cloudNotice"),provider,label,refresh,run,copy,status,output);
+  root.append(translated("p","cloudNotice"),provider,label,refresh,run,copy,print,status,output);
   i18n.onLocaleChange(()=>{
     for (const [node,key] of labels) node.textContent=t(key);
     if (report) render();

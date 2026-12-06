@@ -1166,6 +1166,7 @@
         <button type="button" id="climateReset" data-i18n="tissue.reset">Reset</button>
         <button type="button" id="climateExport" disabled data-i18n="science.export">Export report (JSON)</button>
         <button type="button" id="climateCopy" disabled data-i18n="science.lightCopy">Copy report</button>
+        <button type="button" id="climatePrint" disabled data-i18n="science.climatePrint">Print report</button>
       </div>
       <p id="climateStatus" role="status"></p><div id="climateResult"></div>
       <details id="climateLightPlanner" class="climate-card">
@@ -1186,6 +1187,14 @@
         <summary data-i18n="science.dynTitle">Dynamic climate scenario</summary>
         <div id="climateDynamicForm"></div>
       </details>
+      <details id="climateThermalPlanner" class="climate-card">
+        <summary data-i18n="science.thermalTitle">Thermal screen</summary>
+        <div id="climateThermalForm"></div>
+      </details>
+      <details id="climateSensorsPlanner" class="climate-card">
+        <summary data-i18n="science.sensorTitle">Sensor data analysis</summary>
+        <div id="climateSensorsForm"></div>
+      </details>
       <details id="climateCloudPlanner" class="climate-card" hidden>
         <summary data-i18n="science.cloudTitle">Cloud AI review</summary>
         <div id="climateCloudForm"></div>
@@ -1194,6 +1203,7 @@
         <summary data-i18n="science.climateJournal">Climate journal</summary>
         <label><span data-i18n="science.journalDate">Reading date</span><input id="climateHistoryDate" type="date" /></label>
         <button type="button" id="climateHistoryExport" disabled data-i18n="science.exportDay">Export day (JSON)</button>
+        <button type="button" id="climateHistoryPrint" disabled data-i18n="science.climatePrint">Print report</button>
         <p id="climateHistoryStatus" role="status"></p>
         <div id="climateHistoryResult"></div>
       </details>

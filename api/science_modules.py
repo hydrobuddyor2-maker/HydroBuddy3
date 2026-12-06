@@ -16,6 +16,7 @@ from horticalc.science_reference.climate_core.engineering import GreenhouseBalan
 from horticalc.science_reference.climate_core.light_planning import LightPlan, calculate_light, light_capabilities
 from horticalc.science_reference.climate_core.manual_entry import ManualClimateReading, analyze_manual
 from horticalc.science_reference.climate_core.reference_bank import reference_bank
+from horticalc.science_reference.climate_core.thermal_screen import ThermalScreen, thermal_screen
 from horticalc.science_reference.soil_interpreter import ELEMENTS, METALS_BANK, NAMES, PROPERTIES, diagnose_manual
 from horticalc.science_reference.soil_threshold_engine import BANK
 from horticalc.soil_report_en import english_report, name_en
@@ -155,3 +156,8 @@ def climate_ventilation_plan(payload: VentilationPlan) -> dict:
 @router.post("/climate/scenario")
 def climate_scenario(payload: ClimateScenario) -> dict:
     return simulate(payload)
+
+
+@router.post("/climate/thermal-screen")
+def climate_thermal_screen(payload: ThermalScreen) -> dict:
+    return thermal_screen(payload)

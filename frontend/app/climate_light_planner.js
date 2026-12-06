@@ -1,3 +1,4 @@
+import { printFarmerReport } from "./farmer_report.js";
 import { parseAssayInput } from "./formatting.js";
 
 function node(tag, text) {
@@ -72,7 +73,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
     result = null;
     status.textContent = "";
     output.replaceChildren();
-    copy.disabled = download.disabled = true;
+    copy.disabled = download.disabled = print.disabled = true;
   }
   function addRow() {
     const wrap = node("div");
@@ -140,7 +141,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
       result = response;
       render();
       status.textContent = t("done");
-      copy.disabled = download.disabled = false;
+      copy.disabled = download.disabled = print.disabled = false;
     } catch (error) {
       if (ticket === revision) status.textContent = t("invalid") + ": " + error.message;
     }
@@ -151,9 +152,10 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
       await window.navigator.clipboard.writeText("Agrinest NutriLab\n" + t("lightPlanner") + "\n" + output.innerText);
     } catch (error) { status.textContent = error.message; }
   });
+  const print = button("climatePrint", () => { if (result) printFarmerReport(output, i18n); });
   const download = button("export", () => exportReport(result,"agrinest-nutrilab-light.json"));
   root.append(translated("p","lightInstructions"), settings, intervals,
-    button("lightAdd",addRow),button("lightCalculate",calculate),copy,download);
+    button("lightAdd",addRow),button("lightCalculate",calculate),copy,print,download);
   root.addEventListener("input",invalidate);
   root.addEventListener("change",invalidate);
   i18n.onLocaleChange(() => {

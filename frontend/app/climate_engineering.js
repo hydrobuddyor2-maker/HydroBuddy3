@@ -1,3 +1,4 @@
+import { printFarmerReport } from "./farmer_report.js";
 import { parseAssayInput } from "./formatting.js";
 
 const common = [
@@ -105,7 +106,28 @@ function valueOf({input,type}) {
   return n;
 }
 
+const thermal = [
+  common[1], outside[0],
+  ["open_ua_w_k","Measured open screen UA (W/K)","ضریب کل انتقال حرارت پرده باز (W/K)"],
+  ["closed_ua_w_k","Measured closed screen UA (W/K)","ضریب کل انتقال حرارت پرده بسته (W/K)"],
+  ["other_heat_loss_kw","Other heat losses (kW)","سایر تلفات حرارتی (kW)"],
+  ["heating_capacity_kw","Available heating (kW)","ظرفیت گرمایش (kW)"],
+  ["operating_hours","Operating hours","ساعات کار"],
+  ["heating_efficiency_percent","Heating efficiency (%)","بازده گرمایش (%)"],
+  ["energy_price_per_kwh","Energy price/kWh","قیمت انرژی بر kWh","optional"],
+  ["measured_reference","Measured UA reference","مرجع اندازه‌گیری UA","text"],
+];
+
 const resultNames = {
+  open_heating_kw:["Open screen heating (kW)","گرمایش پرده باز (kW)"],
+  closed_heating_kw:["Closed screen heating (kW)","گرمایش پرده بسته (kW)"],
+  saved_heating_kw:["Heat saved (kW)","صرفه‌جویی گرمایش (kW)"],
+  saved_heating_percent:["Heating saved (%)","صرفه‌جویی گرمایش (%)"],
+  saved_delivered_kwh:["Delivered energy saved (kWh)","صرفه‌جویی انرژی تحویلی (kWh)"],
+  saved_input_kwh:["Input energy saved (kWh)","صرفه‌جویی انرژی مصرفی (kWh)"],
+  saved_cost:["Cost saved","صرفه‌جویی هزینه"],
+  open_capacity_deficit_kw:["Open screen capacity deficit (kW)","کسری گرمایش پرده باز (kW)"],
+  closed_capacity_deficit_kw:["Closed screen capacity deficit (kW)","کسری گرمایش پرده بسته (kW)"],
   airflow_m3_h:["Air exchange (m³/h)","تعویض هوا (m³/h)"],
   ach:["Air changes per hour","تعویض هوا در ساعت"],
   travel_percent:["Opening travel (%)","درصد حرکت دریچه"],
@@ -152,7 +174,7 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
     report=null;
     output.replaceChildren();
     status.textContent="";
-    copy.disabled=download.disabled=true;
+    copy.disabled=download.disabled=print.disabled=true;
   }
   function group(fields) {
     const g=formFields(fields,label,invalidate);
@@ -220,6 +242,7 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
       }
       if (report.termination) output.append(el("p",t("eng_"+report.termination.reason)+" · "+report.termination.minute+" min"));
     }
+    if (mode==="thermal") output.append(el("p",t("thermal_"+report.capacity_status)));
     output.append(el("p",t("engNoControl")));
   }
   async function calculate() {
@@ -231,7 +254,7 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
       report=result;
       render();
       status.textContent=t("done");
-      copy.disabled=download.disabled=false;
+      copy.disabled=download.disabled=print.disabled=false;
     } catch (error) {
       if (ticket===revision) status.textContent=t("invalid")+": "+error.message;
     }
@@ -242,9 +265,10 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
       await window.navigator.clipboard.writeText("Agrinest NutriLab\n"+output.innerText);
     } catch (error) {status.textContent=error.message;}
   });
+  const print=button("climatePrint",()=>{if(report) printFarmerReport(output,i18n);});
   const download=button("export",()=>exportReport(report,"agrinest-nutrilab-climate-"+mode+".json"));
   if (mode==="dynamic") root.append(stepRoot,button("engAdd",addStep));
-  root.append(button("engCalculate",calculate),copy,download,status,output);
+  root.append(button("engCalculate",calculate),copy,print,download,status,output);
   i18n.onLocaleChange(()=>{
     for (const g of groups) for (const item of g.controls) item.title.textContent=label(item.en,item.fa);
     for (const [item,key] of texts) item.textContent=t(key);
@@ -259,5 +283,6 @@ export function mountClimateEngineering({api,i18n,exportReport}) {
     ["climateEngineeringForm",engineering,"/climate/engineering","engineering"],
     ["climateVentForm",vent,"/climate/ventilation-plan","vent"],
     ["climateDynamicForm",dynamic,"/climate/scenario","dynamic"],
+    ["climateThermalForm",thermal,"/climate/thermal-screen","thermal"],
   ]) createPanel({root:document.getElementById(id),api,i18n,exportReport,spec,endpoint,mode});
 }
