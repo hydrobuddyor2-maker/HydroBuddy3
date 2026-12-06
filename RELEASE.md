@@ -1,6 +1,6 @@
 # Releases
 
-Horticalc uses PyInstaller onedir packages. Windows publishes the onedir build
+Agrinest NutriLab uses PyInstaller onedir packages. Windows publishes the onedir build
 through a per-user installer and a portable ZIP; Linux publishes a portable
 archive.
 
@@ -145,9 +145,9 @@ sha256sum -c horticalc-vX.Y.Z-linux.tar.gz.sha256
 Verify GitHub Actions provenance with the GitHub CLI:
 
 ```bash
-gh attestation verify horticalc-vX.Y.Z-windows-setup.exe --repo onethree7/Horticalc
-gh attestation verify horticalc-vX.Y.Z-windows.zip --repo onethree7/Horticalc
-gh attestation verify horticalc-vX.Y.Z-linux.tar.gz --repo onethree7/Horticalc
+gh attestation verify horticalc-vX.Y.Z-windows-setup.exe --repo hydrobuddyor2-maker/HydroBuddy3
+gh attestation verify horticalc-vX.Y.Z-windows.zip --repo hydrobuddyor2-maker/HydroBuddy3
+gh attestation verify horticalc-vX.Y.Z-linux.tar.gz --repo hydrobuddyor2-maker/HydroBuddy3
 ```
 
 Checksums and attestations do not provide Authenticode publisher identity.

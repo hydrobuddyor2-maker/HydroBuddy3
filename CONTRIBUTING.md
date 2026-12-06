@@ -1,6 +1,6 @@
 # Contributing
 
-Horticalc uses Python for the calculation core, local API, and desktop host.
+Agrinest NutriLab uses Python for the calculation core, local API, and desktop host.
 The frontend is static JavaScript and CSS with Node-based development checks.
 
 ## Set up from source
@@ -89,7 +89,8 @@ smallest document that owns the task:
 - packaging and release verification: `RELEASE.md`;
 - user workflows: `docs/usage.md`;
 - CLI and supported HTTP contracts: `docs/cli.md` and `docs/api.md`;
-- data, solver, EC, and runtime design: their matching page under `docs/`.
+- data, solver, EC, and runtime design: their matching page under `docs/`;
+- current architecture inventory, design scope, test evidence and remaining work: update [the single master roadmap](AGRINEST-MASTER-ARCHITECTURE-FA.md) in place.
 
 Run the focused documentation checks after changing Markdown:
 

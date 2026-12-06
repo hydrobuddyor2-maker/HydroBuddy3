@@ -12,13 +12,14 @@
 
 [Mandatory contributor instructions](AGENTS.md). [Single current master roadmap and audit](AGRINEST-MASTER-ARCHITECTURE-FA.md).
 
-Agrinest NutriLab is a local, open-source fertilizer calculator for horticultural
-nutrient solutions. It turns fertilizer analyses, water data, batch volume,
+Agrinest NutriLab is an offline-first, open-source horticultural laboratory and nutrient solution application. It includes nutrition, soil and plant tissue interpretation, greenhouse climate, land assessment and equipment review. It turns fertilizer analyses, water data, batch volume,
 doses, and RO mixing into elemental, oxide, NPK, dissolved-ion, ion-balance, and
 EC results. The Solver works backwards from a nutrient target or published
 formula to calculate doses from the fertilizers you actually have, making it
 useful for reproducing or adapting solutions with alternative agricultural
 products.
+
+The greenhouse climate laboratory includes local VPD, light, engineering, ventilation, thermal-screen and sensor-data calculations. Optional cloud review requires explicitly configured server credentials and user consent; it does not replace the local scientific engine. Current capabilities and acceptance gaps are recorded only in the master roadmap.
 
 ## Quick start
 

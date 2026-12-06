@@ -161,7 +161,7 @@ connected service use the same core, HTTPS, explicit user/device authentication,
 per-user data isolation, versioned data synchronization with conflict handling,
 and identical online/offline scientific acceptance tests. Local calculation
 must never require a network request or silently fall back to a remote engine.
-No remote deployment endpoint, credentials or cloud data service are assumed.
+No remote deployment endpoint, credentials or cloud data service are assumed. The optional climate cloud review is a distinct consent-gated API adapter, not a hosted synchronization service: `api/climate_cloud.py` uses configured server-side provider keys and verifies local action indices. The local WASM runtime cannot call that server adapter without a deployed gateway. See the [single current master roadmap](../AGRINEST-MASTER-ARCHITECTURE-FA.md) for implemented climate workflows, acceptance limits, and design scope.
 
 ### Manual preparation and shared industrial pH design
 
