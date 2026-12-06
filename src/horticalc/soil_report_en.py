@@ -4,6 +4,14 @@ This is a report renderer, not a second diagnostic engine. Original Persian
 narratives are retained in the response for audit; no translation service is used.
 """
 
+from urllib.parse import quote
+
+
+def source_en(source):
+    # Preserve the exact reference URL while encoding non-ASCII path characters.
+    return quote(source, safe=":/?#[]@!NAMES_EN = {'()*+,;=%") if isinstance(source, str) else source
+
+
 NAMES_EN = {
     "EC": "Electrical conductivity",
     "pH": "Soil pH",
@@ -228,7 +236,7 @@ def english_report(result):
                     break
         if message is None:
             message = code.replace("_", " ").capitalize() + "; review the original reference finding."
-        findings.append({"priority": item["priority"], "code": code, "text": message, "source": item.get("source")})
+        findings.append({"priority": item["priority"], "code": code, "text": message, "source": source_en(item.get("source"))})
 
     thresholds = []
     for row in result["threshold_results"]:
@@ -246,7 +254,7 @@ def english_report(result):
                 "required_method": row["method_required"],
                 "reported_method": row["method_reported"],
                 "bands": bands,
-                "source": row["source"],
+                "source": source_en(row["source"]),
                 "critical": row.get("critical"),
                 "possible_toxicity_threshold": row.get("possible_toxicity_threshold"),
             }
@@ -257,7 +265,7 @@ def english_report(result):
             "status": status_en(row["status"]),
             "action": action_en(row["key"], row["status"]),
             "mode": row["mode"],
-            "source": row["source"],
+            "source": source_en(row["source"]),
         }
         for row in result["operational_assessment"]
     ]
@@ -269,7 +277,7 @@ def english_report(result):
             "action": TASKS.get(
                 task["code"], "Review the original consultation item and confirm the relevant measurements."
             ),
-            "source": task["source"],
+            "source": source_en(task["source"]),
         }
         for task in professional["tasks"]
     ]

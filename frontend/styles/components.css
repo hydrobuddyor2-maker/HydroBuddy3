@@ -185,6 +185,7 @@ button:disabled:hover,
 }
 
 #fertilizerEditorMode .block {
+  padding-bottom: min(var(--space-4), 12px);
   border-color: color-mix(in srgb, var(--app-teal) 22%, transparent);
 }
 

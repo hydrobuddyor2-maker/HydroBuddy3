@@ -24,7 +24,8 @@ async function verifySoil(page) {
   const field = page.locator('#soilMeasurements input[aria-label="P"]');
   await field.waitFor();
   assert.equal(await page.locator("#soilNutritionEnabled").isChecked(), false);
-  await page.locator("#soilReference").selectOption("iran_calcareous_olsen");
+  assert.equal(await page.locator("#soilReference").inputValue(), "iran_lab_general");
+  assert.equal(await page.locator("#soilReference").isVisible(), false);
   await page.locator("#soilCrop").fill("pepper");
   await page.locator("#soilStage").fill("fruiting");
   await page.locator("#soilDepthStart").fill("0");

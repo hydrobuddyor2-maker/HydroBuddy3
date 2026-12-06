@@ -21,7 +21,7 @@ One product core: src/horticalc; API and UI are adapters, not competing scientif
 
 Plan → Edit → Verify. Source of truth: src/horticalc/, api/, frontend/, data/, recipes/, scripts/, tests/ and .github/. Use existing utilities and patterns; no additional dependencies, scientific algorithm changes, architecture redesign or features outside approved scope. Migrate persisted records explicitly when necessary; no silent compatibility shims. Use shared formatting, units, clipboard and translation services; keep user inputs and scientific identifiers unchanged by locale.
 
-Current user instructions and API/data contracts belong in README.md, CONTRIBUTING.md, RELEASE.md, SECURITY.md and docs/. The single master roadmap is the only active development plan. Do not accumulate separate handoffs, historical reports or copies inside the source. Keep current verified status in that roadmap and actual change evidence in commits and CI: baseline, affected file/function, root cause, commands, counts, exact SHA, result and limits. Never imply a skipped job passed.
+Current user instructions and API/data contracts belong in README.md, CONTRIBUTING.md, RELEASE.md, SECURITY.md and docs/. The single master roadmap is the only active development plan. Do not accumulate separate handoffs, archived reports or copies inside the source. Keep current verified status in that roadmap and actual change evidence in commits and CI: baseline, affected file/function, root cause, commands, counts, exact SHA, result and limits. Never imply a skipped job passed.
 
 Run the canonical test entrypoint:
 ```bash
