@@ -72,7 +72,8 @@ export default {
     "tissue.uf_watermelon_layby": "Watermelon — last cultivation — mature leaf with petiole",
     "tissue.uf_watermelon_first_flower": "Watermelon — first flower — mature leaf with petiole",
     "tissue.uf_watermelon_first_fruit": "Watermelon — first fruit — mature leaf with petiole",
-    "tissue.uf_watermelon_harvest": "Watermelon — harvest period — mature leaf with petiole"
+    "tissue.uf_watermelon_harvest": "Watermelon — harvest period — mature leaf with petiole",
+    "science.savedSamples": "Saved soil tests"
   },
   "fa": {
     "tissue.early_growth": "رشد اولیه",
@@ -147,7 +148,8 @@ export default {
     "tissue.uf_watermelon_layby": "هندوانه؛ آخرین خاک‌ورزی؛ برگ بالغ جوان با دمبرگ",
     "tissue.uf_watermelon_first_flower": "هندوانه؛ اولین گل؛ برگ بالغ جوان با دمبرگ",
     "tissue.uf_watermelon_first_fruit": "هندوانه؛ اولین میوه؛ برگ بالغ جوان با دمبرگ",
-    "tissue.uf_watermelon_harvest": "هندوانه؛ دوره برداشت؛ برگ بالغ جوان با دمبرگ"
+    "tissue.uf_watermelon_harvest": "هندوانه؛ دوره برداشت؛ برگ بالغ جوان با دمبرگ",
+    "science.savedSamples": "آزمایش‌های ذخیره‌شده خاک"
   },
   "de": {
     "tissue.early_growth": "Frühes Wachstum",
@@ -222,7 +224,8 @@ export default {
     "tissue.uf_watermelon_layby": "Wassermelone — letzte Bodenbearbeitung — reifes Blatt mit Stiel",
     "tissue.uf_watermelon_first_flower": "Wassermelone — erste Blüte — reifes Blatt mit Stiel",
     "tissue.uf_watermelon_first_fruit": "Wassermelone — erste Frucht — reifes Blatt mit Stiel",
-    "tissue.uf_watermelon_harvest": "Wassermelone — Erntezeit — reifes Blatt mit Stiel"
+    "tissue.uf_watermelon_harvest": "Wassermelone — Erntezeit — reifes Blatt mit Stiel",
+    "science.savedSamples": "Gespeicherte Bodenanalysen"
   },
   "es": {
     "tissue.early_growth": "Crecimiento temprano",
@@ -297,7 +300,8 @@ export default {
     "tissue.uf_watermelon_layby": "Sandía — último laboreo — hoja madura con pecíolo",
     "tissue.uf_watermelon_first_flower": "Sandía — primera flor — hoja madura con pecíolo",
     "tissue.uf_watermelon_first_fruit": "Sandía — primer fruto — hoja madura con pecíolo",
-    "tissue.uf_watermelon_harvest": "Sandía — período de cosecha — hoja madura con pecíolo"
+    "tissue.uf_watermelon_harvest": "Sandía — período de cosecha — hoja madura con pecíolo",
+    "science.savedSamples": "Análisis de suelo guardados"
   },
   "nl": {
     "tissue.early_growth": "Vroege groei",
@@ -372,7 +376,8 @@ export default {
     "tissue.uf_watermelon_layby": "Watermeloen — laatste grondbewerking — volwassen blad met bladsteel",
     "tissue.uf_watermelon_first_flower": "Watermeloen — eerste bloem — volwassen blad met bladsteel",
     "tissue.uf_watermelon_first_fruit": "Watermeloen — eerste vrucht — volwassen blad met bladsteel",
-    "tissue.uf_watermelon_harvest": "Watermeloen — oogstperiode — volwassen blad met bladsteel"
+    "tissue.uf_watermelon_harvest": "Watermeloen — oogstperiode — volwassen blad met bladsteel",
+    "science.savedSamples": "Opgeslagen bodemanalyses"
   },
   "zh": {
     "tissue.early_growth": "早期生长",
@@ -447,6 +452,7 @@ export default {
     "tissue.uf_watermelon_layby": "西瓜 — 最后一次中耕 — 带叶柄成熟叶",
     "tissue.uf_watermelon_first_flower": "西瓜 — 初花 — 带叶柄成熟叶",
     "tissue.uf_watermelon_first_fruit": "西瓜 — 初果 — 带叶柄成熟叶",
-    "tissue.uf_watermelon_harvest": "西瓜 — 采收期 — 带叶柄成熟叶"
+    "tissue.uf_watermelon_harvest": "西瓜 — 采收期 — 带叶柄成熟叶",
+    "science.savedSamples": "已保存土壤检测"
   }
 };

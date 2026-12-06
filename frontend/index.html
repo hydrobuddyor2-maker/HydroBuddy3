@@ -953,6 +953,9 @@
       <h2 id="soilTestTitle" data-i18n="contextTools.soil">Soil test</h2>
       <p data-i18n="science.localNotice">Local calculation; no internet required.</p>
       <input type="hidden" id="soilReference" value="iran_lab_general">
+      <label><span data-i18n="science.savedSamples">Saved soil tests</span> <select id="soilSavedSample"></select></label>
+      <label><span data-i18n="tissue.diagnosisName">Sample name</span> <input id="soilSampleName" maxlength="160" /></label>
+      <div class="actions"><button type="button" id="soilSampleSave" disabled data-i18n="tissue.save">Save new</button> <button type="button" id="soilSampleLoad" disabled data-i18n="tissue.restoreDiagnosis">Restore</button> <button type="button" id="soilSampleDelete" disabled data-i18n="tissue.delete">Delete</button></div>
       <label><span data-i18n="science.crop">Crop</span> <input id="soilCrop" maxlength="160" /></label>
       <label><span data-i18n="science.stage">Growth stage</span> <input id="soilStage" maxlength="160" /></label>
       <label><span data-i18n="science.depth">Sample depth (cm)</span> <input id="soilDepthStart" inputmode="decimal" /> — <input id="soilDepthEnd" inputmode="decimal" /></label>

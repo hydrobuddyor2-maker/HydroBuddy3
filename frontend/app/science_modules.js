@@ -14,6 +14,8 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   let soilRevision = 0;
   let opening = false;
   let soilInput = null;
+  const sampleStorageKey = "horticalc.soil.samples.v1";
+  let savedSamples = [];
   const farmerReport = createFarmerReportActions({ prefix: "soil", root: q("soilResult"), i18n });
   const linkEnabled = q("soilNutritionEnabled");
   function syncNutrition() { onNutritionContext(soilNutritionContext(linkEnabled.checked, soilInput, soilReport)); }
@@ -46,6 +48,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   }
   function invalidate() {
     soilRevision++;
+    q("soilSampleSave").disabled = true;
     soilReport = null;
     soilInput = null;
     farmerReport.clear();
@@ -146,17 +149,83 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     farmerReport.ready();
   }
   function resetSoil() {
+    q("soilSampleName").value = "";
+    sampleOptions();
+    linkEnabled.checked = false;
     for (const id of ["soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).value = "";
     q("soilReference").value = "iran_lab_general";
     for (const { input, method } of soilRows.values()) { input.value = ""; method.value = "unknown"; }
     invalidate();
   }
+  function sampleOptions(selected = "") {
+    const select = q("soilSavedSample");
+    select.replaceChildren(option(t("none"), ""));
+    savedSamples.forEach((sample, index) => select.add(option(sample.name, String(index))));
+    select.value = selected;
+    q("soilSampleLoad").disabled = !soilSchema || select.value === "";
+    q("soilSampleDelete").disabled = !soilSchema || select.value === "";
+  }
+  function persistSamples(next) {
+    localStorage.setItem(sampleStorageKey, JSON.stringify(next));
+    savedSamples = next;
+  }
+  q("soilSavedSample").addEventListener("change", () => sampleOptions(q("soilSavedSample").value));
+  q("soilSampleSave").addEventListener("click", () => {
+    if (!soilReport || !soilInput) return;
+    try {
+      const name = q("soilSampleName").value.trim();
+      if (!name || name.length > 160) throw new Error(t("invalid"));
+      if (savedSamples.some(sample => sample.name === name)) throw new Error(i18n.t("tissue.duplicate"));
+      persistSamples([...savedSamples, { name, input: soilInput }]);
+      sampleOptions(String(savedSamples.length - 1));
+      q("soilStatus").textContent = i18n.t("tissue.saved");
+    } catch (error) { q("soilStatus").textContent = error.message; }
+  });
+  q("soilSampleLoad").addEventListener("click", () => {
+    try {
+      const selected = q("soilSavedSample").value;
+      if (selected === "") return;
+      const sample = savedSamples[Number(selected)];
+      if (!sample?.input || sample.input.profile !== "iran_lab_general") throw new Error(t("invalid"));
+      const data = sample.input;
+      if (!data.measurements || Object.entries(data.measurements).some(([key, measurement]) =>
+        !soilRows.has(key) || !soilRows.get(key).spec.methods.includes(measurement.method) ||
+        soilRows.get(key).spec.unit !== measurement.unit || !Number.isFinite(measurement.value))) throw new Error(t("invalid"));
+      resetSoil();
+      sampleOptions(selected);
+      q("soilSampleName").value = sample.name;
+      q("soilCrop").value = data.crop || "";
+      q("soilStage").value = data.stage || "";
+      q("soilDepthStart").value = data.sample_depth_cm?.[0] ?? "";
+      q("soilDepthEnd").value = data.sample_depth_cm?.[1] ?? "";
+      for (const [key, measurement] of Object.entries(data.measurements)) {
+        const row = soilRows.get(key);
+        row.input.value = String(measurement.value);
+        row.method.value = measurement.method;
+      }
+      q("soilCalculate").click();
+    } catch (error) { q("soilStatus").textContent = error.message; }
+  });
+  q("soilSampleDelete").addEventListener("click", () => {
+    const selected = q("soilSavedSample").value;
+    if (selected === "" || !window.confirm(i18n.t("tissue.deleteConfirm"))) return;
+    try {
+      persistSamples(savedSamples.filter((_, index) => index !== Number(selected)));
+      sampleOptions();
+    } catch (error) { q("soilStatus").textContent = error.message; }
+  });
   async function activateSoil() {
     if (soilSchema || opening) return;
     opening = true;
     try {
       soilSchema = await api.getJson("/soil-test/schema", t("invalid"));
       drawSoil();
+      try {
+        const stored = JSON.parse(localStorage.getItem(sampleStorageKey) || "[]");
+        if (!Array.isArray(stored)) throw new Error(t("invalid"));
+        savedSamples = stored;
+      } catch (error) { q("soilStatus").textContent = t("invalid") + ": " + error.message; }
+      sampleOptions();
       q("soilCalculate").disabled = false;
     } catch (error) { soilSchema = null; q("soilStatus").textContent = t("invalid") + ": " + error.message; }
     finally { opening = false; }
@@ -175,6 +244,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       renderSoil(data);
       syncNutrition();
       q("soilExport").disabled = false;
+      q("soilSampleSave").disabled = false;
       q("soilStatus").textContent = t("done");
     } catch (error) { if (revision === soilRevision) { invalidate(); q("soilStatus").textContent = t("invalid") + ": " + error.message; } }
   });
@@ -192,6 +262,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   q("soilExport").addEventListener("click", () => exportReport(soilReport, "horticalc-soil-report.json"));
   mountClimateWorkspace({ api, i18n, exportReport });
   i18n.onLocaleChange(() => {
+    sampleOptions(q("soilSavedSample").value);
     for (const [key, { spec, label, method }] of soilRows) {
       label.textContent = (i18n.getLocale() === "fa" ? spec.name_fa : spec.name_en) + " (" + spec.unit + ")";
       for (const item of method.options) item.textContent = methodLabel(item.value);
