@@ -47,6 +47,7 @@ let solver;
 let stocks;
 let water;
 let plantTissue;
+let scienceModules;
 let acidReportForReview = null;
 const acidSolverReview = document.getElementById("solverAcidSimulationReview");
 
@@ -428,6 +429,7 @@ shell = createShellController({
     if (nextView === "solver") solver.activate();
     if (nextView === "fertilizers") calculator.refreshLocalized();
     if (nextView === "tissue") plantTissue?.activate();
+    if (nextView === "soil") scienceModules?.activateSoil();
     stocks.setActive(nextView === "stocks");
     if (nextView === "stocks") stocks.open();
     else stocks.close();
@@ -557,7 +559,7 @@ async function init() {
   profiles.mount();
   shell.mount({ version: resources.appVersion });
   history.mount();
-  mountScienceModules({ api, i18n });
+  scienceModules = mountScienceModules({ api, i18n });
   mountLandAssessment({ i18n });
   plantTissue = mountPlantTissue({ api, i18n, onNutritionContext: solver.setTissueContext });
   const migrationMessage = i18n.t("catalogue.migrationFailed");

@@ -9,6 +9,7 @@ export function mountScienceModules({ api, i18n }) {
   let soilSchema;
   let soilReport;
   let soilRevision = 0;
+  let opening = false;
 
   function node(tag, value) {
     const el = document.createElement(tag);
@@ -110,14 +111,15 @@ export function mountScienceModules({ api, i18n }) {
     for (const { input, method } of soilRows.values()) { input.value = ""; method.value = "unknown"; }
     invalidate();
   }
-  q("openSoilTest").addEventListener("click", async () => {
-    q("soilTestDialog").showModal();
-    if (soilSchema) return;
+  async function activateSoil() {
+    if (soilSchema || opening) return;
+    opening = true;
     try {
       soilSchema = await api.getJson("/soil-test/schema", t("invalid"));
       drawSoil();
-    } catch (error) { q("soilStatus").textContent = t("invalid") + ": " + error.message; }
-  });
+    } catch (error) { soilSchema = null; q("soilStatus").textContent = t("invalid") + ": " + error.message; }
+    finally { opening = false; }
+  }
   for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).addEventListener("input", () => invalidate());
   q("soilCalculate").addEventListener("click", async () => {
     invalidate();
@@ -152,4 +154,5 @@ export function mountScienceModules({ api, i18n }) {
     }
     if (soilReport) renderSoil(soilReport);
   });
+  return { activateSoil };
 }

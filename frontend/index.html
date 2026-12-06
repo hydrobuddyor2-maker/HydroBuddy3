@@ -205,7 +205,7 @@
           <div class="rail-card-heading" id="contextToolsTitle" data-i18n="contextTools.title">Crop and environment</div>
           <div class="context-tool-grid" aria-describedby="contextToolsAvailability">
             <button type="button" class="context-tool" id="openPlantTissue" data-shell-view="tissue" data-i18n="contextTools.tissue">Plant tissue</button>
-            <button type="button" class="context-tool" id="openSoilTest" data-i18n="contextTools.soil">Soil test</button>
+            <button type="button" class="context-tool" id="openSoilTest" data-shell-view="soil" data-i18n="contextTools.soil">Soil test</button>
             <button type="button" class="context-tool" id="openClimate" aria-describedby="contextToolsClimate">
               <span data-i18n="contextTools.climate">Climate</span>
               <small id="contextToolsClimate" data-i18n="contextTools.climateMeasurements">Temperature, relative humidity and VPD</small>
@@ -944,6 +944,20 @@
           <div class="table-wrap table-wrap--editor" id="fertilizerEditorTableWrap"></div>
         </section>
       </div>
+    <section id="soilTestDialog" class="block is-hidden" data-panel-anchor="soil" aria-labelledby="soilTestTitle" data-testid="soil-test-view">
+      <h2 id="soilTestTitle" data-i18n="contextTools.soil">Soil test</h2>
+      <p data-i18n="science.localNotice">Local calculation; no internet required.</p>
+      <label><span data-i18n="science.reference">Reference</span> <select id="soilReference"><option value="" data-i18n="science.none">Not specified</option><option value="iran_calcareous_olsen" data-i18n="science.iran">Iran, calcareous soil / Olsen</option><option value="fao_mediterranean_greenhouse" data-i18n="science.fao">FAO Mediterranean greenhouse</option></select></label>
+      <label><span data-i18n="science.crop">Crop</span> <input id="soilCrop" maxlength="160" /></label>
+      <label><span data-i18n="science.stage">Growth stage</span> <input id="soilStage" maxlength="160" /></label>
+      <label><span data-i18n="science.depth">Sample depth (cm)</span> <input id="soilDepthStart" inputmode="decimal" /> — <input id="soilDepthEnd" inputmode="decimal" /></label>
+      <p data-i18n="science.blank">Blank = unknown; enter zero only if measured.</p>
+      <table id="soilMeasurements"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="science.value">Value</th><th data-i18n="science.method">Method</th></tr></thead><tbody></tbody></table>
+      <button type="button" id="soilCalculate" data-i18n="tissue.calculate">Calculate</button>
+      <button type="button" id="soilReset" data-i18n="tissue.reset">Reset</button>
+      <button type="button" id="soilExport" disabled data-i18n="science.export">Export report (JSON)</button>
+      <p id="soilStatus" role="status"></p><div id="soilResult"></div>
+    </section>
     <section id="plantTissueDialog" class="block is-hidden" data-panel-anchor="tissue" aria-labelledby="plantTissueTitle" data-testid="plant-tissue-view">
       <h2 id="plantTissueTitle" data-i18n="contextTools.tissue">Plant tissue</h2>
       <p data-i18n="tissue.scope">Reference composition and dry matter WUE; not a deficiency diagnosis.</p>
@@ -1092,21 +1106,7 @@
       <div id="landOutput" aria-live="polite"></div>
       <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
     </dialog>
-    <dialog id="soilTestDialog" class="solver-history-dialog science-dialog" aria-labelledby="soilTestTitle">
-      <h2 id="soilTestTitle" data-i18n="contextTools.soil">Soil test</h2>
-      <p data-i18n="science.localNotice">Local calculation; no internet required.</p>
-      <label><span data-i18n="science.reference">Reference</span> <select id="soilReference"><option value="" data-i18n="science.none">Not specified</option><option value="iran_calcareous_olsen" data-i18n="science.iran">Iran, calcareous soil / Olsen</option><option value="fao_mediterranean_greenhouse" data-i18n="science.fao">FAO Mediterranean greenhouse</option></select></label>
-      <label><span data-i18n="science.crop">Crop</span> <input id="soilCrop" maxlength="160" /></label>
-      <label><span data-i18n="science.stage">Growth stage</span> <input id="soilStage" maxlength="160" /></label>
-      <label><span data-i18n="science.depth">Sample depth (cm)</span> <input id="soilDepthStart" inputmode="decimal" /> — <input id="soilDepthEnd" inputmode="decimal" /></label>
-      <p data-i18n="science.blank">Blank = unknown; enter zero only if measured.</p>
-      <table id="soilMeasurements"><thead><tr><th data-i18n="tissue.element">Element</th><th data-i18n="science.value">Value</th><th data-i18n="science.method">Method</th></tr></thead><tbody></tbody></table>
-      <button type="button" id="soilCalculate" data-i18n="tissue.calculate">Calculate</button>
-      <button type="button" id="soilReset" data-i18n="tissue.reset">Reset</button>
-      <button type="button" id="soilExport" disabled data-i18n="science.export">Export report (JSON)</button>
-      <p id="soilStatus" role="status"></p><div id="soilResult"></div>
-      <form method="dialog"><button data-i18n="tissue.close">Close</button></form>
-    </dialog>
+
     <dialog id="climateDialog" class="solver-history-dialog science-dialog climate-workspace" aria-labelledby="climateTitle">
       <header class="climate-heading">
         <h2 id="climateTitle" data-i18n="contextTools.climate">Climate</h2>
