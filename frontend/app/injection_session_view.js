@@ -459,6 +459,7 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
     return value;
   }
   const checked = id => fields.get(id).checked;
+  const observationTime = key => raw(key + "_time") ? number(key + "_time") : number("sampled_at_s");
   let boundProfile = null;
   function read(gateway) {
     const equipment = getEquipment();
@@ -489,7 +490,7 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
         if (!unit) throw new Error("Missing meter calibration · " + key);
         session.samples[key] = { raw: number(key + "_raw"), raw_unit: unit,
           quality: checked(key + "_good") ? "good" : "unknown",
-          sampled_at_s: raw(key + "_time") ? number(key + "_time") : number("sampled_at_s") };
+          sampled_at_s: observationTime(key) };
       }
       if (["epoch", "start", "previous", "current"].some(name => raw(key + "_" + name))) {
         const epoch = required(key + "_epoch");
@@ -508,7 +509,7 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
       if (!gateway && raw(key + "_value")) {
         mode_settings[key + "_reading"] = {
           unit, value: number(key + "_value"), quality: checked(key + "_valid") ? "good" : "unknown",
-          sampled_at_s: raw(key + "_time") ? number(key + "_time") : number("sampled_at_s"),
+          sampled_at_s: observationTime(key),
           ...(key.startsWith("ec") ? { temperature_basis_c: 25 } : {}),
         };
       }

@@ -291,6 +291,18 @@ def test_retention_failure_reports_failure_after_preferences_are_persisted(api_c
     assert load_user_preferences()["solver_history_limit"] == 10
 
 
+def test_corrupt_history_retention_preserves_original_and_reports_conflict(api_client, monkeypatch, tmp_path):
+    history = tmp_path / "history.jsonl"
+    original = b'{"incomplete":'
+    history.write_bytes(original)
+    monkeypatch.setattr(api_app, "_solver_history_path", lambda: history)
+    response = api_client.put("/preferences", json={"solver_history_limit": 10})
+    assert response.status_code == 409
+    assert "original file preserved" in response.json()["detail"]
+    assert history.read_bytes() == original
+    assert load_user_preferences()["solver_history_limit"] == 10
+
+
 def test_preference_reader_and_atomic_writer_do_not_overlap(monkeypatch, tmp_path) -> None:
     monkeypatch.setattr(paths, "app_root", lambda: tmp_path)
     save_user_preferences({"theme": "soil"})

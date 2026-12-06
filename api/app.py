@@ -871,12 +871,12 @@ def put_preferences(payload: PreferencesPayload) -> dict[str, Any]:
     with _preferences_lock:
         preferences = load_user_preferences()
         preferences.update(updates)
+        save_user_preferences(preferences)
         if "solver_history_limit" in updates:
             try:
                 trim_solver_history(_solver_history_path(), _effective_solver_history_limit(preferences))
             except SolverHistoryReadError as exc:
                 raise HTTPException(status_code=409, detail=str(exc)) from exc
-        save_user_preferences(preferences)
     return preferences
 
 
