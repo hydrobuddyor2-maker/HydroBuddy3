@@ -491,7 +491,7 @@ jobs:
           notes_path=".github/release-notes/${GITHUB_REF_NAME}.md"
           test -n "${release_version}"
           test -f "${notes_path}"
-          echo "name=Horticalc ${release_version}" >> "$GITHUB_OUTPUT"
+          echo "name=Agrinest NutriLab ${release_version}" >> "$GITHUB_OUTPUT"
           echo "notes_path=${notes_path}" >> "$GITHUB_OUTPUT"
 
       - name: Download verified artifacts

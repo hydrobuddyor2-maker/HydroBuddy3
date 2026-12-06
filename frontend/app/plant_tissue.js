@@ -365,7 +365,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "horticalc-plant-tissue.csv";
+    link.download = "agrinest-nutrilab-plant-tissue.csv";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

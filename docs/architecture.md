@@ -1,6 +1,6 @@
 # Architecture
 
-Horticalc is a local desktop application with a browser-based interface and a
+Agrinest NutriLab is a local desktop application with a browser-based interface and a
 Python calculation core. The runtime has five boundaries:
 
 1. static UI in `frontend/`;
@@ -131,7 +131,7 @@ display units, locale, navigation, and transient interaction state.
 
 ## Packaging boundary
 
-PyInstaller produces an onedir application containing Python, Horticalc,
+PyInstaller produces an onedir application containing Python, Agrinest NutriLab,
 frontend assets, data, recipes, the portable README, and the license. Windows
 adds an Inno Setup installer. Linux deliberately relies on the target system's
 coherent GTK/WebKitGTK stack instead of bundling a partial renderer stack.

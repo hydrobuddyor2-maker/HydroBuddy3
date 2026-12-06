@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-WINDOW_TITLE = "Horticalc GUI"
+WINDOW_TITLE = "Agrinest NutriLab"
 
 
 def wait_until(predicate, timeout_seconds: float, description: str):
@@ -114,7 +114,7 @@ def run_gui_smoke(executable: Path, app_root: Path) -> None:
                     f"{second_launch.stdout}{second_launch.stderr}"
                 )
             if process.poll() is not None:
-                raise RuntimeError("Primary Horticalc process exited during second-instance activation")
+                raise RuntimeError("Primary Agrinest NutriLab process exited during second-instance activation")
             current_lock = json.loads(lock_path.read_text(encoding="utf-8"))
             if current_lock.get("pid") != process.pid:
                 raise RuntimeError("Second launch replaced the primary launcher lock")
@@ -136,7 +136,7 @@ def run_gui_smoke(executable: Path, app_root: Path) -> None:
             subprocess.run(["wmctrl", "-ic", hex(int(window_id))], check=True)
             process.wait(timeout=20)
             if process.returncode != 0:
-                raise RuntimeError(f"Horticalc exited with status {process.returncode}")
+                raise RuntimeError(f"Agrinest NutriLab exited with status {process.returncode}")
             wait_until(lambda: not lock_path.exists(), 10, "launcher lock removal")
             wait_until(lambda: not health_ok(port), 10, "local API shutdown")
         except Exception:

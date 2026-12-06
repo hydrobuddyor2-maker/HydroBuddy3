@@ -172,7 +172,7 @@ export function mountLandAssessment({ i18n }) {
   q("landExport").addEventListener("click",()=>{
     if(!record)return;
     const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
-    const a=document.createElement("a");a.href=url;a.download="horticalc-land.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=document.createElement("a");a.href=url;a.download="agrinest-nutrilab-land.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   q("landImport").addEventListener("change",async()=>{
     const file=q("landImport").files[0];if(!file)return;

@@ -16,14 +16,15 @@
 
 [Setup]
 AppId={{50DF7813-DAE5-4976-8B13-6D677CF44660}
-AppName=Horticalc
+AppName=Agrinest NutriLab
 AppVersion={#AppVersion}
-AppPublisher=Horticalc Open Source Project
+AppPublisher=Agrinest
 AppPublisherURL=https://github.com/onethree7/Horticalc
 AppSupportURL=https://github.com/onethree7/Horticalc/issues
 AppUpdatesURL=https://github.com/onethree7/Horticalc/releases
 DefaultDirName={localappdata}\Programs\Horticalc
-DefaultGroupName=Horticalc
+DefaultGroupName=Agrinest NutriLab
+UsePreviousGroup=no
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir={#OutputDir}
@@ -46,6 +47,8 @@ UninstallDisplayIcon={app}\Horticalc.exe
 SetupLogging=yes
 
 [InstallDelete]
+Type: files; Name: "{userprograms}\Horticalc\Horticalc.lnk"
+Type: files; Name: "{autodesktop}\Horticalc.lnk"
 Type: filesandordirs; Name: "{app}\_internal"
 Type: filesandordirs; Name: "{app}\frontend"
 Type: filesandordirs; Name: "{app}\data"
@@ -55,8 +58,8 @@ Type: filesandordirs; Name: "{app}\user\webview\EBWebView\Default\Code Cache"
 Type: files; Name: "{app}\Horticalc.exe"
 Type: files; Name: "{app}\README.txt"
 Type: files; Name: "{app}\LICENSE"
-Type: files; Name: "{group}\Horticalc.lnk"; Tasks: not startmenuicon
-Type: files; Name: "{autodesktop}\Horticalc.lnk"; Tasks: not desktopicon
+Type: files; Name: "{group}\Agrinest NutriLab.lnk"; Tasks: not startmenuicon
+Type: files; Name: "{autodesktop}\Agrinest NutriLab.lnk"; Tasks: not desktopicon
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -69,11 +72,11 @@ Name: "startmenuicon"; Description: "Create a Start Menu shortcut"; GroupDescrip
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"; Flags: unchecked
 
 [Icons]
-Name: "{group}\Horticalc"; Filename: "{app}\Horticalc.exe"; WorkingDir: "{app}"; Tasks: startmenuicon
-Name: "{autodesktop}\Horticalc"; Filename: "{app}\Horticalc.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{group}\Agrinest NutriLab"; Filename: "{app}\Horticalc.exe"; WorkingDir: "{app}"; Tasks: startmenuicon
+Name: "{autodesktop}\Agrinest NutriLab"; Filename: "{app}\Horticalc.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Horticalc.exe"; Description: "Launch Horticalc"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Horticalc.exe"; Description: "Launch Agrinest NutriLab"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\logs"
@@ -116,14 +119,14 @@ begin
     ExistingVersion := 'an earlier version';
 
   ExistingDescription :=
-    'Setup found Horticalc ' + ExistingVersion + ' installed at:' + #13#10 +
+    'Setup found Agrinest NutriLab ' + ExistingVersion + ' installed at:' + #13#10 +
     ExistingInstallPath + #13#10#13#10 +
     'Installing this version or uninstalling preserves the user folder and its saved data.';
   MaintenancePage := CreateInputOptionPage(wpWelcome,
-    'Horticalc maintenance', 'Choose an installation action',
+    'Agrinest NutriLab maintenance', 'Choose an installation action',
     ExistingDescription, True, False);
-  MaintenancePage.Add('Install Horticalc version {#AppVersion}');
-  MaintenancePage.Add('Uninstall Horticalc and close Setup');
+  MaintenancePage.Add('Install Agrinest NutriLab version {#AppVersion}');
+  MaintenancePage.Add('Uninstall Agrinest NutriLab and close Setup');
   MaintenancePage.SelectedValueIndex := 0;
   WizardForm.DirEdit.Text := ExistingInstallPath;
 end;
@@ -150,11 +153,11 @@ begin
   Result := False;
   if (ExistingUninstaller = '') or not FileExists(ExistingUninstaller) then
   begin
-    MsgBox('The registered Horticalc uninstaller could not be found. ' +
+    MsgBox('The registered Agrinest NutriLab uninstaller could not be found. ' +
       'Installation remains available.', mbError, MB_OK);
     Exit;
   end;
-  if MsgBox('Horticalc will be uninstalled from:' + #13#10 +
+  if MsgBox('Agrinest NutriLab will be uninstalled from:' + #13#10 +
     ExistingInstallPath + #13#10#13#10 +
     'The user folder and its saved data will be preserved. Continue?',
     mbConfirmation, MB_YESNO) <> IDYES then
@@ -165,13 +168,13 @@ begin
     ExistingInstallPath, SW_SHOWNORMAL, ewWaitUntilTerminated,
     ResultCode) then
   begin
-    MsgBox('The Horticalc uninstaller could not be started.' + #13#10 +
+    MsgBox('The Agrinest NutriLab uninstaller could not be started.' + #13#10 +
       SysErrorMessage(ResultCode), mbError, MB_OK);
     Exit;
   end;
   if ResultCode <> 0 then
   begin
-    MsgBox('Horticalc was not uninstalled. The uninstaller returned exit code ' +
+    MsgBox('Agrinest NutriLab was not uninstalled. The uninstaller returned exit code ' +
       IntToStr(ResultCode) + '. Installation remains available.', mbError, MB_OK);
     Exit;
   end;

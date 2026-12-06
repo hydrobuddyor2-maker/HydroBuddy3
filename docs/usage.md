@@ -1,6 +1,6 @@
-# Using Horticalc
+# Using Agrinest NutriLab
 
-Horticalc opens as a native desktop application. Calculator, Solver, water
+Agrinest NutriLab opens as a native desktop application. Calculator, Solver, water
 analysis, fertilizer editing and stock preparation share the same batch volume,
 water, fertilizer catalogue, units, and saved profiles. At narrow widths the
 same workflow menu adapts to a two- or three-column touch layout, and selecting
@@ -232,7 +232,7 @@ The **RO-water proportion** is the percentage of the final batch supplied
 by RO water. Enable **Use measured RO-water analysis** to enter the second
 source independently. Leave unmeasured values blank and enter zero only when
 the analysis reports zero. A water profile saves the two analyses and the
-blend percentage together. With measured RO analysis disabled, Horticalc
+blend percentage together. With measured RO analysis disabled, Agrinest NutriLab
 uses the existing pure-water assumption for the RO fraction.
 
 In Solver, expand **Nutrient limits (mg/L)** to set independent minimum and
@@ -278,7 +278,7 @@ Solver setup** to include batch volume, the current well and RO analyses,
 RO-water proportion, allowed fertilizers, fixed doses, urea mode, and solver
 settings. The saved analyses are used even if a named water profile is later
 edited. Older setups with only a profile name still load that named profile.
-Loading with the option disabled changes only the targets. Horticalc checks
+Loading with the option disabled changes only the targets. Agrinest NutriLab checks
 referenced water and fertilizer names before replacing the current setup.
 When a history entry includes a verifiable snapshot, restoring its settings
 requires matching fertilizer definitions and dose limits. The recorded
@@ -327,7 +327,7 @@ the old dialog. Copy and Restore use the run currently displayed.
 Configuration controls volume, solid-dose and liquid-dose display units, theme,
 language, UI scale, and Solver-history retention. Use `Ctrl`+`+` and `Ctrl`+`-`
 to change the UI scale or `Ctrl`+`0` to return to 100%. `Ctrl` plus the mouse
-wheel uses the same scale steps. Horticalc provides German, English, Dutch,
+wheel uses the same scale steps. Agrinest NutriLab provides German, English, Dutch,
 Spanish, and Simplified Chinese UI text. Data keys, element symbols, file
 formats, and API fields remain unchanged when the language changes.
 
@@ -338,14 +338,14 @@ confirmed values.
 
 ## Files and backups
 
-Horticalc keeps shipped defaults in `data/` and `recipes/`. Your edits,
+Agrinest NutriLab keeps shipped defaults in `data/` and `recipes/`. Your edits,
 preferences, profiles, recipes, and Solver history are stored below `user/`;
 logs are stored below `logs/`. These directories sit beside the executable in
 a packaged application and below the repository root in development.
 
-Back up `user/` to preserve your work. To test a clean state, close Horticalc,
+Back up `user/` to preserve your work. To test a clean state, close Agrinest NutriLab,
 rename `user/`, and start the application again. Restore the original directory
-only while Horticalc is closed.
+only while Agrinest NutriLab is closed.
 
 ## Startup problems
 

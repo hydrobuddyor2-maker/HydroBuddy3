@@ -24,7 +24,7 @@ def version_info(version: str) -> str:
     tuple_text = ", ".join(str(part) for part in filevers)
     return f"""# UTF-8
 #
-# PyInstaller Windows version resource for Horticalc.
+# PyInstaller Windows version resource for Agrinest NutriLab.
 VSVersionInfo(
   ffi=FixedFileInfo(
     filevers=({tuple_text}),
@@ -41,12 +41,12 @@ VSVersionInfo(
       StringTable(
         '040904b0',
         [
-          StringStruct('CompanyName', 'Horticalc Open Source Project'),
-          StringStruct('FileDescription', 'Horticalc local fertilizer calculator'),
+          StringStruct('CompanyName', 'Agrinest'),
+          StringStruct('FileDescription', 'Agrinest NutriLab plant nutrition and laboratory analysis'),
           StringStruct('FileVersion', '{product_version}'),
           StringStruct('InternalName', 'Horticalc'),
           StringStruct('OriginalFilename', 'Horticalc.exe'),
-          StringStruct('ProductName', 'Horticalc'),
+          StringStruct('ProductName', 'Agrinest NutriLab'),
           StringStruct('ProductVersion', '{product_version}')
         ]
       )

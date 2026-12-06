@@ -259,7 +259,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  q("soilExport").addEventListener("click", () => exportReport(soilReport, "horticalc-soil-report.json"));
+  q("soilExport").addEventListener("click", () => exportReport(soilReport, "agrinest-nutrilab-soil-report.json"));
   mountClimateWorkspace({ api, i18n, exportReport });
   i18n.onLocaleChange(() => {
     sampleOptions(q("soilSavedSample").value);

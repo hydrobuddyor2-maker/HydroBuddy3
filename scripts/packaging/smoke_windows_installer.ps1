@@ -18,10 +18,10 @@ if (Test-Path -LiteralPath $installRootPath) {
 }
 $uninstallRegistryKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{50DF7813-DAE5-4976-8B13-6D677CF44660}_is1"
 if (Test-Path -LiteralPath $uninstallRegistryKey) {
-    throw "Refusing to run the installer smoke test while Horticalc is already registered for this user."
+    throw "Refusing to run the installer smoke test while Agrinest NutriLab is already registered for this user."
 }
-$startMenuShortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "Horticalc/Horticalc.lnk"
-$desktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "Horticalc.lnk"
+$startMenuShortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "Agrinest NutriLab/Agrinest NutriLab.lnk"
+$desktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "Agrinest NutriLab.lnk"
 
 function Invoke-ExecutableAndWait {
     param(
