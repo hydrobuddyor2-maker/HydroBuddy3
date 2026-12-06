@@ -10,7 +10,7 @@ export async function copyText(text, failureMessage = "Copy failed") {
   textArea.style.position = "fixed";
   textArea.style.opacity = "0";
   // A modal dialog makes elements outside it inert.
-  const container = previous?.closest("dialog[open]") || document.body;
+  const container = previous?.closest("dialog[open]") || document.querySelector("dialog[open]") || document.body;
   container.appendChild(textArea);
   try {
     textArea.focus({ preventScroll: true });
