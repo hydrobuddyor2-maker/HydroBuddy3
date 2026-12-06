@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 50
+    assert len(bank.json()["references"]) == 55
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
@@ -209,3 +209,28 @@ def test_greenhouse_published_toxicity(api_client, reference_id, element, bounda
         assert response.status_code == 200, response.text
         row = next(row for row in response.json()["rows"] if row["element"] == element)
         assert row["status"] == expected
+
+
+@pytest.mark.parametrize(
+    "reference_id,boundary",
+    [
+        ("psu_eggplant", 300.0),
+        ("psu_pepper", 325.0),
+        ("psu_cucumber", 200.0),
+        ("psu_lettuce", 60.0),
+        ("psu_tomato", 90.0),
+    ],
+)
+def test_penn_state_excess_is_not_toxicity(reference_id, boundary):
+    result = diagnose(
+        DiagnosisRequest(
+            reference_id=reference_id,
+            composition={"B": boundary + 1},
+            sample_matches_reference=True,
+            possible_spray_contamination=False,
+        )
+    )
+    row = next(row for row in result["rows"] if row["element"] == "B")
+    assert row["status"] == "excess"
+    assert len(row["rule"]) == 4
+    assert result["field_use_approved"] is False

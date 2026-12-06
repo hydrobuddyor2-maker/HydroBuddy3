@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "rule_fields": [
     "deficient_below",
     "sufficient_min",
@@ -4138,6 +4138,411 @@
           0.5,
           3,
           null
+        ]
+      }
+    },
+    {
+      "id": "psu_eggplant",
+      "label_key": "psu_eggplant",
+      "scope_key": "psuScreenScope",
+      "crop": "eggplant",
+      "cultivar": null,
+      "stage": "early_bloom",
+      "organ": "third_or_fourth_leaf_from_tip",
+      "sample_basis": "dry_matter",
+      "source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/interpretive-nutrient-levels-for-plant-analysis/eggplant-any",
+      "sampling_source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/instructions-for-taking-samples-for-plant-analysis",
+      "evidence": "Penn State Agricultural Analytical Services Lab crop-general interpretive levels. Normal and High columns used as screening range endpoints, Excessive as the upper screening cutoff. Low is not equated with critical deficiency; Excessive is not equated with proven toxicity. Sampling context from Penn State instructions; not local greenhouse calibration.",
+      "rules": {
+        "N": [
+          null,
+          4.2,
+          5,
+          7.5
+        ],
+        "P": [
+          null,
+          0.3,
+          0.6,
+          2
+        ],
+        "K": [
+          null,
+          3.5,
+          5,
+          8
+        ],
+        "Ca": [
+          null,
+          0.8,
+          1.5,
+          4
+        ],
+        "Mg": [
+          null,
+          0.25,
+          0.6,
+          2
+        ],
+        "S": [
+          null,
+          0.4,
+          0.6,
+          2
+        ],
+        "Mn": [
+          null,
+          50,
+          100,
+          500
+        ],
+        "Fe": [
+          null,
+          50,
+          100,
+          800
+        ],
+        "Cu": [
+          null,
+          5,
+          10,
+          200
+        ],
+        "B": [
+          null,
+          20,
+          40,
+          300
+        ],
+        "Zn": [
+          null,
+          20,
+          50,
+          500
+        ]
+      }
+    },
+    {
+      "id": "psu_pepper",
+      "label_key": "psu_pepper",
+      "scope_key": "psuScreenScope",
+      "crop": "bell_pepper",
+      "cultivar": null,
+      "stage": "early_bloom",
+      "organ": "third_or_fourth_leaf_from_tip",
+      "sample_basis": "dry_matter",
+      "source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/interpretive-nutrient-levels-for-plant-analysis/peppers-any",
+      "sampling_source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/instructions-for-taking-samples-for-plant-analysis",
+      "evidence": "Penn State Agricultural Analytical Services Lab crop-general interpretive levels. Normal and High columns used as screening range endpoints, Excessive as the upper screening cutoff. Low is not equated with critical deficiency; Excessive is not equated with proven toxicity. Sampling context from Penn State instructions; not local greenhouse calibration.",
+      "rules": {
+        "N": [
+          null,
+          3,
+          4.5,
+          5.5
+        ],
+        "P": [
+          null,
+          0.3,
+          0.7,
+          2
+        ],
+        "K": [
+          null,
+          2.5,
+          5,
+          8
+        ],
+        "Ca": [
+          null,
+          0.6,
+          1.5,
+          2
+        ],
+        "Mg": [
+          null,
+          0.3,
+          1,
+          2.5
+        ],
+        "S": [
+          null,
+          0.3,
+          0.6,
+          2
+        ],
+        "Mn": [
+          null,
+          30,
+          150,
+          500
+        ],
+        "Fe": [
+          null,
+          30,
+          150,
+          500
+        ],
+        "Cu": [
+          null,
+          5,
+          15,
+          40
+        ],
+        "B": [
+          null,
+          20,
+          70,
+          325
+        ],
+        "Zn": [
+          null,
+          25,
+          100,
+          300
+        ]
+      }
+    },
+    {
+      "id": "psu_cucumber",
+      "label_key": "psu_cucumber",
+      "scope_key": "psuScreenScope",
+      "crop": "cucumber",
+      "cultivar": null,
+      "stage": "early_growth",
+      "organ": "newest_expanded_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/interpretive-nutrient-levels-for-plant-analysis/cucumber-any",
+      "sampling_source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/instructions-for-taking-samples-for-plant-analysis",
+      "evidence": "Penn State Agricultural Analytical Services Lab crop-general interpretive levels. Normal and High columns used as screening range endpoints, Excessive as the upper screening cutoff. Low is not equated with critical deficiency; Excessive is not equated with proven toxicity. Sampling context from Penn State instructions; not local greenhouse calibration.",
+      "rules": {
+        "N": [
+          null,
+          4.3,
+          6.01,
+          9.99
+        ],
+        "P": [
+          null,
+          0.3,
+          1.26,
+          4
+        ],
+        "K": [
+          null,
+          3.1,
+          5.51,
+          9.99
+        ],
+        "Ca": [
+          null,
+          1.4,
+          4.01,
+          8
+        ],
+        "Mg": [
+          null,
+          0.3,
+          1.01,
+          3
+        ],
+        "S": [
+          null,
+          0.4,
+          0.71,
+          2
+        ],
+        "Mn": [
+          null,
+          50,
+          301,
+          500
+        ],
+        "Fe": [
+          null,
+          50,
+          301,
+          900
+        ],
+        "Cu": [
+          null,
+          7,
+          20,
+          75
+        ],
+        "B": [
+          null,
+          25,
+          100,
+          200
+        ],
+        "Zn": [
+          null,
+          25,
+          200,
+          400
+        ]
+      }
+    },
+    {
+      "id": "psu_lettuce",
+      "label_key": "psu_lettuce",
+      "scope_key": "psuScreenScope",
+      "crop": "lettuce",
+      "cultivar": null,
+      "stage": "older_greenhouse_plant",
+      "organ": "one_old_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/interpretive-nutrient-levels-for-plant-analysis/lettuce-any",
+      "sampling_source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/instructions-for-taking-samples-for-plant-analysis",
+      "evidence": "Penn State Agricultural Analytical Services Lab crop-general interpretive levels. Normal and High columns used as screening range endpoints, Excessive as the upper screening cutoff. Low is not equated with critical deficiency; Excessive is not equated with proven toxicity. Sampling context from Penn State instructions; not local greenhouse calibration.",
+      "rules": {
+        "N": [
+          null,
+          4.38,
+          5.79,
+          6.89
+        ],
+        "P": [
+          null,
+          0.58,
+          0.69,
+          1.31
+        ],
+        "K": [
+          null,
+          5.72,
+          8.82,
+          11.5
+        ],
+        "Ca": [
+          null,
+          0.79,
+          1.36,
+          1.91
+        ],
+        "Mg": [
+          null,
+          0.3,
+          0.56,
+          0.9
+        ],
+        "S": [
+          null,
+          0.2,
+          0.3,
+          0.4
+        ],
+        "Mn": [
+          null,
+          70,
+          167,
+          260
+        ],
+        "Fe": [
+          null,
+          78,
+          150,
+          250
+        ],
+        "Cu": [
+          null,
+          4.8,
+          10,
+          16
+        ],
+        "B": [
+          null,
+          25,
+          40,
+          60
+        ],
+        "Zn": [
+          null,
+          34,
+          66,
+          100
+        ]
+      }
+    },
+    {
+      "id": "psu_tomato",
+      "label_key": "psu_tomato",
+      "scope_key": "psuScreenScope",
+      "crop": "tomato",
+      "cultivar": null,
+      "stage": "early_bloom",
+      "organ": "third_or_fourth_leaf_from_tip",
+      "sample_basis": "dry_matter",
+      "source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/interpretive-nutrient-levels-for-plant-analysis/tomato-any",
+      "sampling_source": "https://agsci.psu.edu/aasl/plant-analysis/plant-tissue-total-analysis/instructions-for-taking-samples-for-plant-analysis",
+      "evidence": "Penn State Agricultural Analytical Services Lab crop-general interpretive levels. Normal and High columns used as screening range endpoints, Excessive as the upper screening cutoff. Low is not equated with critical deficiency; Excessive is not equated with proven toxicity. Sampling context from Penn State instructions; not local greenhouse calibration.",
+      "rules": {
+        "N": [
+          null,
+          3.75,
+          4.25,
+          5.5
+        ],
+        "P": [
+          null,
+          0.3,
+          0.52,
+          0.6
+        ],
+        "K": [
+          null,
+          2.3,
+          4.1,
+          5
+        ],
+        "Ca": [
+          null,
+          1,
+          4.75,
+          6.5
+        ],
+        "Mg": [
+          null,
+          0.55,
+          1,
+          1.25
+        ],
+        "S": [
+          null,
+          0.3,
+          1.21,
+          3
+        ],
+        "Mn": [
+          null,
+          30,
+          100,
+          500
+        ],
+        "Fe": [
+          null,
+          40,
+          100,
+          450
+        ],
+        "Cu": [
+          null,
+          10,
+          20,
+          35
+        ],
+        "B": [
+          null,
+          25,
+          45,
+          90
+        ],
+        "Zn": [
+          null,
+          25,
+          71,
+          72
         ]
       }
     }
