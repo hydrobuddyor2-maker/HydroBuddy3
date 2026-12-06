@@ -308,6 +308,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     } catch (error) { errorMessage(error); }
   }
   function reset() {
+    linkEnabled.checked = false;
     q("tissueDiagnosisName").value = "";
     q("tissueCultivar").value = "";
     q("tissueSampleMatch").checked = false;
@@ -399,6 +400,7 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
       const entry = savedDiagnoses[Number(selected)];
       const input = entry?.input;
       if (!input || !diagnosisRefs.some(ref => ref.id === input.reference_id)) throw new Error(t("invalid"));
+      linkEnabled.checked = false;
       diagnosisSelect.value = input.reference_id;
       showReference();
       q("tissueDiagnosisName").value = entry.name;
