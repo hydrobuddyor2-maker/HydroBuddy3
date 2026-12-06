@@ -61,7 +61,7 @@ test("Offline raster uses calibrated reflectance and excludes cloud/nodata",asyn
 
   // The original implementation counted an overflowing reflectance as valid
   // and returned NaN in the summary instead of reporting missing evidence.
-  const extreme=structuredClone(d);
+  const extreme=globalThis.structuredClone(d);
   extreme.bands.nir={...extreme.bands.nir,raw:pack([2,2,2]),scale:1e308,offset:0};
   extreme.bands.red={...extreme.bands.red,raw:pack([1,1,1]),scale:8e307,offset:0};
   let checked=rasterIndex(extreme,"ndvi");
