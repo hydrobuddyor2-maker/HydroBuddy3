@@ -61,6 +61,10 @@ def number(
         raise DeliveryError(code or "missing_field", f"{name} is required")
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise DeliveryError(code or type_code, f"{name} must be a number")
+    try:
+        value = float(value)
+    except OverflowError as exc:
+        raise DeliveryError(code or "invalid_value", f"{name} must be finite") from exc
     if not math.isfinite(value):
         raise DeliveryError(code or "invalid_value", f"{name} must be finite")
     if (
@@ -624,7 +628,10 @@ def _solve(totals, ph, *, phases=(), ionic_strength=None, temperature_c=25.0, pr
             x = logs + [solids.get(p, 0.0) for p in active]
             for iteration in range(150):
                 count += 1
-                residual, amounts, matrix = evaluate(x, True)
+                evaluated = evaluate(x, True)
+                if evaluated is None or not all(map(math.isfinite, evaluated[0])):
+                    raise nonconvergent("invalid equilibrium iterate", stage="newton", iteration=iteration + 1)
+                residual, amounts, matrix = evaluated
                 norm = max(map(abs, residual), default=0.0)
                 # A warm start can begin inside the tolerance with the
                 # previous state's residual; one Newton step restores
@@ -791,18 +798,11 @@ def calculate_equilibrium_ph(totals, *, phases, temperature_c=25.0, carbon_bound
         raise DeliveryError("invalid_totals", "analytical totals must be a mapping")
     if not temperature_supported(temperature_c):
         raise DeliveryError("temperature_out_of_range", "temperature outside the 5 to 45 C screening domain")
-    if (
-        isinstance(residual_charge, bool)
-        or not isinstance(residual_charge, (int, float))
-        or not math.isfinite(residual_charge)
-    ):
-        raise DeliveryError("invalid_value", "residual_charge must be finite (signed eq/kg water)")
+    residual_charge = number(residual_charge, "residual_charge", minimum=None, code="invalid_value")
     if isinstance(phases, (str, bytes)) or not isinstance(phases, Sequence):
         raise DeliveryError("invalid_type", "supply an explicit phase sequence, or [] for aqueous-only")
     phases = tuple(phases)
-    for value in totals.values():
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
-            raise DeliveryError("invalid_totals", "analytical totals must be finite nonnegative numbers")
+    totals = {name: number(value, "analytical total", code="invalid_totals") for name, value in totals.items()}
 
     last = []
 

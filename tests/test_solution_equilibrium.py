@@ -3,7 +3,7 @@ import pytest
 from horticalc.core import compute_solution
 from horticalc.data_io import load_molar_masses
 from horticalc.solution_chemistry import source_water_chemistry
-from horticalc.solution_equilibrium import assess_solution
+from horticalc.solution_equilibrium import DeliveryError, assess_solution, calculate_equilibrium_ph, number, solve
 
 
 def test_closed_carbon_calcite_against_flahax_phreeqc_fixture():
@@ -132,3 +132,26 @@ def test_source_water_estimates_solvent_only_when_missing():
     assert estimated["solvent_basis"] == "estimated_1_kg_per_l"
     assert explicit["solvent_basis"] == "supplied"
     assert estimated["derived_evidence"] == explicit["derived_evidence"]
+
+
+@pytest.mark.parametrize("value", [10**400, -(10**400)])
+def test_equilibrium_numeric_validation_rejects_unrepresentable_integers(value):
+    with pytest.raises(DeliveryError) as error:
+        number(value, "test", minimum=None)
+    assert error.value.code == "invalid_value"
+
+
+def test_equilibrium_rejects_unrepresentable_analytical_total_on_both_ph_paths():
+    totals = {"CO3-2": 0, "K+": 10**400}
+    with pytest.raises(DeliveryError) as fixed:
+        solve(totals, 7)
+    assert fixed.value.code == "invalid_totals"
+    with pytest.raises(DeliveryError) as calculated:
+        calculate_equilibrium_ph(totals, phases=())
+    assert calculated.value.code == "invalid_totals"
+
+
+def test_equilibrium_rejects_unrepresentable_residual_charge():
+    with pytest.raises(DeliveryError) as error:
+        calculate_equilibrium_ph({"CO3-2": 0}, phases=(), residual_charge=10**400)
+    assert error.value.code == "invalid_value"
