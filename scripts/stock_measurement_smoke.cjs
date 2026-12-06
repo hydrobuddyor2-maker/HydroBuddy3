@@ -98,6 +98,30 @@ async function assertManualObservationGap(page, profile) {
     assert.equal(report.mode_review.industrial_readiness.execution_authorized, false);
     await page.locator("#stockSessionState", { hasText: "Stop required" }).waitFor();
   }
+  for (const [channel, amount, time] of [["main", "0.96", ""], ["A", "0.02", "۹۹"], ["B", "0.02", "۱۰۱"]]) {
+    const raw = page.locator("#stockObservation_" + channel + "_raw");
+    const group = page.locator("#stockObservationForm details").filter({ has: raw });
+    if (!(await group.evaluate(element => element.open))) await group.locator(":scope > summary").click();
+    await raw.fill(amount);
+    await page.locator("#stockObservation_" + channel + "_good").check();
+    await page.locator("#stockObservation_" + channel + "_time").fill(time);
+  }
+  const skew = page.waitForResponse(response => response.url().endsWith("/stock-solutions/plan")
+    && response.request().postDataJSON().session_preview?.session_id === "manual-form-gap");
+  await page.locator("#stockSessionCalculate").click();
+  const skewResponse = await skew;
+  assert.equal(skewResponse.status(), 200, await skewResponse.text());
+  const samples = skewResponse.request().postDataJSON().session_preview.samples;
+  assert.equal(samples.main.sampled_at_s, 100);
+  assert.equal(samples.A.sampled_at_s, 99);
+  assert.equal(samples.B.sampled_at_s, 101);
+  const review = (await skewResponse.json()).session_preview;
+  assert.equal(review.stop_required, true);
+  assert.ok(review.stop_reasons.includes("channel_sample_skew_exceeds_declared_limit"));
+  assert.equal(review.hardware_command, false);
+  await page.locator("#stockSessionState", { hasText: "Stop required" }).waitFor();
+  await page.locator("#stockObservationReset").click();
+  assert.equal(await page.locator("#stockObservation_A_time").inputValue(), "");
 }
 
 async function assertMalformedInjectionDraft(page) {

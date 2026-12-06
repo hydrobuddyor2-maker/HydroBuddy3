@@ -428,6 +428,7 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
     const group = document.createElement("details");
     group.append(textElement("summary", industrialText(t, "Meter · ") + key));
     field(group, key + "_raw", t("industrial.form.rawReading"));
+    field(group, key + "_time", t("industrial.form.observationTime"));
     field(group, key + "_good", t("industrial.form.readingQuality"), "checkbox");
     field(group, key + "_epoch", t("industrial.form.counterEpoch"), "text");
     for (const name of ["start", "previous", "current"]) field(group, key + "_" + name, industrialText(t, name + " pulse count"));
@@ -487,7 +488,8 @@ function observationForm({ textElement, clear, input, getEquipment, channels, di
       if (!gateway && raw(key + "_raw")) {
         if (!unit) throw new Error("Missing meter calibration · " + key);
         session.samples[key] = { raw: number(key + "_raw"), raw_unit: unit,
-          quality: checked(key + "_good") ? "good" : "unknown", sampled_at_s: number("sampled_at_s") };
+          quality: checked(key + "_good") ? "good" : "unknown",
+          sampled_at_s: raw(key + "_time") ? number(key + "_time") : number("sampled_at_s") };
       }
       if (["epoch", "start", "previous", "current"].some(name => raw(key + "_" + name))) {
         const epoch = required(key + "_epoch");
@@ -617,7 +619,8 @@ export function createSessionPreviewView({ getEquipment = () => null, direct = f
     gatewayStatus.textContent = t("stock.gatewayPreviewSelected");
     clear();
   });
-  const targetLabel = textElement("label", "");
+  const targetLabel = textElement("div", "");
+  targetLabel.id = "stockSessionChannelTargets";
   const targetCaption = textElement("span", "");
   const channelFields = document.createElement("span");
   targetLabel.append(targetCaption, channelFields);
@@ -637,6 +640,7 @@ export function createSessionPreviewView({ getEquipment = () => null, direct = f
       const field = document.createElement("input");
       field.inputMode = "decimal";
       field.dataset.channel = tank;
+      field.id = "stockSessionTarget-" + mode.value + "-" + tank;
       field.placeholder = t("industrial.useRecipe");
       field.value = drafts.get(displayedMode)?.get(tank) ?? "";
       field.setAttribute("aria-label", tank + " · " + targetCaption.textContent);
