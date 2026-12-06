@@ -160,10 +160,14 @@ async function verifyTissue(page) {
 }
 
 async function copyNutritionReport(page) {
+  const copied = page.locator("#copySolverResultsStatus", { hasText: "Copied" });
+  await copied.waitFor({ state: "detached" });
   await page.evaluate(() => globalThis.navigator.clipboard.writeText(""));
   await page.locator("#copySolverResults").click();
-  await page.waitForFunction(async () => Boolean(await globalThis.navigator.clipboard.readText()));
-  return page.evaluate(() => globalThis.navigator.clipboard.readText());
+  await copied.waitFor();
+  const report = await page.evaluate(() => globalThis.navigator.clipboard.readText());
+  assert.ok(report.trim(), "The solver reported a successful copy without report text");
+  return report;
 }
 
 async function solveLinkedReport(page) {
