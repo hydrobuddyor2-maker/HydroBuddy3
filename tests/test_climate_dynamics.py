@@ -86,23 +86,28 @@ def test_dynamic_balance_continuous_at_zero_exchange(exchange):
 
 
 def test_dynamic_tiny_exchange_preserves_heating_in_api(api_client):
-    response = api_client.post("/climate/scenario", json={
-        "volume_m3": 500,
-        "thermal_capacity_kwh_k": 10,
-        "envelope_ua_kw_k": 1e-16,
-        "pressure_kpa": 101.3,
-        "indoor_temp_c": 30,
-        "indoor_rh_percent": 20,
-        "calibration_reference": "Measured effective thermal mass",
-        "steps": [{
-            "duration_minutes": 60,
-            "outside_temp_c": 20,
-            "outside_rh_percent": 40,
-            "airflow_m3_h": 0,
-            "net_sensible_gain_kw": 10,
-            "net_water_vapor_kg_h": 0,
-        }],
-    })
+    response = api_client.post(
+        "/climate/scenario",
+        json={
+            "volume_m3": 500,
+            "thermal_capacity_kwh_k": 10,
+            "envelope_ua_kw_k": 1e-16,
+            "pressure_kpa": 101.3,
+            "indoor_temp_c": 30,
+            "indoor_rh_percent": 20,
+            "calibration_reference": "Measured effective thermal mass",
+            "steps": [
+                {
+                    "duration_minutes": 60,
+                    "outside_temp_c": 20,
+                    "outside_rh_percent": 40,
+                    "airflow_m3_h": 0,
+                    "net_sensible_gain_kw": 10,
+                    "net_water_vapor_kg_h": 0,
+                },
+            ],
+        },
+    )
     assert response.status_code == 200, response.text
     result = response.json()
     assert result["termination"] is None
