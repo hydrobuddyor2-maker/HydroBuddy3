@@ -176,7 +176,13 @@ def english_report(result):
                 message = f"pH = {ph:g}; within the 6.2–7.5 screening interval, not a crop-specific optimum."
         elif code == "oc_screen":
             oc = rows["OC"]["value"]
-            category = "very low" if oc < 0.5 else "low" if oc < 1 else "above low-carbon screen; adequacy is context dependent"
+            category = (
+                "very low"
+                if oc < 0.5
+                else "low"
+                if oc < 1
+                else "above low-carbon screen; adequacy is context dependent"
+            )
             message = f"Organic carbon = {oc:g}%; {category}. Screening boundaries 0.5 and 1%. Review mature low-salt compost and phosphorus."
         elif code in {
             "sar_status",
