@@ -92,7 +92,9 @@ def test_opted_in_wue_real_solver_recalculates_targets_and_preserves_draft(api_c
     source = {"composition": {"N": 4.0, "K": 2.0, "P": 0.0, "Fe": None}, "wue_g_dry_per_l": 3.0}
     targets = {"N_total": 120.0, "K": 60.0, "P": 0.0}
     payload = {
-        "tissue_wue": source, "targets": targets, "liters": 10.0,
+        "tissue_wue": source,
+        "targets": targets,
+        "liters": 10.0,
         "water_profile": {"mg_per_l": {}, "osmosis_percent": 0.0},
         "fertilizers_allowed": ["KNO₃"],
     }
@@ -116,7 +118,8 @@ def test_opted_in_wue_real_solver_recalculates_targets_and_preserves_draft(api_c
 def test_wue_recommendation_has_no_executable_delivery(api_client):
     payload = {
         "tissue_wue": {"composition": {"K": 2.0}, "wue_g_dry_per_l": 3.0},
-        "liters": 10.0, "water_profile": {"mg_per_l": {}, "osmosis_percent": 0.0},
+        "liters": 10.0,
+        "water_profile": {"mg_per_l": {}, "osmosis_percent": 0.0},
         "fertilizers_allowed": ["KNO₃"],
     }
     response = api_client.post("/solve/recommend", json=payload)
