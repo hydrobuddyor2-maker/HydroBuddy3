@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "rule_fields": [
     "deficient_below",
     "sufficient_min",
@@ -2255,6 +2255,575 @@
           0.5,
           0.5,
           0.8,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_cabbage_young",
+      "label_key": "uaf_cabbage_young",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "کلم سفید؛ ۲ تا ۶ هفته؛ کل اندام هوایی",
+      "label_en": "Cabbage — 2–6 weeks — whole tops",
+      "crop": "cabbage",
+      "cultivar": null,
+      "stage": "early_growth",
+      "organ": "whole_top",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: 2–6 weeks, whole above-ground plant.",
+      "rules": {
+        "N": [
+          null,
+          3,
+          5,
+          null
+        ],
+        "P": [
+          null,
+          0.35,
+          0.75,
+          null
+        ],
+        "K": [
+          null,
+          3.5,
+          6,
+          null
+        ],
+        "Ca": [
+          null,
+          3,
+          4.5,
+          null
+        ],
+        "Mg": [
+          null,
+          0.5,
+          2,
+          null
+        ],
+        "B": [
+          null,
+          25,
+          75,
+          null
+        ],
+        "Cu": [
+          null,
+          5,
+          15,
+          null
+        ],
+        "Fe": [
+          null,
+          30,
+          200,
+          null
+        ],
+        "Mn": [
+          null,
+          50,
+          200,
+          null
+        ],
+        "Zn": [
+          null,
+          25,
+          200,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_cabbage_wrapper",
+      "label_key": "uaf_cabbage_wrapper",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "کلم سفید؛ ۲ تا ۳ ماه؛ برگ پوششی",
+      "label_en": "Cabbage — 2–3 months — wrapper leaf",
+      "crop": "cabbage",
+      "cultivar": null,
+      "stage": "two_to_three_months",
+      "organ": "wrapper_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: 2–3 months, wrapper leaf.",
+      "rules": {
+        "N": [
+          null,
+          3,
+          5,
+          null
+        ],
+        "P": [
+          null,
+          0.3,
+          0.75,
+          null
+        ],
+        "K": [
+          null,
+          3,
+          5,
+          null
+        ],
+        "Ca": [
+          null,
+          1.1,
+          3.5,
+          null
+        ],
+        "Mg": [
+          null,
+          0.24,
+          0.75,
+          null
+        ],
+        "S": [
+          null,
+          0.3,
+          0.75,
+          null
+        ],
+        "B": [
+          null,
+          25,
+          75,
+          null
+        ],
+        "Cu": [
+          null,
+          5,
+          15,
+          null
+        ],
+        "Fe": [
+          null,
+          30,
+          200,
+          null
+        ],
+        "Mn": [
+          null,
+          25,
+          200,
+          null
+        ],
+        "Mo": [
+          null,
+          0.4,
+          0.7,
+          null
+        ],
+        "Zn": [
+          null,
+          20,
+          200,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_carrot_mid",
+      "label_key": "uaf_carrot_mid",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "هویج؛ میانه فصل؛ جوان‌ترین برگ بالغ",
+      "label_en": "Carrot — mid-season — youngest mature leaf",
+      "crop": "carrot",
+      "cultivar": null,
+      "stage": "midseason",
+      "organ": "mature_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: mid-season, youngest fully expanded leaf.",
+      "rules": {
+        "N": [
+          null,
+          1.8,
+          3.5,
+          null
+        ],
+        "P": [
+          null,
+          0.2,
+          0.5,
+          null
+        ],
+        "K": [
+          null,
+          2,
+          4.3,
+          null
+        ],
+        "Ca": [
+          null,
+          1.4,
+          3,
+          null
+        ],
+        "Mg": [
+          null,
+          0.3,
+          0.53,
+          null
+        ],
+        "B": [
+          null,
+          29,
+          100,
+          null
+        ],
+        "Cu": [
+          null,
+          4.5,
+          15,
+          null
+        ],
+        "Fe": [
+          null,
+          50,
+          300,
+          null
+        ],
+        "Mn": [
+          null,
+          60,
+          200,
+          null
+        ],
+        "Mo": [
+          null,
+          0.5,
+          1.5,
+          null
+        ],
+        "Zn": [
+          null,
+          20,
+          250,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_potato_early",
+      "label_key": "uaf_potato_early",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "سیب‌زمینی؛ ارتفاع حدود ۳۰ سانتی‌متر؛ برگ بالغ جوان",
+      "label_en": "Potato — 12 inches tall — youngest mature leaf",
+      "crop": "potato",
+      "cultivar": null,
+      "stage": "early_growth",
+      "organ": "mature_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: 12 inches tall, youngest fully expanded leaf.",
+      "rules": {
+        "N": [
+          null,
+          4.5,
+          6.5,
+          null
+        ],
+        "P": [
+          null,
+          0.29,
+          0.5,
+          null
+        ],
+        "K": [
+          null,
+          2.4,
+          3.9,
+          null
+        ],
+        "Ca": [
+          null,
+          0.76,
+          1,
+          null
+        ],
+        "Mg": [
+          null,
+          0.36,
+          0.49,
+          null
+        ],
+        "B": [
+          null,
+          25,
+          50,
+          null
+        ],
+        "Cu": [
+          null,
+          7,
+          20,
+          null
+        ],
+        "Fe": [
+          null,
+          50,
+          100,
+          null
+        ],
+        "Mn": [
+          null,
+          30,
+          250,
+          null
+        ],
+        "Zn": [
+          null,
+          45,
+          250,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_potato_tuber",
+      "label_key": "uaf_potato_tuber",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "سیب‌زمینی؛ غده نیمه‌رشد؛ برگ بالغ جوان",
+      "label_en": "Potato — tubers half-grown — youngest mature leaf",
+      "crop": "potato",
+      "cultivar": null,
+      "stage": "tuber_half_grown",
+      "organ": "mature_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: tubers half-grown, youngest fully expanded leaf.",
+      "rules": {
+        "N": [
+          null,
+          3,
+          4,
+          null
+        ],
+        "P": [
+          null,
+          0.25,
+          0.4,
+          null
+        ],
+        "K": [
+          null,
+          3.2,
+          4.1,
+          null
+        ],
+        "Ca": [
+          null,
+          1.5,
+          2.5,
+          null
+        ],
+        "Mg": [
+          null,
+          0.49,
+          0.54,
+          null
+        ],
+        "B": [
+          null,
+          40,
+          70,
+          null
+        ],
+        "Cu": [
+          null,
+          7,
+          20,
+          null
+        ],
+        "Fe": [
+          null,
+          40,
+          100,
+          null
+        ],
+        "Mn": [
+          null,
+          30,
+          250,
+          null
+        ],
+        "Zn": [
+          null,
+          30,
+          200,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uaf_cauliflower",
+      "label_key": "uaf_cauliflower",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "گل‌کلم؛ تشکیل سر؛ برگ بالغ جوان",
+      "label_en": "Cauliflower — heading — youngest mature leaf",
+      "crop": "cauliflower",
+      "cultivar": null,
+      "stage": "heading",
+      "organ": "mature_leaf",
+      "sample_basis": "dry_matter",
+      "source": "https://www.uaf.edu/ces/publications/database/gardening/plant-tissue-testing.php",
+      "evidence": "UAF Cooperative Extension, Tables 1–2. Sufficiency range only; no independent deficiency, excess or toxicity cutoffs inferred. Sampling: heading, youngest fully expanded leaf.",
+      "rules": {
+        "N": [
+          null,
+          3,
+          4.5,
+          null
+        ],
+        "P": [
+          null,
+          0.33,
+          0.8,
+          null
+        ],
+        "K": [
+          null,
+          2.6,
+          4.2,
+          null
+        ],
+        "Ca": [
+          null,
+          0.7,
+          3.5,
+          null
+        ],
+        "Mg": [
+          null,
+          0.24,
+          0.5,
+          null
+        ],
+        "B": [
+          null,
+          30,
+          100,
+          null
+        ],
+        "Cu": [
+          null,
+          4,
+          15,
+          null
+        ],
+        "Fe": [
+          null,
+          30,
+          200,
+          null
+        ],
+        "Mn": [
+          null,
+          25,
+          250,
+          null
+        ],
+        "Mo": [
+          null,
+          0.5,
+          0.8,
+          null
+        ],
+        "Zn": [
+          null,
+          20,
+          250,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_beet_5weeks",
+      "label_key": "uf_beet_5weeks",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "چغندر خوراکی؛ ۵ هفته پس از کاشت؛ پهنک برگ",
+      "label_en": "Table beet — 5 weeks after seeding — leaf blades",
+      "crop": "table_beet",
+      "cultivar": null,
+      "stage": "five_weeks_after_seeding",
+      "organ": "leaf_blade",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081 macro and micro tables, same organ and stage. Explicit B toxicity >650 mg/kg; missing toxicity thresholds not inferred.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          5,
+          null
+        ],
+        "P": [
+          0.2,
+          0.3,
+          0.4,
+          null
+        ],
+        "K": [
+          2,
+          2,
+          6,
+          null
+        ],
+        "Ca": [
+          1.5,
+          1.5,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          1,
+          null
+        ],
+        "S": [
+          null,
+          0.6,
+          0.8,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          200,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          200,
+          null
+        ],
+        "Zn": [
+          15,
+          15,
+          30,
+          null
+        ],
+        "B": [
+          30,
+          30,
+          80,
+          null,
+          650
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ],
+        "Mo": [
+          0.05,
+          0.2,
+          0.6,
           null
         ]
       }
