@@ -234,3 +234,24 @@ def test_penn_state_excess_is_not_toxicity(reference_id, boundary):
     assert row["status"] == "excess"
     assert len(row["rule"]) == 4
     assert result["field_use_approved"] is False
+
+
+@pytest.mark.parametrize(
+    "reference_id,basis,boundary",
+    [("psu_eggplant", "provisional", 300.0), ("uf_pepper_fl", "published", 350.0)],
+)
+def test_toxicity_screen_percent_and_provenance(reference_id, basis, boundary):
+    result = diagnose(
+        DiagnosisRequest(
+            reference_id=reference_id,
+            composition={"B": boundary * 1.2},
+            sample_matches_reference=True,
+            possible_spray_contamination=False,
+        )
+    )
+    row = next(row for row in result["rows"] if row["element"] == "B")
+    assert row["toxicity_screen_threshold"] == boundary
+    assert row["toxicity_screen_basis"] == basis
+    assert row["toxicity_screen_exceeded"] is True
+    assert row["toxicity_exceedance_percent"] == pytest.approx(20)
+    assert row["status"] == ("toxicity" if basis == "published" else "excess")

@@ -99,6 +99,15 @@ def diagnose(payload: DiagnosisRequest) -> dict:
         if key == "Fe" and ref["id"] == "cucumber_flower" and value is not None:
             status = "methodReview"
         delta, percent = deviation(value, rule, status)
+        published = rule[4] if rule and len(rule) == 5 else None
+        provisional = (
+            rule[3]
+            if rule and published is None and ref.get("provisional_toxicity_screen") == "excessive_cutoff"
+            else None
+        )
+        threshold = published if published is not None else provisional
+        screened = value is not None and status not in {"contamination", "methodReview"} and threshold is not None
+        exceedance = max(0.0, 100 * (value - threshold) / threshold) if screened and threshold > 0 else None
         rows.append(
             {
                 "element": key,
@@ -108,6 +117,12 @@ def diagnose(payload: DiagnosisRequest) -> dict:
                 "rule": rule,
                 "deviation": delta,
                 "deviation_percent": percent,
+                "toxicity_screen_threshold": threshold,
+                "toxicity_screen_basis": (
+                    "published" if published is not None else "provisional" if provisional is not None else None
+                ),
+                "toxicity_screen_exceeded": value > threshold if screened else None,
+                "toxicity_exceedance_percent": exceedance,
                 "action": action_code(key, status),
             }
         )
