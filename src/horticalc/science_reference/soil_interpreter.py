@@ -388,9 +388,22 @@ def diagnose_manual(report):
     else:
         add(2,"ec_missing","شوری خاک گزارش نشده است.")
     if "pH" in rows:
-        p = rows["pH"]["value"]
-        add(4,"ph",f"pH برابر {p:g} است؛ " + ("بالاتر از خنثی است." if p > 7 else "پایین‌تر از خنثی است." if p < 7 else "خنثی است.") +
-            " هدف مناسب به محصول و روش اندازه‌گیری بستگی دارد؛ از این عدد به تنهایی دوز اسید تعیین نمی‌شود.")
+        phrow = rows["pH"]
+        p = phrow["value"]
+        screen = THRESHOLD_BANK["property_screens"]["pH"]
+        if phrow["method"] == screen["method"]:
+            acid, risk, high = (screen[k] for k in ("acid_below","alkaline_risk_above","high_above"))
+            if p < acid:
+                msg = f"پایین‌تر از {acid:g}؛ خطر محدودیت ناشی از اسیدیته. نیاز آهک با آزمون ظرفیت بافری تعیین شود."
+            elif p > high:
+                msg = f"بالاتر از {high:g}؛ قلیائیت زیاد. آهک، سدیمی بودن و قلیائیت آب بررسی شوند."
+            elif p > risk:
+                msg = f"بالاتر از {risk:g}؛ خطر محدودیت جذب آهن و روی در گیاه حساس. سلامت ریشه، بی‌کربنات و آزمون بافت بررسی شوند."
+            else:
+                msg = f"در محدوده غربال {acid:g} تا {risk:g}؛ کفایت برای همه محصولات تضمین نمی‌شود."
+            add(2 if p < acid or p > risk else 4,"ph",f"pH = {p:g}؛ "+msg,THRESHOLD_BANK["sources"][screen["source"]]["url"])
+        else:
+            add(3,"ph",f"pH = {p:g}؛ روش عصاره اشباع تأیید نشده است؛ حد عددی روش دیگر اعمال نمی‌شود.")
     if "TNV" in rows:
         t = rows["TNV"]
         if t["value"] >= 10 and t.get("lab_status") == "noncalcareous":
@@ -411,6 +424,13 @@ def diagnose_manual(report):
             continue
         name = NAMES[key]
         value, method = row["value"], row["method"]
+        if key == "OC" and method == THRESHOLD_BANK["property_screens"]["OC"]["method"]:
+            screen = THRESHOLD_BANK["property_screens"]["OC"]
+            very_low, low = screen["very_low_below"], screen["low_below"]
+            status = "خیلی کم" if value < very_low else "کم" if value < low else "بالاتر از حد غربال کمبود؛ کفایت تابع بافت و اقلیم است"
+            advice = "کمپوست بالغ کم‌نمک و دارای آنالیز EC و فسفر بررسی شود." if value < low else "ماده آلی حفظ شود؛ افزودن بی‌دلیل توصیه نمی‌شود."
+            add(2 if value < low else 4,"oc_screen",f"کربن آلی: {value:g}٪؛ {status}. حدود غربال {very_low:g} و {low:g}٪. {advice}",THRESHOLD_BANK["sources"][screen["source"]]["url"])
+            continue
         rule = RULES.get(key) if profile == "fao_mediterranean_greenhouse" else (
             ("olsen",26,45) if profile == "iran_calcareous_olsen" and key == "P" else None)
         if rule and method == rule[0]:

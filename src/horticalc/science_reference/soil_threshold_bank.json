@@ -199,6 +199,12 @@
       "url": "https://doi.org/10.2136/sssaj1978.03615995004200030009x",
       "location": "Abstract: corn critical levels; Mn tentative",
       "scope": "Corn critical-level comparison; not greenhouse sufficiency or toxicity."
+    },
+    "iran_soc": {
+      "title": "Rezaei et al., The state of soil organic carbon in agricultural lands of Iran with different agroecological conditions",
+      "url": "https://doi.org/10.1080/03067319.2020.1786547",
+      "location": "Figure 4, agricultural topsoil SOC distribution",
+      "scope": "National descriptive screening at 0.5 and 1%; not crop-specific sufficiency or fertilizer dose."
     }
   },
   "soil_rules": [
@@ -2681,5 +2687,24 @@
     "unknown_method": "provisional_fao_screen",
     "known_method": "prioritize applicable Iran/crop profile then FAO then method-matched regional and external screening; no averaging",
     "toxicity": "separate potential risk, do not infer actual plant injury"
+  },
+  "property_screens": {
+    "pH": {
+      "method": "saturated_paste_extract",
+      "unit": "pH",
+      "source": "nmsu",
+      "acid_below": 6.2,
+      "alkaline_risk_above": 7.5,
+      "high_above": 8.5,
+      "scope": "General crop and Fe/Zn accessibility screening; not a universal optimum."
+    },
+    "OC": {
+      "method": "walkley_black",
+      "unit": "%",
+      "source": "iran_soc",
+      "very_low_below": 0.5,
+      "low_below": 1,
+      "scope": "National descriptive low-carbon screening; at or above 1% does not prove sufficiency."
+    }
   }
 }

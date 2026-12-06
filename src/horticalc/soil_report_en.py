@@ -161,8 +161,20 @@ def english_report(result):
             message = f"ECe = {ec:g} dS/m; {category}. Review crop sensitivity, water quality and drainage."
         elif code == "ph":
             ph = rows["pH"]["value"]
-            reaction = "above neutral" if ph > 7 else "below neutral" if ph < 7 else "neutral"
-            message = f"pH = {ph:g}; {reaction}. Crop and method determine the target; no acid dose is inferred."
+            if rows["pH"]["method"] != "saturated_paste_extract":
+                message = f"pH = {ph:g}; saturated-paste method unconfirmed."
+            elif ph < 6.2:
+                message = f"pH = {ph:g}; below 6.2, acidity risk. Determine lime requirement from buffering tests."
+            elif ph > 8.5:
+                message = f"pH = {ph:g}; above 8.5, high alkalinity. Check lime, sodicity and water alkalinity."
+            elif ph > 7.5:
+                message = f"pH = {ph:g}; above 7.5, risk of induced Fe/Zn deficiency in susceptible crops."
+            else:
+                message = f"pH = {ph:g}; within the 6.2–7.5 screening interval, not a crop-specific optimum."
+        elif code == "oc_screen":
+            oc = rows["OC"]["value"]
+            category = "very low" if oc < 0.5 else "low" if oc < 1 else "above low-carbon screen; adequacy is context dependent"
+            message = f"Organic carbon = {oc:g}%; {category}. Screening boundaries 0.5 and 1%. Review mature low-salt compost and phosphorus."
         elif code in {
             "sar_status",
             "esp_status",

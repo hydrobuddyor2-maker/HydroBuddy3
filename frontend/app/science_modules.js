@@ -99,7 +99,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       root.append(node("h3", t("thresholds")));
       for (const row of en.thresholds) {
         const bounds = row.bands.map((band) => (band.upper === null ? "∞" : (band.upper_inclusive ? "≤ " : "< ") + band.upper) + ": " + band.label).join(" | ");
-        root.append(node("p", row.element + ": " + row.value + " " + row.unit + " — " + row.status + " — " + row.applicability + " | " + bounds + " | " + row.source));
+        root.append(node("p", row.element + ": " + row.value + " " + row.unit + " — " + row.status + " — " + row.applicability + " | " + bounds));
       }
       root.append(node("h3", t("recommendations")));
       for (const item of en.actions) root.append(node("p", item.element + " — " + item.status + " — " + item.action));
@@ -113,6 +113,8 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     root.append(node("h3", t("thresholds")));
     for (const row of report.operational_assessment || []) {
       root.append(node("p", row.key + ": " + row.value + " " + row.unit + " | " + row.status_fa + " — " + row.action_fa));
+      if (row.ranges_fa) root.append(node("p", row.ranges_fa + " | " + row.context_fa));
+      for (const risk of row.possible_toxicity_screens || []) root.append(node("p", row.key + " — " + risk.label_fa + " > " + risk.threshold + " " + row.unit));
     }
     root.append(node("h3", t("recommendations")));
     for (const item of report.professional_report.tasks || []) {
@@ -120,7 +122,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       for (const field of ["evidence_fa", "do_fa", "avoid_fa", "check_fa"]) root.append(node("p", item[field]));
     }
     for (const item of report.next_steps_fa || []) root.append(node("p", item));
-    for (const source of new Set((report.findings || []).map((item) => item.source).filter(Boolean))) root.append(node("p", source));
+    // Sources remain in the full JSON export, not repeated in the farmer view.
     farmerReport.ready();
   }
   function resetSoil() {

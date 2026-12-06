@@ -141,3 +141,19 @@ def test_hot_water_boron_risk_not_confirmed_toxicity(api_client, value, expected
     assert row["status"] == expected
     assert row["toxicity_confirmed"] is False
     assert result["numeric_fertilizer_recommendation"] is None
+
+
+def test_soil_ph_and_carbon_numeric_screening(api_client):
+    data = {
+        "measurements": {
+            "pH": measurement(8.1, "saturated_paste_extract", "pH"),
+            "OC": measurement(0.42, "walkley_black", "%"),
+        }
+    }
+    response = api_client.post("/soil-test/diagnose", json={"data": data})
+    assert response.status_code == 200, response.text
+    result = response.json()
+    findings = {row["code"]: row["message_fa"] for row in result["findings"]}
+    assert "7.5" in findings["ph"]
+    assert "خیلی کم" in findings["oc_screen"]
+    assert result["numeric_fertilizer_recommendation"] is None
