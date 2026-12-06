@@ -1,3 +1,4 @@
+import { createTissueContextView } from "./science_context_view.js";
 import { manualAcidSolveSettings } from "./stock_acid_view.js";
 import {
   FALLBACK_SOLVER_CONFIG_DEFINITIONS,
@@ -121,38 +122,7 @@ const invalidFixedAmounts = new Map();
 const solverAdjusters = new Set();
 const solveRequests = createLatestRequestGate();
 const t = (key, params) => i18n.t(key, params);
-let tissueContext = null;
-const tissueContextPanel = qs("#solverTissueContext");
-const tissueContextRows = qs("#solverTissueContextRows");
-
-function renderTissueContext() {
-  if (!tissueContextPanel || !tissueContextRows) return;
-  tissueContextPanel.hidden = !tissueContext;
-  tissueContextRows.replaceChildren();
-  if (!tissueContext) return;
-  const { mode, result } = tissueContext;
-  const append = (value) => {
-    const line = document.createElement("p");
-    line.textContent = value;
-    tissueContextRows.append(line);
-  };
-  if (mode === "diagnosis") {
-    append(result.reference_id + " — " + result.source);
-    for (const row of result.rows) {
-      append(row.element + ": " + (row.value ?? "—") + " " + row.unit + " — " + t("tissue." + row.status));
-    }
-  } else {
-    append("WUE: " + tissueContext.input.wue_g_dry_per_l + " g/L");
-    for (const [key, value] of Object.entries(result.targets_mg_per_l || {})) {
-      append(key + ": " + (value ?? "—") + " mg/L");
-    }
-  }
-}
-
-function setTissueContext(context) {
-  tissueContext = context ? structuredClone(context) : null;
-  renderTissueContext();
-}
+const tissueContextView = createTissueContextView(t);
 const nutrientFormatter = NUTRIENT_FORMATTER;
 const inventory = createInventoryControls({
   panel: qs("#solverInventory"),
@@ -1040,7 +1010,7 @@ function deactivate() {
 }
 
 function refreshLocalized() {
-  renderTissueContext();
+  tissueContextView.render();
   economics.refresh();
   renderNutrientLimits();
   renderSolverAllowedOptions();
@@ -1101,6 +1071,6 @@ return {
   setPhAdjusters: setSolverAdjusters,
   setFertilizers,
   setUreaAsNh4: setSolverUreaAsNh4,
-  setTissueContext,
+  setTissueContext: tissueContextView.set,
 };
 }

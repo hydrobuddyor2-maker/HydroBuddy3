@@ -10,7 +10,7 @@ export function tissueNutritionContext(enabled, mode, result, input) {
   if (!enabled || !result || !input || !["tissue", "diagnosis"].includes(mode)) return null;
   if (mode === "tissue" && result.method !== "hydrobuddy-tissue-wue-dry-mass") return null;
   if (mode === "diagnosis" && (!Array.isArray(result.rows) || !result.reference_id)) return null;
-  return structuredClone({ mode, input, result });
+  return JSON.parse(JSON.stringify({ mode, input, result }));
 }
 
 export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
