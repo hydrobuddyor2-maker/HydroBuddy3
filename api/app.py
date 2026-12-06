@@ -1706,7 +1706,9 @@ def _solve_inputs(payload: SolveRequest) -> tuple[dict, dict | None]:
         "solver_config": _validated_solver_config(payload.solver_config),
     }
 
-    if payload.lab_context is not None and (payload.lab_context.soil is not None or payload.lab_context.tissue is not None):
+    if payload.lab_context is not None and (
+        payload.lab_context.soil is not None or payload.lab_context.tissue is not None
+    ):
         try:
             recipe["_lab_priority_review"] = apply_lab_priorities(recipe, payload.lab_context)
         except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
