@@ -25,10 +25,26 @@ async function submit(page, endpoint, selector, matches = () => true) {
 }
 
 async function copy(page, selector) {
+  const confirmation = selector === "#copySolverResults"
+    ? page.locator("#copySolverResultsStatus", { hasText: "Copied" })
+    : null;
+  if (confirmation) await confirmation.waitFor({ state: "detached" });
   await page.evaluate(() => globalThis.navigator.clipboard.writeText(""));
   await page.locator(selector).click();
-  await page.waitForFunction(async () => Boolean(await globalThis.navigator.clipboard.readText()));
-  return page.evaluate(() => globalThis.navigator.clipboard.readText());
+  if (confirmation) await confirmation.waitFor();
+  // Capture the nonempty clipboard value in the same polling evaluation.
+  // A second clipboard read can race with the first successful observation.
+  const snapshot = await page.waitForFunction(async () => {
+    const value = await globalThis.navigator.clipboard.readText();
+    return value.trim() ? value : false;
+  });
+  try {
+    const value = await snapshot.jsonValue();
+    assert.ok(typeof value === "string" && value.trim(), "Copy produced no report text: " + selector);
+    return value;
+  } finally {
+    await snapshot.dispose();
+  }
 }
 
 async function acceptManualLayouts(page, expectedPotassium) {
