@@ -256,18 +256,18 @@ async function verifyClimateClipboard(page) {
   const nativeText = await copyResultText(page, "#climateCopy", { contains: "Agrinest NutriLab" });
   assert.match(nativeText, /0\.592/);
   const textareaCount = await page.locator("#climateDialog textarea").count();
-  const clipboard = await page.evaluateHandle(() => navigator.clipboard);
+  const clipboard = await page.evaluateHandle(() => globalThis.navigator.clipboard);
   await clipboard.evaluate(device => device.writeText(""));
   try {
     // Exercise the real browser's fallback selection and copy in a modal,
     // without replacing execCommand or generating a fake clipboard result.
-    await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
+    await page.evaluate(() => Object.defineProperty(globalThis.navigator, "clipboard", { configurable: true, value: undefined }));
     await page.locator("#climateCopy").click();
     const copied = await clipboard.evaluate(device => device.readText());
     assert.equal(copied.replace(/\r\n?/g, "\n"), nativeText);
     assert.equal(await page.locator("#climateDialog textarea").count(), textareaCount);
   } finally {
-    await page.evaluate(() => { delete navigator.clipboard; });
+    await page.evaluate(() => { delete globalThis.navigator.clipboard; });
     await clipboard.dispose();
   }
   await page.keyboard.press("Escape");
