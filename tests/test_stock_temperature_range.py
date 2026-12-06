@@ -77,3 +77,27 @@ def test_outside_reference_never_becomes_complete():
     partial = screen_stock_temperature_range(name, "g", 20, None, 25, 30, fp)
     assert partial["coverage"] == "incomplete"
     assert partial["status"] == "not_checked"
+
+
+@pytest.mark.parametrize("temperatures", [(30, 20, 40), (10, 40, 30), (30, None, 20)])
+def test_direct_temperature_range_rejects_reversed_order(temperatures):
+    from horticalc.stock_solubility import screen_stock_temperature_range
+
+    with pytest.raises(ValueError, match="Temperature must satisfy"):
+        screen_stock_temperature_range("KNO₃", "g", 20, *temperatures, "unused")
+
+
+def test_stock_screen_rejects_unrepresentable_concentration():
+    from horticalc.stock_solubility import screen_stock_solubility
+
+    with pytest.raises(ValueError, match="Invalid stock concentration"):
+        screen_stock_solubility("KNO₃", "g", 10**400, 25, "unused")
+
+
+def test_stock_screen_rejects_overflowing_occupancy():
+    from horticalc.stock_solubility import _references, screen_stock_solubility
+
+    name = "KNO₃"
+    fingerprint = _references()[name]["material_fingerprint"]
+    with pytest.raises(ValueError, match="Stock solubility result must be finite"):
+        screen_stock_solubility(name, "g", 1e308, 25, fingerprint, water_mass_kg_per_l=1e-10)

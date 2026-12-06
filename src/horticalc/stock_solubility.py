@@ -57,7 +57,10 @@ def _reference_for(name, signature):
 
 
 def _finite_number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value)
+    try:
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and isfinite(value)
+    except OverflowError:
+        return False
 
 
 def _validated_points(points):
@@ -592,6 +595,22 @@ def screen_stock_solubility(name, unit, grams_per_liter, temperature_c, material
     result = _screen_stock_solubility(
         name, unit, grams_per_liter, temperature_c, material_fingerprint, **reference_options
     )
+    numeric_fields = (
+        "reference_occupancy_percent",
+        "reference_headroom_g_per_l",
+        "comparison_occupancy_percent",
+        "comparison_headroom_g_per_l",
+        "analogue_occupancy_percent",
+        "analogue_headroom_g_per_l",
+    )
+    if any(result.get(key) is not None and not _finite_number(result[key]) for key in numeric_fields):
+        raise ValueError("Stock solubility result must be finite")
+    dose = result.get("aqueous_dose")
+    if dose is not None and not all(
+        _finite_number(value)
+        for value in (dose["nominal_mass_g_per_l"], *dose["declared_nutrient_g_per_l"].values())
+    ):
+        raise ValueError("Stock solubility result must be finite")
     points = result.get("reference_source_points") or []
     kind = result.get("reference_limit_kind")
     method = result.get("reference_temperature_method")
@@ -670,7 +689,12 @@ def screen_stock_temperature_range(
     The extrema of a piecewise-linear reference occur at its knots or endpoints.
     An incomplete reference range is never reported as entirely within reference.
     """
-    temperatures = {value for value in (minimum_c, current_c, maximum_c) if value is not None}
+    known = [value for value in (minimum_c, current_c, maximum_c) if value is not None]
+    if not all(_finite_number(value) for value in known):
+        raise ValueError("Invalid stock temperature")
+    if known != sorted(known):
+        raise ValueError("Temperature must satisfy minimum <= current <= maximum")
+    temperatures = set(known)
     record, _, _ = _reference_for(name, reference_options.get("comparison_signature"))
     bounded = minimum_c is not None and maximum_c is not None
     options = {**reference_options, "reference_temperatures": tuple(sorted(temperatures))}
