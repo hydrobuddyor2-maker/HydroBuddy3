@@ -18,6 +18,10 @@ SOLVER_HISTORY_SCHEMA_VERSION = 1
 _history_lock = threading.RLock()
 
 
+class SolverHistoryReadError(ValueError):
+    """Existing history cannot be safely rewritten."""
+
+
 def _atomic_write_entries(path: Path, entries: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path: Path | None = None
@@ -77,13 +81,15 @@ def _valid_entry(value: Any) -> bool:
     )
 
 
-def _read_entries_unlocked(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
+def _read_entries_unlocked(path: Path, *, for_write: bool = False) -> list[dict[str, Any]]:
     entries: list[dict[str, Any]] = []
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
-    except OSError as exc:
+    except FileNotFoundError:
+        return []
+    except (OSError, UnicodeError) as exc:
+        if for_write:
+            raise SolverHistoryReadError("Solver history is unreadable; original file preserved") from exc
         logger.warning("Unable to read solver history %s: %s", path, exc)
         return []
     for line_number, line in enumerate(lines, start=1):
@@ -92,9 +98,15 @@ def _read_entries_unlocked(path: Path) -> list[dict[str, Any]]:
         try:
             entry = json.loads(line)
         except json.JSONDecodeError as exc:
+            if for_write:
+                raise SolverHistoryReadError(
+                    f"Invalid solver history line {line_number}; original file preserved"
+                ) from exc
             logger.warning("Skipping invalid solver history line %s:%s: %s", path, line_number, exc)
             continue
         if not _valid_entry(entry):
+            if for_write:
+                raise SolverHistoryReadError(f"Invalid solver history entry {line_number}; original file preserved")
             logger.warning("Skipping invalid solver history entry %s:%s", path, line_number)
             continue
         entries.append(entry)
@@ -112,7 +124,7 @@ def append_solver_history(path: Path, entry: dict[str, Any], limit: int) -> None
     if limit < 0 or limit > MAX_SOLVER_HISTORY_LIMIT:
         raise ValueError("Invalid solver history limit")
     with _history_lock:
-        entries = _read_entries_unlocked(path)
+        entries = _read_entries_unlocked(path, for_write=True)
         if limit == 0:
             _replace_entries(path, _retain_history(entries, limit))
             return
@@ -124,7 +136,7 @@ def trim_solver_history(path: Path, limit: int) -> int:
     if limit < 0 or limit > MAX_SOLVER_HISTORY_LIMIT:
         raise ValueError("Invalid solver history limit")
     with _history_lock:
-        entries = _read_entries_unlocked(path)
+        entries = _read_entries_unlocked(path, for_write=True)
         retained = _retain_history(entries, limit)
         if retained != entries:
             _replace_entries(path, retained)
@@ -133,7 +145,7 @@ def trim_solver_history(path: Path, limit: int) -> int:
 
 def clear_solver_history(path: Path) -> int:
     with _history_lock:
-        retained = [entry for entry in _read_entries_unlocked(path) if _is_pinned(entry)]
+        retained = [entry for entry in _read_entries_unlocked(path, for_write=True) if _is_pinned(entry)]
         _replace_entries(path, retained)
         return len(retained)
 
@@ -142,7 +154,7 @@ def set_solver_history_pinned(path: Path, entry_id: str, pinned: bool, limit: in
     if limit < 0 or limit > MAX_SOLVER_HISTORY_LIMIT:
         raise ValueError("Invalid solver history limit")
     with _history_lock:
-        entries = _read_entries_unlocked(path)
+        entries = _read_entries_unlocked(path, for_write=True)
         updated = False
         for index in range(len(entries) - 1, -1, -1):
             if entries[index]["id"] == entry_id:
@@ -222,7 +234,7 @@ def compare_solver_snapshots(before: dict, after: dict) -> list[dict[str, Any]]:
 
 def accept_solver_snapshot(path: Path, entry_id: str, fingerprint: str, reason: str, accepted_at: str) -> dict | None:
     with _history_lock:
-        entries = _read_entries_unlocked(path)
+        entries = _read_entries_unlocked(path, for_write=True)
         for entry in entries:
             if entry["id"] != entry_id:
                 continue

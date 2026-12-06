@@ -113,6 +113,7 @@ from horticalc.solver_history import (
     DEFAULT_SOLVER_HISTORY_LIMIT,
     MAX_SOLVER_HISTORY_LIMIT,
     SOLVER_HISTORY_SCHEMA_VERSION,
+    SolverHistoryReadError,
     accept_solver_snapshot,
     append_solver_history,
     clear_solver_history,
@@ -870,9 +871,12 @@ def put_preferences(payload: PreferencesPayload) -> dict[str, Any]:
     with _preferences_lock:
         preferences = load_user_preferences()
         preferences.update(updates)
-        save_user_preferences(preferences)
         if "solver_history_limit" in updates:
-            trim_solver_history(_solver_history_path(), _effective_solver_history_limit(preferences))
+            try:
+                trim_solver_history(_solver_history_path(), _effective_solver_history_limit(preferences))
+            except SolverHistoryReadError as exc:
+                raise HTTPException(status_code=409, detail=str(exc)) from exc
+        save_user_preferences(preferences)
     return preferences
 
 
@@ -920,12 +924,15 @@ def solver_history_detail(entry_id: str) -> dict[str, Any]:
 
 @app.put("/solver-history/{entry_id}")
 def put_solver_history_entry(entry_id: str, payload: SolverHistoryPinPayload) -> dict[str, Any]:
-    updated = set_solver_history_pinned(
-        _solver_history_path(),
-        entry_id,
-        payload.pinned,
-        _effective_solver_history_limit(),
-    )
+    try:
+        updated = set_solver_history_pinned(
+            _solver_history_path(),
+            entry_id,
+            payload.pinned,
+            _effective_solver_history_limit(),
+        )
+    except SolverHistoryReadError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     if not updated:
         raise HTTPException(status_code=404, detail="Solver history entry not found")
     return {"status": "ok", "pinned": payload.pinned}
@@ -970,7 +977,10 @@ def compare_solver_history(entry_id: str, other_id: str) -> dict:
 
 @app.delete("/solver-history")
 def delete_solver_history() -> dict[str, str]:
-    clear_solver_history(_solver_history_path())
+    try:
+        clear_solver_history(_solver_history_path())
+    except SolverHistoryReadError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {"status": "ok"}
 
 

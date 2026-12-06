@@ -11,6 +11,8 @@ import api.app as api_app
 from horticalc import paths
 from horticalc.solver_history import (
     SOLVER_HISTORY_SCHEMA_VERSION,
+    SolverHistoryReadError,
+    accept_solver_snapshot,
     append_solver_history,
     clear_solver_history,
     load_solver_history,
@@ -52,7 +54,7 @@ def test_history_retention_order_detail_and_clear(tmp_path: Path) -> None:
     assert not history_path.exists()
 
 
-def test_history_skips_corrupt_lines_and_trims_to_zero(tmp_path: Path, caplog) -> None:
+def test_history_reads_valid_lines_but_refuses_to_rewrite_corrupt_history(tmp_path: Path, caplog) -> None:
     history_path = tmp_path / "solver_history.jsonl"
     history_path.write_text(
         json.dumps(_entry("valid", "2026-01-01T00:00:00+00:00")) + "\n{broken\n{}\n",
@@ -61,8 +63,35 @@ def test_history_skips_corrupt_lines_and_trims_to_zero(tmp_path: Path, caplog) -
 
     assert [entry["id"] for entry in load_solver_history(history_path)] == ["valid"]
     assert "Skipping invalid solver history" in caplog.text
-    assert trim_solver_history(history_path, 0) == 0
-    assert not history_path.exists()
+    original = history_path.read_bytes()
+    operations = [
+        lambda: trim_solver_history(history_path, 0),
+        lambda: append_solver_history(history_path, _entry("new", "2026-01-02T00:00:00+00:00"), 2),
+        lambda: clear_solver_history(history_path),
+        lambda: set_solver_history_pinned(history_path, "valid", True, 2),
+        lambda: accept_solver_snapshot(history_path, "valid", "x", "review", "now"),
+    ]
+    for operation in operations:
+        with pytest.raises(SolverHistoryReadError, match="original file preserved"):
+            operation()
+        assert history_path.read_bytes() == original
+
+
+def test_history_read_failure_does_not_replace_existing_file(tmp_path: Path, monkeypatch) -> None:
+    history_path = tmp_path / "solver_history.jsonl"
+    append_solver_history(history_path, _entry("valid", "2026-01-01T00:00:00+00:00"), 2)
+    original = history_path.read_bytes()
+
+    def fail_read(*_args, **_kwargs):
+        raise PermissionError("temporarily unavailable")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_text", fail_read)
+        with pytest.raises(SolverHistoryReadError, match="original file preserved"):
+            append_solver_history(history_path, _entry("new", "2026-01-02T00:00:00+00:00"), 2)
+        with pytest.raises(SolverHistoryReadError, match="original file preserved"):
+            clear_solver_history(history_path)
+    assert history_path.read_bytes() == original
 
 
 def test_pinned_history_is_sorted_first_and_excluded_from_retention(tmp_path: Path) -> None:
