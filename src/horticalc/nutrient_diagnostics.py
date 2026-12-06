@@ -156,10 +156,14 @@ def normalize_nutrient_bounds(values: Any) -> dict[str, dict[str, float]]:
             raise ValueError(f"Invalid nutrient bounds for {key}")
         if set(sides) - {"minimum", "maximum"}:
             raise ValueError(f"Invalid nutrient bound name for {key}")
-        if any(
-            isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0
-            for value in sides.values()
-        ):
+        try:
+            invalid = any(
+                isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or value < 0
+                for value in sides.values()
+            )
+        except OverflowError:
+            invalid = True
+        if invalid:
             raise ValueError(f"Nutrient bounds must be finite and nonnegative for {key}")
         if sides.get("minimum", 0) > sides.get("maximum", float("inf")):
             raise ValueError(f"Minimum nutrient bound exceeds maximum for {key}")

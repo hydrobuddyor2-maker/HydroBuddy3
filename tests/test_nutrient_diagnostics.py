@@ -359,3 +359,11 @@ def test_npktools_extended_nutrient_ratios_preserve_unknowns_and_explicit_zero()
         rows["N_total"]["final_mg_per_l"] / rows["K"]["final_mg_per_l"]
     )
     assert ratios["potassium_magnesium"]["final"] == pytest.approx(rows["K"]["final_mg_per_l"] / 20)
+
+
+@pytest.mark.parametrize("side", ["minimum", "maximum"])
+def test_nutrient_bounds_reject_unrepresentable_integer(side):
+    from horticalc.nutrient_diagnostics import normalize_nutrient_bounds
+
+    with pytest.raises(ValueError, match="Nutrient bounds must be finite and nonnegative for K"):
+        normalize_nutrient_bounds({"K": {side: 10**400}})
