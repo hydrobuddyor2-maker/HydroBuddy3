@@ -99,15 +99,39 @@ async function assertWaterEditing(page, dialogs) {
   await calculationReady(page);
   const masses = await (await page.request.get("/molar-masses")).json();
   const bicarbonate = 2 * 17.848 * masses.HCO3 / (masses.CaCO3 / 2);
-  const helper = page.waitForResponse((response) => response.url().endsWith("/calculate")
-    && Math.abs(response.request().postDataJSON().water_mg_l.HCO3 - bicarbonate) < 1e-10);
   const hardness = page.locator('[data-water-key="KH"]');
+  const bicarbonateInput = page.locator('[data-water-key="HCO3"]');
+  const carbonate = page.locator('[data-water-key="CO3"]');
+  await bicarbonateInput.fill("");
+  await carbonate.fill("");
+  await page.locator('[data-water-key="CaCO3"]').fill("");
+  await calculationReady(page);
+  const helper = page.waitForResponse((response) => response.url().endsWith("/calculate")
+    && response.request().postDataJSON().water_mg_l.KH === 2);
   await hardness.fill("2");
   await hardness.press("Enter");
-  await helper;
+  const helperResponse = await helper;
+  assert.ok(helperResponse.ok());
+  assert.equal(helperResponse.request().postDataJSON().water_mg_l.HCO3, undefined);
+  const helperResult = await helperResponse.json();
+  assert.ok(Math.abs(helperResult.water_blend.carbonate_alkalinity_meq_per_l - bicarbonate / masses.HCO3) < 1e-10);
   await calculationReady(page);
-  assert.equal(Number(await hardness.inputValue()), 0);
-  const carbonate = page.locator('[data-water-key="CO3"]');
+  assert.equal(await hardness.inputValue(), "2");
+  assert.equal(await bicarbonateInput.inputValue(), "");
+  const conflict = Promise.all([
+    page.waitForResponse((response) => response.url().endsWith("/calculate")
+      && response.request().postDataJSON().water_mg_l.HCO3 === 10),
+    page.waitForEvent("dialog", { timeout: 5000 }),
+  ]);
+  await bicarbonateInput.fill("10");
+  const [conflictResponse] = await conflict;
+  assert.equal(conflictResponse.status(), 400);
+  assert.equal(conflictResponse.request().postDataJSON().water_mg_l.KH, 2);
+  assert.equal(dialogs.pop(), "Enter carbonate/bicarbonate or one alkalinity basis per source");
+  assert.equal(await page.locator("#copyCalculatorResults").isDisabled(), true);
+  await hardness.fill("");
+  await bicarbonateInput.fill(String(bicarbonate));
+  await calculationReady(page);
   const separateIons = page.waitForResponse((response) => {
     if (!response.url().endsWith("/calculate") || !response.ok()) return false;
     const analysis = response.request().postDataJSON().water_mg_l;

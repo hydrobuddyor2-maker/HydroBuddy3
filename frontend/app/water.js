@@ -112,46 +112,6 @@ export function createWaterController({ api, i18n, notifications, onChange }) {
   const molToMg = (key, value) => convertWaterUnitValue(key, value, (amount, mass) => amount * mass);
   const unitLabelForKey = (key) => key === "KH" ? "°dKH" : waterUnit === "mol_l" ? "mmol/L" : "mg/L";
 
-function applyWaterHelpers(values) {
-  const updatedKeys = new Set();
-  if (!values || typeof values !== "object") {
-    return updatedKeys;
-  }
-
-  const mm = (key) => getMolarMass(key) || null;
-  const hco3FromCaco3 = (mgPerL) => {
-    const mmCaco3 = mm("CaCO3");
-    const mmHco3 = mm("HCO3");
-    return Number.isFinite(mgPerL) && mgPerL && mmCaco3 && mmHco3 ? (mgPerL * mmHco3) / (mmCaco3 / 2) : 0;
-  };
-  const hco3FromKh = (dkh) => (dkh ? hco3FromCaco3(dkh * 17.848) : 0);
-  const so4FromS = (mgPerL) => {
-    const mmSo4 = mm("SO4");
-    const mmS = mm("S");
-    return Number.isFinite(mgPerL) && mgPerL && mmSo4 && mmS ? (mgPerL * mmSo4) / mmS : 0;
-  };
-
-  const helperHco3 = hco3FromCaco3(values.CaCO3) + hco3FromKh(values.KH);
-  if (helperHco3 > 0) {
-    values.HCO3 = helperHco3;
-    delete values.CaCO3;
-    delete values.KH;
-    updatedKeys.add("HCO3");
-    updatedKeys.add("CaCO3");
-    updatedKeys.add("KH");
-  }
-
-  const so4Value = so4FromS(values.S || 0);
-  if (Number.isFinite(values.S) && !Object.prototype.hasOwnProperty.call(values, "SO4")) {
-    values.SO4 = so4Value;
-    delete values.S;
-    updatedKeys.add("SO4");
-    updatedKeys.add("S");
-  }
-
-  return updatedKeys;
-}
-
 function handleWaterValueInput(key, rawValue, isRo) {
   waterProfileRequests.invalidate();
   const values = isRo ? roValues : waterValues;
@@ -163,12 +123,8 @@ function handleWaterValueInput(key, rawValue, isRo) {
   else if (Number.isFinite(parsed) && parsed >= 0) values[key] = toCanonical(parsed);
   else if (Number.isFinite(limit) && limit > 0) values[key] = "<" + toCanonical(limit);
   else values[key] = token;
-  if (!isRo) {
-    const updatedKeys = applyWaterHelpers(values);
-    updatedKeys.forEach((updatedKey) => {
-      if (updatedKey !== key) updateWaterInputValue(updatedKey, false);
-    });
-  }
+  // Preserve the reported analytical basis. The core validates equivalent
+  // forms and computes alkalinity without inventing measured bicarbonate.
   scheduleRecalculate();
 }
 
@@ -716,12 +672,6 @@ function applyWaterProfile(profile) {
       if (elementMass && oxideMass) waterValues[key] = mg[forms[1]] * elementMass * (["K", "Na"].includes(key) ? 2 : 1) / oxideMass;
     }
   });
-  // The server has validated equivalent forms; keep one displayed basis.
-  if (Number.isFinite(mg.S) && Number.isFinite(mg.SO4) && profile.normalized_mg_per_l) {
-    waterValues.SO4 = normalized.SO4 ?? 0;
-    delete waterValues.S;
-  }
-  applyWaterHelpers(waterValues);
 
   waterProfileNameInput.value = profile.name || "";
   setOsmosisPercent(profile.osmosis_percent);
@@ -793,7 +743,6 @@ function renderWaterProfileOptions() {
       delete waterValues[key];
       if (Object.prototype.hasOwnProperty.call(snapshot.water_values || {}, key)) waterValues[key] = snapshot.water_values[key];
     });
-    applyWaterHelpers(waterValues);
     renderWaterTable();
   }
 
