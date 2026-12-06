@@ -36,7 +36,7 @@ LOG_FILENAME = "launcher.log"
 LOG_MAX_BYTES = 2 * 1024 * 1024
 LOG_BACKUP_COUNT = 2
 NO_GUI_ENV = "HORTICALC_NO_GUI"
-WINDOW_TITLE = "Horticalc GUI"
+WINDOW_TITLE = "Agrinest NutriLab GUI"
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 900
 WINDOW_MIN_SIZE = (640, 640)
@@ -49,17 +49,17 @@ PYTHON_RUNTIME_RELATIVE_PATH = Path("pythonnet/runtime/Python.Runtime.dll")
 MOTW_STREAM_NAME = "Zone.Identifier"
 BLOCKED_MOTW_ZONE_IDS = frozenset({3, 4})
 PORTABLE_MOTW_ERROR = (
-    "Horticalc needs the downloaded ZIP to be unblocked before extraction.\n\n"
-    "Windows automatically marks files downloaded from the Internet. When the Horticalc ZIP was "
+    "Agrinest NutriLab needs the downloaded ZIP to be unblocked before extraction.\n\n"
+    "Windows automatically marks files downloaded from the Internet. When the Agrinest NutriLab ZIP was "
     "extracted, Windows helpfully applied this mark to one of its runtime files as well, and now "
-    "prevents Horticalc from loading it.\n\n"
+    "prevents Agrinest NutriLab from loading it.\n\n"
     "To fix this small gift from Microsoft:\n\n"
-    "Back up your user folder if needed, then delete this extracted Horticalc folder.\n"
+    "Back up your user folder if needed, then delete this extracted Agrinest NutriLab folder.\n"
     "Right-click the original ZIP → Properties.\n"
     "Check Unblock → Apply.\n"
     "Extract the ZIP again.\n\n"
-    "Alternatively, use the Horticalc Setup installer.\n\n"
-    "Nothing malicious was detected. Your computer is fine. Horticalc is fine. Windows is simply "
+    "Alternatively, use the Agrinest NutriLab Setup installer.\n\n"
+    "Nothing malicious was detected. Your computer is fine. Agrinest NutriLab is fine. Windows is simply "
     "protecting you from the ZIP you just asked it to open.\n\n"
     "Thank you, Microsoft."
 )
@@ -276,7 +276,7 @@ def selected_renderer(platform: str | None = None) -> str:
         return "edgechromium"
     if platform.startswith("linux"):
         return "gtk"
-    raise RuntimeError("Horticalc Desktop supports Windows 10/11 and Linux only.")
+    raise RuntimeError("Agrinest NutriLab Desktop supports Windows 10/11 and Linux only.")
 
 
 def linux_distribution_ids(os_release_path: Path | str = "/etc/os-release") -> set[str]:
@@ -315,20 +315,20 @@ def renderer_error_message(
     platform = sys.platform if platform is None else platform
     if platform == "win32":
         return (
-            "Horticalc requires the Microsoft WebView2 Runtime. Install or repair it from "
-            f"{WEBVIEW2_DOWNLOAD_URL} and start Horticalc again."
+            "Agrinest NutriLab requires the Microsoft WebView2 Runtime. Install or repair it from "
+            f"{WEBVIEW2_DOWNLOAD_URL} and start Agrinest NutriLab again."
         )
     if platform.startswith("linux"):
         command = linux_webview_install_command(distribution_ids)
-        requirement = "Horticalc requires the system GTK 3 and WebKitGTK 4.1 runtime."
+        requirement = "Agrinest NutriLab requires the system GTK 3 and WebKitGTK 4.1 runtime."
         if command:
             return f"{requirement} Install it with: {command}"
-        return f"{requirement} Install your distribution's WebKitGTK 4.1 package and start Horticalc again."
-    return "Horticalc Desktop supports Windows 10/11 and Linux only."
+        return f"{requirement} Install your distribution's WebKitGTK 4.1 package and start Agrinest NutriLab again."
+    return "Agrinest NutriLab Desktop supports Windows 10/11 and Linux only."
 
 
 def gui_initialization_error_message(log_file: Path) -> str:
-    return f"Horticalc could not initialize its native desktop window. See {log_file} for technical details."
+    return f"Agrinest NutriLab could not initialize its native desktop window. See {log_file} for technical details."
 
 
 def ensure_renderer_available(platform: str | None = None) -> None:
@@ -346,7 +346,7 @@ def ensure_renderer_available(platform: str | None = None) -> None:
             gi = importlib.import_module("gi")
         except ImportError as exc:
             raise RendererDependencyError(
-                "Horticalc's Python desktop dependencies are missing. Install this source checkout with: "
+                "Agrinest NutriLab's Python desktop dependencies are missing. Install this source checkout with: "
                 f"{SOURCE_WEBVIEW_INSTALL_COMMAND}"
             ) from exc
         try:
@@ -369,7 +369,7 @@ def focus_window(window: WebviewWindow, platform: str | None = None) -> bool:
         if platform == "win32":
             window.show()
     except Exception:
-        logging.getLogger("horticalc.launcher").exception("Failed to restore the Horticalc window.")
+        logging.getLogger("horticalc.launcher").exception("Failed to restore the Agrinest NutriLab window.")
         return False
     return True
 
@@ -444,9 +444,9 @@ def main() -> None:
                 logger.info("%s is set; leaving the existing server unchanged.", NO_GUI_ENV)
                 return
             if activate_existing_instance(existing):
-                logger.info("Activated the existing Horticalc window.")
+                logger.info("Activated the existing Agrinest NutriLab window.")
                 return
-            fail_fast("Horticalc is running, but its window could not be activated.", log_file)
+            fail_fast("Agrinest NutriLab is running, but its window could not be activated.", log_file)
 
         server_socket = reserve_server_socket()
         if server_socket is None:

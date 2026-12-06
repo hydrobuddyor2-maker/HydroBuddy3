@@ -1,7 +1,7 @@
 [project]
 name = "horticalc"
 dynamic = ["version"]
-description = "Horticalc (molar-correct) – CSV/YAML Backend"
+description = "Agrinest NutriLab – plant nutrition and laboratory analysis"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "licenses/FlahaX-*"]
 requires-python = ">=3.10,<3.14"

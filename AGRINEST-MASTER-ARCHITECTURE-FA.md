@@ -1,10 +1,10 @@
-# HortiCalc / AGRINEST — نقشه مادر واحد و ممیزی وضعیت موجود
+# Agrinest NutriLab / AGRINEST — نقشه مادر واحد و ممیزی وضعیت موجود
 تاریخ ممیزی: ۶ دسامبر ۲۰۲۶ / ۱۵ آذر ۱۴۰۵
 مبنای واقعی: [HydroBuddy3/main @ 0fde6e19102b3bf3f08db43687f709535b09adf5](https://github.com/hydrobuddyor2-maker/HydroBuddy3/tree/0fde6e19102b3bf3f08db43687f709535b09adf5)، نسخه سورس 0.6.8.
 این سند جایگزین همه نقشه‌های توسعه، گزارش‌های مرحله‌ای قدیمی و پرامپت ادامه در شاخه اصلی است. این یک ممیزی ساختاری و موجودی مستقیم سورس همراه با وضعیت واقعی CI است، نه ادعای اجرای همه آزمون‌ها یا تأیید مزرعه‌ای. «موجود» به معنی «پذیرفته‌شده» نیست. وضعیت آزمون‌ها متعلق به SHA نوشته‌شده است و باید برای نسخه جدید بازخوانی شود. هیچ درصد تخمینی پیشرفت ارائه نمی‌شود.
 
 ## ۱. محصول واقعی و معماری واحد
-محصول یک HortiCalc محلی با یک بسته Python در src/horticalc، یک رابط frontend و API مشترک است. main.js ترکیب‌کننده کنترل‌ها، shell.js مالک ناوبری اصلی، api/app.py نقطه ورود HTTP، api/browser_transport.py مسیر اجرای مرورگر/WASM است. Windows از launcher و WebView2؛ Web از بسته Pyodide/PWA؛ Android و iOS از پوسته Capacitor استفاده می‌کنند. Linux مسیر ساخت جانبی موجود دارد.
+محصول یک Agrinest NutriLab محلی با یک بسته Python در src/horticalc، یک رابط frontend و API مشترک است. main.js ترکیب‌کننده کنترل‌ها، shell.js مالک ناوبری اصلی، api/app.py نقطه ورود HTTP، api/browser_transport.py مسیر اجرای مرورگر/WASM است. Windows از launcher و WebView2؛ Web از بسته Pyodide/PWA؛ Android و iOS از پوسته Capacitor استفاده می‌کنند. Linux مسیر ساخت جانبی موجود دارد.
 - تغذیه: core.py محاسبه مستقیم؛ solver.py حل اهداف؛ priority_solver.py الگوریتم داخلی اولویت‌بندی همان Solver است، نه محصول دوم. data_io.py و بانک data/ مشترک. جریان: انتخاب محصول/بستر/مرحله/هدف → آب و RO → نیاز خالص → انتخاب مواد/قیود → حل → بازسازی مستقل → گزارش/ذخیره → مخازن در صورت نیاز.
 - خاک: science_reference/soil_interpreter.py، soil_threshold_engine.py، soil_consultation.py و soil_expert_report.py و بانک‌های همان پوشه اجزای لازم یک تحلیل علمی‌اند؛ api/science_modules.py مسیر /soil-test را اجرا می‌کند. frontend/app/science_modules.js فرم و گزارش موجود را کنترل می‌کند. soil_report_en.py فقط نمایش انگلیسی است، نه موتور موازی.
 - بافت: plant_tissue.py، tissue_diagnosis.py، tissue_balance.py؛ api/plant_tissue.py؛ frontend/app/plant_tissue.js. سه حالت ترکیب مرجع/WUE، محاسبه آنالیز کود تجاری و تشخیص بافت. DRIS و CND مدل‌های تشخیصی با دامنه مستقل هستند.

@@ -1,4 +1,4 @@
-# Horticalc
+# Agrinest NutriLab
 
 **NON-NEGOTIABLE OWNER RULES — READ BEFORE WORKING**
 
@@ -12,7 +12,7 @@
 
 [Mandatory contributor instructions](AGENTS.md). [Single current master roadmap and audit](AGRINEST-MASTER-ARCHITECTURE-FA.md).
 
-Horticalc is a local, open-source fertilizer calculator for horticultural
+Agrinest NutriLab is a local, open-source fertilizer calculator for horticultural
 nutrient solutions. It turns fertilizer analyses, water data, batch volume,
 doses, and RO mixing into elemental, oxide, NPK, dissolved-ion, ion-balance, and
 EC results. The Solver works backwards from a nutrient target or published
@@ -28,7 +28,7 @@ products.
    [latest release](https://github.com/hydrobuddyor2-maker/HydroBuddy3/releases/latest).
 2. Run the installer and choose the destination and shortcuts. It installs for
    the current user without administrator rights.
-3. Start **Horticalc** from the selected Start Menu or desktop shortcut.
+3. Start **Agrinest NutriLab** from the selected Start Menu or desktop shortcut.
 
 ### Portable Windows
 
@@ -61,7 +61,7 @@ fertilizers it may use, then review the proposed doses before applying them.
 
 Windows 10 and 11 require the
 [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/),
-which is already present on most current systems. If Horticalc reports it
+which is already present on most current systems. If Agrinest NutriLab reports it
 missing, install it from Microsoft.
 
 The Linux build requires GTK 3 and WebKitGTK 4.1:
@@ -76,12 +76,12 @@ sudo dnf install -y webkit2gtk4.1
 
 If a portable Windows copy reports Mark of the Web, Windows' downloaded-file
 security metadata, delete the freshly extracted application, unblock the
-original ZIP if the option appears, and extract it again. Horticalc stores
+original ZIP if the option appears, and extract it again. Agrinest NutriLab stores
 startup details in `logs/launcher.log`.
 
 ## Documentation
 
-- [Using Horticalc](docs/usage.md)
+- [Using Agrinest NutriLab](docs/usage.md)
 - [Command-line interface](docs/cli.md)
 - [HTTP API](docs/api.md)
 - [Solver and EC models](docs/solver.md) · [EC](docs/ec.md)
@@ -97,4 +97,4 @@ before mixing or dosing a real solution.
 
 ## License
 
-Horticalc is licensed under GPL-3.0-or-later. See [LICENSE](LICENSE).
+Agrinest NutriLab is licensed under GPL-3.0-or-later. See [LICENSE](LICENSE).

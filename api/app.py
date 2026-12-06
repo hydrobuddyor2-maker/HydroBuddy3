@@ -244,7 +244,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Horticalc API", version=__version__, lifespan=lifespan)
+app = FastAPI(title="Agrinest NutriLab API", version=__version__, lifespan=lifespan)
 app.add_middleware(RequestBodyLimitMiddleware, max_bytes=MAX_REQUEST_BODY_BYTES)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 

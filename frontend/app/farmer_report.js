@@ -1,6 +1,6 @@
 // Shared output of actual rendered advisory, independent of opt-in nutrition context.
 export function farmerReportText(root) {
-  return ["HortiCalc", ...Array.from(root.children, (node) => node.tagName === "TABLE" ? Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")).join("\n") : node.textContent.trim()).filter(Boolean)].join("\n\n");
+  return ["Agrinest NutriLab", ...Array.from(root.children, (node) => node.tagName === "TABLE" ? Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")).join("\n") : node.textContent.trim()).filter(Boolean)].join("\n\n");
 }
 
 export function createFarmerReportActions({ prefix, root, i18n }) {
@@ -13,7 +13,7 @@ export function createFarmerReportActions({ prefix, root, i18n }) {
     const url = URL.createObjectURL(new Blob([farmerReportText(root)], { type: "text/plain;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "horticalc-" + prefix + "-report.txt";
+    anchor.download = "agrinest-nutrilab-" + prefix + "-report.txt";
     anchor.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
