@@ -1,6 +1,6 @@
 {
   "appId": "org.agrinest.horticalc",
-  "appName": "HortiCalc",
+  "appName": "Agrinest NutriLab",
   "webDir": "www",
   "server": {
     "hostname": "localhost",

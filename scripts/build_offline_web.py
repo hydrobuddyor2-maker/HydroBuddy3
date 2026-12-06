@@ -100,8 +100,8 @@ def build(distribution, wheelhouse, output):
     html.write_text(markup, encoding="utf-8")
     manifest = {
         "id": "./",
-        "name": "HortiCalc",
-        "short_name": "HortiCalc",
+        "name": "Agrinest NutriLab",
+        "short_name": "NutriLab",
         "start_url": "./",
         "scope": "./",
         "display": "standalone",

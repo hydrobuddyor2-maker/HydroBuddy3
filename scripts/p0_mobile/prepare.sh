@@ -56,6 +56,7 @@ scene.write_text(scene_source, encoding="utf-8")
 info = app / "Info.plist"
 with info.open("rb") as stream:
     values = plistlib.load(stream)
+values["CFBundleDisplayName"] = "Agrinest NutriLab"
 values["NSBluetoothAlwaysUsageDescription"] = "Read the explicitly selected irrigation gateway and send diagnostic receipt probes; no pump commands."
 with info.open("wb") as stream:
     plistlib.dump(values, stream, sort_keys=False)
