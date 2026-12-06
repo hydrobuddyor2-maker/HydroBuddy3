@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "rule_fields": [
     "deficient_below",
     "sufficient_min",
@@ -2824,6 +2824,335 @@
           0.05,
           0.2,
           0.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_watermelon_layby",
+      "label_key": "uf_watermelon_layby",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "هندوانه؛ آخرین خاک‌ورزی؛ برگ بالغ جوان با دمبرگ",
+      "label_en": "Watermelon — last cultivation — mature leaf with petiole",
+      "crop": "watermelon",
+      "cultivar": null,
+      "stage": "layby",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081 paired macro and micro tables, exact sampling stage. Mn toxicity >800 mg/kg is stated only at layby.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          4,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          3,
+          3,
+          4,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.5,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          100,
+          null,
+          800
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_watermelon_first_flower",
+      "label_key": "uf_watermelon_first_flower",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "هندوانه؛ اولین گل؛ برگ بالغ جوان با دمبرگ",
+      "label_en": "Watermelon — first flower — mature leaf with petiole",
+      "crop": "watermelon",
+      "cultivar": null,
+      "stage": "first_flower",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081 paired macro and micro tables, exact sampling stage. Mn toxicity >800 mg/kg is stated only at layby.",
+      "rules": {
+        "N": [
+          2.5,
+          2.5,
+          3.5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2.7,
+          2.7,
+          3.5,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.5,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_watermelon_first_fruit",
+      "label_key": "uf_watermelon_first_fruit",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "هندوانه؛ اولین میوه؛ برگ بالغ جوان با دمبرگ",
+      "label_en": "Watermelon — first fruit — mature leaf with petiole",
+      "crop": "watermelon",
+      "cultivar": null,
+      "stage": "first_fruit",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081 paired macro and micro tables, exact sampling stage. Mn toxicity >800 mg/kg is stated only at layby.",
+      "rules": {
+        "N": [
+          2,
+          2,
+          3,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2.3,
+          2.3,
+          3.5,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.5,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_watermelon_harvest",
+      "label_key": "uf_watermelon_harvest",
+      "scope_key": "ufVegetableScope",
+      "label_fa": "هندوانه؛ دوره برداشت؛ برگ بالغ جوان با دمبرگ",
+      "label_en": "Watermelon — harvest period — mature leaf with petiole",
+      "crop": "watermelon",
+      "cultivar": null,
+      "stage": "harvest",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081 paired macro and micro tables, exact sampling stage. Mn toxicity >800 mg/kg is stated only at layby.",
+      "rules": {
+        "N": [
+          2,
+          2,
+          3,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2,
+          2,
+          3,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.5,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          100,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          3,
+          3,
+          10,
           null
         ]
       }
