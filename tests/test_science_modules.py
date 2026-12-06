@@ -310,3 +310,52 @@ def test_shared_lab_reserve_ratings(api_client, profile, oc, nitrogen, oc_status
     assert rows["N_total"]["value"] == nitrogen
     assert not rows["OC"]["toxicity_confirmed"]
     assert not rows["N_total"]["toxicity_confirmed"]
+
+
+# Generalization checks: change measured values, never the sample name or report text.
+@pytest.mark.parametrize(
+    "changes,expected,required,excluded",
+    [
+        ({}, {"EC": "moderate_salinity", "OC": "adequate", "N_total": "adequate", "P": "high"},
+         ["اولویت اصلاح شوری", "مصرف تقویتی این عنصر متوقف"], []),
+        ({"EC": 8.2}, {"EC": "strong_salinity", "P": "high"},
+         ["اولویت اصلاح شوری"], []),
+        ({"EC": 1.5}, {"EC": "non_saline", "P": "high"},
+         ["مصرف تقویتی این عنصر متوقف"], ["اولویت اصلاح شوری"]),
+        ({"P": 18}, {"P": "low", "K": "high"},
+         ["کود فسفاته متناسب با نیاز محصول"], []),
+        ({"OC": 0.43, "N_total": 0.04}, {"OC": "low", "N_total": "very_low"},
+         ["کمپوست بالغ کم‌نمک", "ذخیره نیتروژن کم است"], []),
+        ({"EC": 1.4, "pH": 7.0, "OC": 1.8, "N_total": 0.15, "P": 35, "K": 320,
+          "Zn": 3, "Fe": 10, "Cu": 1, "Mn": 12, "TNV": 5},
+         {"EC": "non_saline", "pH": "adequate", "OC": "adequate", "N_total": "adequate",
+          "P": "adequate", "K": "adequate", "Zn": "adequate", "Fe": "adequate",
+          "Cu": "adequate", "Mn": "adequate", "TNV": "lime_low"},
+         [], ["اولویت اصلاح شوری", "مصرف تقویتی این عنصر متوقف", "ذخیره نیتروژن کم است"]),
+    ],
+    ids=["original", "salt-up", "salt-down", "phosphorus-low", "reserves-low", "balanced"],
+)
+def test_soil_report_generalizes_to_new_numbers(api_client, capsys, changes, expected, required, excluded):
+    keys = ["EC", "pH", "OC", "N_total", "P", "K", "Zn", "Fe", "Cu", "Mn", "TNV", "sand", "silt", "clay"]
+    values = dict(zip(keys, [7.92, 8, 3.74, 0.37, 202.67, 800, 6.55, 14.85, 3.94, 25.22, 24.5, 66, 24, 10], strict=True))
+    values.update(changes)
+    methods = ["saturated_paste_extract_25c", "saturated_paste_extract", "walkley_black", "kjeldahl",
+               "olsen", "lab_reported_flame_photometry", *["lab_reported_atomic_absorption"] * 4,
+               "back_titration", *["hydrometer"] * 3]
+    units = ["dS/m", "pH", "%", "%", *["mg/kg_dry_soil"] * 6, *["%"] * 4]
+    data = {"profile": "iran_lab_general", "sample_depth_cm": [0, 30],
+            "measurements": {k: measurement(values[k], m, u) for k, m, u in zip(keys, methods, units, strict=True)}}
+    response = api_client.post("/soil-test/diagnose", json={"data": data})
+    assert response.status_code == 200, response.text
+    lab = response.json()["laboratory_report"]
+    rows = {r["key"]: r for r in lab["rows"]}
+    assert all(rows[k]["status"] == v for k, v in expected.items())
+    assert all(rows[k]["value"] == values[k] for k in keys)
+    advice = " ".join(lab["recommendations_fa"])
+    assert all(fragment in advice for fragment in required)
+    assert all(fragment not in advice for fragment in excluded)
+    assert lab["summary_fa"]
+    with capsys.disabled():
+        print("\nSOIL REPORT INPUT:", changes)
+        print("SOIL REPORT SUMMARY:", lab["summary_fa"])
+        print("SOIL REPORT ACTIONS:", advice)
