@@ -441,11 +441,14 @@ export function mountPlantTissue({ api, i18n, onNutritionContext = () => {} }) {
     finally { opening = false; }
   }
   function referenceLabel(ref) {
-    return (i18n.getLocale() === "fa" ? ref.label_fa : ref.label_en) || t(ref.label_key);
+    const locale = i18n.getLocale();
+    if (locale === "fa" && ref.label_fa) return ref.label_fa;
+    if (locale === "en" && ref.label_en) return ref.label_en;
+    return ref.label_en ? [t(ref.crop), t(ref.stage), t(ref.organ)].join(" | ") : t(ref.label_key);
   }
   function showReference(clear = true) {
     const selected = diagnosisRefs.find((ref) => ref.id === diagnosisSelect.value);
-    q("tissueReferenceScope").textContent = selected ? (selected.label_en ? referenceLabel(selected) : t(selected.scope_key)) + " — " + selected.source : "";
+    q("tissueReferenceScope").textContent = selected ? t(selected.scope_key) + " — " + selected.source : "";
     q("tissueContextDetails").textContent = selected ? (selected.label_en ? referenceLabel(selected) : [t(selected.crop), t(selected.stage), t(selected.organ)].join(" | ")) + " | " + (selected.cultivar || t("pooledCultivar")) : "";
     if (clear) { q("tissueSampleMatch").checked = false; invalidate(); }
   }

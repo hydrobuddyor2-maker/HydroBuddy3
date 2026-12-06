@@ -143,6 +143,14 @@ async function verifyTissue(page) {
       assert.equal(await page.locator("html").getAttribute("dir"), locale === "fa" ? "rtl" : "ltr");
     }
     assert.equal(translated.size, 6);
+    await page.locator("#languageSelect").selectOption("de");
+    await page.locator("#openSoilTest").click();
+    const phosphorus = page.locator('#soilMeasurements input[aria-label="P"]');
+    await phosphorus.fill("5");
+    await page.locator("#soilMeasurements tr").filter({ has: phosphorus }).locator("select").selectOption("olsen");
+    await page.locator("#soilCalculate").click();
+    await page.locator("#soilReportDownload:not([disabled])").waitFor();
+    assert.match(await downloadText(page, "#soilReportDownload"), /Phosphordüngung nach Pflanzenbedarf planen/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

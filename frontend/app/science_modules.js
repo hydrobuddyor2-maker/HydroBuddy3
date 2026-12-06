@@ -1,6 +1,7 @@
 import { createFarmerReportActions } from "./farmer_report.js";
 import { soilNutritionContext } from "./science_context_view.js";
 import { parseAssayInput } from "./formatting.js";
+import { soilAdvice } from "../i18n/soil_advice.js";
 
 import { mountClimateWorkspace } from "./climate_workspace.js";
 
@@ -121,7 +122,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     root.append(table, node("h3", t("findings")));
     for (const row of lab.rows) {
       const label = fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key;
-      root.append(node("p", label + " — " + (fa ? row.action_fa : row.action_en)));
+      root.append(node("p", label + " — " + soilAdvice(row, i18n.getLocale())));
       if (row.toxicity_risk) root.append(node("p", label + ": " + t("rating_possible_toxicity") + " > " + row.risk_limits.map(displayNumber).join(", ") + " " + row.unit));
     }
     root.append(node("h3", t("labSummary")));
@@ -129,11 +130,19 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     else {
       const statuses = [...new Set(lab.rows.map(row => row.status))];
       for (const status of statuses) root.append(node("p", t("rating_" + status) + ": " + lab.rows.filter(row => row.status === status).map(row => soilRows.get(row.key)?.spec.name_en || row.key).join(", ")));
-      if (report.derived_metrics.texture_usda) root.append(node("p", report.derived_metrics.texture_usda.replaceAll("_", " ")));
+      if (report.derived_metrics.texture_usda) root.append(node("p", t("texture") + ": " + t(report.derived_metrics.texture_usda)));
     }
     root.append(node("h3", t("recommendations")));
     if (fa) for (const item of lab.recommendations_fa) root.append(node("p", item));
-    else for (const item of [...new Set(lab.rows.filter(row => !["adequate","measured","unknown"].includes(row.status)).map(row => row.action_en))]) root.append(node("p", item));
+    else {
+      const metrics = report.derived_metrics;
+      const limit = metrics.crop_ece_threshold_ds_m;
+      const ec = lab.rows.find(row => row.key === "EC");
+      if (Number.isFinite(limit) && ec && ec.value > limit) root.append(node("p", t("cropSalinity") + " " + displayNumber(limit) + " dS/m"));
+      const recommendations = new Set(lab.rows.filter(row => !["adequate", "measured", "unknown", "non_saline", "slightly_alkaline", "lime_low"].includes(row.status)).map(row => soilAdvice(row, i18n.getLocale())));
+      for (const item of recommendations) root.append(node("p", item));
+      if (["sand", "loamy_sand", "sandy_loam"].includes(metrics.texture_usda)) root.append(node("p", t("coarseAdvice")));
+    }
     farmerReport.ready();
   }
   function resetSoil() {
