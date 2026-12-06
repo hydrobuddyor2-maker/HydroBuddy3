@@ -1,5 +1,5 @@
 """Conditional two-opening ventilation and lumped climate balance, no hardware commands."""
-from math import asin, degrees, exp, radians, sin, sqrt
+from math import asin, degrees, expm1, isfinite, radians, sin, sqrt
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -121,10 +121,14 @@ class ClimateScenario(StrictModel):
 
 
 def _advance(state, outside, gain, exchange, capacity, hours):
-    if exchange == 0:
-        return state+gain*hours/capacity
-    equilibrium=outside+gain/exchange
-    return equilibrium+(state-equilibrium)*exp(-exchange*hours/capacity)
+    # Same exact balance, evaluated without subtracting two large equilibrium
+    # terms when the exchange tends to zero.
+    x = exchange * hours / capacity
+    if x == 0:
+        return state + gain * hours / capacity
+    fraction = -expm1(-x)
+    gain_term = (gain * hours / capacity) * (fraction / x) if x < 1 else gain / exchange * fraction
+    return state + (outside - state) * fraction + gain_term
 
 
 def simulate(r):
@@ -147,7 +151,7 @@ def simulate(r):
             temp=_advance(start_temp,step.outside_temp_c,step.net_sensible_gain_kw,conductance,r.thermal_capacity_kwh_k,hours)
             w=_advance(start_w,outside_w,step.net_water_vapor_kg_h,flow_kg_h,mass,hours)
             leaf=None if r.leaf_air_offset_c is None else temp+r.leaf_air_offset_c
-            if not -40<=temp<=70 or w<0 or (leaf is not None and not -40<=leaf<=70):
+            if not -40<=temp<=70 or not isfinite(w) or w<0 or (leaf is not None and not -40<=leaf<=70):
                 stop={"minute":elapsed+minute,"reason":"state_outside_model_domain"}
                 break
             vapor=r.pressure_kpa*w/(.621945+w)

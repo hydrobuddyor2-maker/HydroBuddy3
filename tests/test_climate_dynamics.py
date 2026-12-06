@@ -73,3 +73,39 @@ def test_dynamic_analytic_cooling_and_saturation_stop(api_client):
     stopped = api_client.post("/climate/scenario", json=wet).json()
     assert stopped["termination"]["reason"] == "condensation_model_required"
     assert stopped["completed_minutes"] == 0
+
+
+@pytest.mark.parametrize("exchange", [0.0, 1e-16, 1e-12, 1e-9])
+def test_dynamic_balance_continuous_at_zero_exchange(exchange):
+    from horticalc.science_reference.climate_core.dynamics import _advance
+
+    # As exchange approaches zero, a 10 kW gain over 1 hour with
+    # capacity 10 kWh/K increases temperature by 1 K.
+    assert _advance(30, 20, 10, exchange, 10, 1) == pytest.approx(31, abs=2e-9, rel=0)
+    assert _advance(30, 20, 0, exchange, 10, 1) == pytest.approx(30, abs=2e-9, rel=0)
+
+
+def test_dynamic_tiny_exchange_preserves_heating_in_api(api_client):
+    response = api_client.post("/climate/scenario", json={
+        "volume_m3": 500,
+        "thermal_capacity_kwh_k": 10,
+        "envelope_ua_kw_k": 1e-16,
+        "pressure_kpa": 101.3,
+        "indoor_temp_c": 30,
+        "indoor_rh_percent": 20,
+        "calibration_reference": "Measured effective thermal mass",
+        "steps": [{
+            "duration_minutes": 60,
+            "outside_temp_c": 20,
+            "outside_rh_percent": 40,
+            "airflow_m3_h": 0,
+            "net_sensible_gain_kw": 10,
+            "net_water_vapor_kg_h": 0,
+        }],
+    })
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["termination"] is None
+    assert result["completed_minutes"] == 60
+    assert result["series"][-1]["air_temp_c"] == pytest.approx(31, abs=1e-10)
+    assert result["automatic_actuator_commands"] == []
