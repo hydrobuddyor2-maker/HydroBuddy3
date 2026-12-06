@@ -55,12 +55,14 @@ function renderSoilContext() {
   for (const [key, row] of Object.entries(input.measurements || {})) {
     append(key + ": " + row.value + " " + row.unit + " | " + row.method);
   }
-  if (getLocale() === "fa") {
+  if (result.laboratory_report) {
+    const fa = getLocale() === "fa";
+    for (const row of result.laboratory_report.rows) append(row.key + " — " + (fa ? row.status_fa + " — " + row.action_fa : row.status_en + " — " + row.action_en));
+    if (fa) append(result.laboratory_report.summary_fa);
+  } else if (getLocale() === "fa") {
     for (const row of result.operational_assessment || []) append(row.key + " — " + row.status_fa + " — " + row.action_fa);
-    for (const task of result.professional_report?.tasks || []) append([task.when, task.title_fa, task.do_fa, task.avoid_fa, task.check_fa].filter(Boolean).join(" | "));
   } else {
     for (const row of result.report_en?.actions || []) append(row.element + " — " + row.status + " — " + row.action);
-    for (const task of result.report_en?.tasks || []) append([task.when, task.action].join(" | "));
   }
 }
 function setSoilContext(context) {

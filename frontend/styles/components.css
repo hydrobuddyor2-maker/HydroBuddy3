@@ -661,3 +661,15 @@ button:disabled:hover,
     font: 10pt/1.55 var(--app-locale-font, monospace);
   }
 }
+
+.soil-lab-report-table td:last-child { font-weight: 650; }
+.soil-lab-report-table tr[data-rating="low"] td:last-child,
+.soil-lab-report-table tr[data-rating="very_low"] td:last-child { color: #b45309; }
+.soil-lab-report-table tr[data-rating="adequate"] td:last-child,
+.soil-lab-report-table tr[data-rating="non_saline"] td:last-child,
+.soil-lab-report-table tr[data-rating="slightly_alkaline"] td:last-child { color: #16803c; }
+.soil-lab-report-table tr[data-rating="high"] td:last-child,
+.soil-lab-report-table tr[data-rating="very_high"] td:last-child,
+.soil-lab-report-table tr[data-rating="strong_salinity"] td:last-child,
+.soil-lab-report-table tr[data-rating="extreme_salinity"] td:last-child,
+.soil-lab-report-table tr[data-rating="possible_toxicity"] td:last-child { color: #c2410c; }

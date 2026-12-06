@@ -29,6 +29,12 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
     el.value = value;
     return el;
   }
+  function methodLabel(method) {
+    if (method === "unknown") return t("none");
+    if (method === "lab_reported_atomic_absorption") return t("labAtomic");
+    if (method === "lab_reported_flame_photometry") return t("labFlame");
+    return method;
+  }
   function number(input) {
     const value = parseAssayInput(input.value);
     if (value !== null && !Number.isFinite(value)) throw new Error(t("invalid"));
@@ -63,7 +69,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
       row.insertCell().append(input);
       const method = document.createElement("select");
       method.setAttribute("aria-label", key + " " + t("method"));
-      method.append(...spec.methods.map((item) => option(item === "unknown" ? t("none") : item, item)));
+      method.append(...spec.methods.map((item) => option(methodLabel(item), item)));
       method.addEventListener("change", () => invalidate());
       row.insertCell().append(method);
       soilRows.set(key, { input, method, spec, label });
@@ -88,45 +94,43 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   }
   function renderSoil(report) {
     const root = q("soilResult");
-    root.replaceChildren(node("h3", i18n.t("tissue.reportTitle")), node("p", i18n.t("tissue.soilCaution")), node("h4", i18n.t("tissue.sampleContext")));
-    root.append(node("p", [t("crop") + ": " + (soilInput.crop || "—"), t("stage") + ": " + (soilInput.stage || "—"), t("reference") + ": " + (soilInput.profile || "—"), t("depth") + ": " + (soilInput.sample_depth_cm || []).join("–")].join(" | ")), node("h4", i18n.t("tissue.measuredResults")));
-    for (const [key, row] of Object.entries(soilInput.measurements || {})) root.append(node("p", key + ": " + row.value + " " + row.unit + " | " + row.method));
-    root.append(node("h3", t("findings")));
-    if (i18n.getLocale() !== "fa") {
-      const en = report.report_en;
-      root.append(node("p", t("englishScope")));
-      for (const item of en.findings) root.append(node("p", item.priority + " | " + item.text));
-      root.append(node("h3", t("thresholds")));
-      for (const row of en.thresholds) {
-        const bounds = row.bands.map((band) => (band.upper === null ? "∞" : (band.upper_inclusive ? "≤ " : "< ") + band.upper) + ": " + band.label).join(" | ");
-        root.append(node("p", row.element + ": " + row.value + " " + row.unit + " — " + row.status + " — " + row.applicability + " | " + bounds));
-      }
-      root.append(node("h3", t("recommendations")));
-      for (const item of en.actions) root.append(node("p", item.element + " — " + item.status + " — " + item.action));
-      for (const item of en.tasks) root.append(node("p", item.when + " — " + item.action));
-      root.append(node("p", t("sodicity") + ": " + en.sodicity));
-      for (const item of en.limitations) root.append(node("p", item));
-      farmerReport.ready();
-      return;
+    const fa = i18n.getLocale() === "fa";
+    const lab = report.laboratory_report;
+    root.replaceChildren(node("h3", i18n.t("tissue.reportTitle")));
+    root.append(node("p", [t("crop") + ": " + (soilInput.crop || "—"), t("stage") + ": " + (soilInput.stage || "—"), t("depth") + ": " + (soilInput.sample_depth_cm || []).join("–")].join(" | ")));
+    const table = document.createElement("table");
+    table.className = "soil-lab-report-table";
+    const head = table.createTHead().insertRow();
+    for (const key of ["parameter","value","method","labRange","labStatus"]) head.append(node("th", t(key)));
+    const body = table.createTBody();
+    for (const row of lab.rows) {
+      const tr = body.insertRow();
+      const bounds = row.bands.map(b => (b.upper === null ? "∞" : (b.inclusive ? "≤ " : "< ") + b.upper) + ": " + (fa ? b.label_fa : t("rating_" + b.status))).join(" | ");
+      const values = [fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key, row.value + " " + row.unit, methodLabel(row.method), bounds || "—", fa ? row.status_fa : t("rating_" + row.status)];
+      for (const value of values) tr.insertCell().textContent = value;
+      tr.dataset.rating = row.status;
     }
-    for (const item of report.findings || []) root.append(node("p", item.priority + " | " + item.message_fa));
-    root.append(node("h3", t("thresholds")));
-    for (const row of report.operational_assessment || []) {
-      root.append(node("p", row.key + ": " + row.value + " " + row.unit + " | " + row.status_fa + " — " + row.action_fa));
-      if (row.ranges_fa) root.append(node("p", row.ranges_fa + " | " + row.context_fa));
-      for (const risk of row.possible_toxicity_screens || []) root.append(node("p", row.key + " — " + risk.label_fa + " > " + risk.threshold + " " + row.unit));
+    root.append(table, node("h3", t("findings")));
+    for (const row of lab.rows) {
+      const label = fa ? row.name_fa : soilRows.get(row.key)?.spec.name_en || row.key;
+      root.append(node("p", label + " — " + (fa ? row.action_fa : row.action_en)));
+      if (row.toxicity_risk) root.append(node("p", label + ": " + t("rating_possible_toxicity") + " > " + row.risk_limits.join(", ") + " " + row.unit));
+    }
+    root.append(node("h3", t("labSummary")));
+    if (fa) root.append(node("p", lab.summary_fa || "—"));
+    else {
+      const statuses = [...new Set(lab.rows.map(row => row.status))];
+      for (const status of statuses) root.append(node("p", t("rating_" + status) + ": " + lab.rows.filter(row => row.status === status).map(row => soilRows.get(row.key)?.spec.name_en || row.key).join(", ")));
+      if (report.derived_metrics.texture_usda) root.append(node("p", report.derived_metrics.texture_usda.replaceAll("_", " ")));
     }
     root.append(node("h3", t("recommendations")));
-    for (const item of report.professional_report.tasks || []) {
-      root.append(node("h4", item.when + " — " + item.title_fa));
-      for (const field of ["evidence_fa", "do_fa", "avoid_fa", "check_fa"]) root.append(node("p", item[field]));
-    }
-    for (const item of report.next_steps_fa || []) root.append(node("p", item));
-    // Sources remain in the full JSON export, not repeated in the farmer view.
+    if (fa) for (const item of lab.recommendations_fa) root.append(node("p", item));
+    else for (const item of [...new Set(lab.rows.filter(row => !["adequate","measured","unknown"].includes(row.status)).map(row => row.action_en))]) root.append(node("p", item));
     farmerReport.ready();
   }
   function resetSoil() {
-    for (const id of ["soilReference", "soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).value = "";
+    for (const id of ["soilCrop", "soilStage", "soilDepthStart", "soilDepthEnd"]) q(id).value = "";
+    q("soilReference").value = "iran_lab_general";
     for (const { input, method } of soilRows.values()) { input.value = ""; method.value = "unknown"; }
     invalidate();
   }
@@ -173,7 +177,7 @@ export function mountScienceModules({ api, i18n, onNutritionContext = () => {} }
   i18n.onLocaleChange(() => {
     for (const [key, { spec, label, method }] of soilRows) {
       label.textContent = (i18n.getLocale() === "fa" ? spec.name_fa : spec.name_en) + " (" + spec.unit + ")";
-      method.options[0].textContent = t("none");
+      for (const item of method.options) item.textContent = methodLabel(item.value);
       method.setAttribute("aria-label", key + " " + t("method"));
     }
     if (soilReport) renderSoil(soilReport);

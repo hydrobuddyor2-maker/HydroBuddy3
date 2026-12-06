@@ -35,6 +35,9 @@ NAMES_EN = {
     "ESP": "Exchangeable sodium percentage",
     "SAR": "Sodium adsorption ratio",
     "Na_exchangeable": "Exchangeable sodium",
+    "Ca_exchangeable": "Exchangeable calcium",
+    "Mg_exchangeable": "Exchangeable magnesium",
+    "K_exchangeable": "Exchangeable potassium",
     "RSC": "Residual sodium carbonate",
     "hardness": "Extract hardness",
 }

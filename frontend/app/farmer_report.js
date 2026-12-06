@@ -1,6 +1,6 @@
 // Shared output of actual rendered advisory, independent of opt-in nutrition context.
 export function farmerReportText(root) {
-  return ["HortiCalc", ...Array.from(root.children, (node) => node.textContent.trim()).filter(Boolean)].join("\n\n");
+  return ["HortiCalc", ...Array.from(root.children, (node) => node.tagName === "TABLE" ? Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")).join("\n") : node.textContent.trim()).filter(Boolean)].join("\n\n");
 }
 
 export function createFarmerReportActions({ prefix, root, i18n }) {
