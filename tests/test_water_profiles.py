@@ -94,3 +94,25 @@ def test_solve_recipe_data_preserves_co3_without_inventing_hco3() -> None:
     assert result.achieved_elements_mg_l["C"] == pytest.approx(120 * mm["C"] / mm["CO3"], rel=0, abs=1e-12)
     assert result.achieved_elements_mg_l.get("HCO3", 0.0) == 0.0
     assert result.achieved_elements_mg_l["K"] == pytest.approx(50.0, rel=0, abs=1e-10)
+
+
+@pytest.mark.parametrize("value", ["0.123456789", "0.000123456789", "1.23456789012345", "0.01", "1"])
+def test_water_detection_limit_roundtrip_preserves_numeric_evidence(value):
+    from horticalc.water_evidence import evidence_status, parse_water_value
+
+    normalized = parse_water_value("<" + value, "Mn")
+    assert evidence_status(normalized) == "below_detection_limit"
+    assert float(normalized[1:]) == float(value)
+    assert parse_water_value(normalized, "Mn") == normalized
+
+
+def test_water_detection_limit_precision_survives_calculation_api(api_client):
+    reported = "<0.123456789"
+    response = api_client.post(
+        "/calculate",
+        json={"liters": 1000, "water_mg_l": {"Mn": reported}, "fertilizers": []},
+    )
+    assert response.status_code == 200, response.text
+    evidence = response.json()["contribution_balance"]["water_sources"]["well"]["input_evidence"]["Mn"]
+    assert evidence["value"] == reported
+    assert evidence["status"] == "below_detection_limit"

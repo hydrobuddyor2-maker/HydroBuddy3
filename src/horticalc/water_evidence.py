@@ -29,7 +29,10 @@ def parse_water_value(value: object, key: str) -> WaterValue:
             return "Trace"
         if token.startswith("<"):
             limit = positive_float(token[1:].strip(), key)
-            return f"<{limit:g}"
+            # Keep the existing canonical form only when it round-trips exactly.
+            # The default :g format otherwise silently rounds to six digits.
+            compact = f"{limit:g}"
+            return "<" + (compact if float(compact) == limit else repr(limit))
     return non_negative_float(value, key)
 
 
