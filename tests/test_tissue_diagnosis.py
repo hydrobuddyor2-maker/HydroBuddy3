@@ -6,7 +6,7 @@ from horticalc.tissue_diagnosis import DiagnosisRequest, diagnose, references
 def test_contextual_thresholds_and_missing_values(api_client):
     bank = api_client.get("/plant-tissue/diagnosis-references")
     assert bank.status_code == 200
-    assert len(bank.json()["references"]) == 37
+    assert len(bank.json()["references"]) == 46
     payload = {
         "reference_id": "cucumber_flower",
         "composition": {"N": 1.0, "P": 0.5, "B": 101.0, "Na": 4000.0, "Fe": 20.0, "Si": 1.0},
@@ -145,3 +145,34 @@ def test_new_stage_and_toxicity_references(api_client, reference_id, element, va
     assert row["value"] == value
     assert row["status"] == expected
     assert result["automatic_actuator_commands"] == []
+
+
+@pytest.mark.parametrize(
+    "reference_id,element,value,expected",
+    [
+        ("uf_cabbage_5w", "N", 3.0, "deficient"),
+        ("uf_cabbage_8w", "N", 3.0, "sufficient"),
+        ("uf_broccoli_heading", "K", 1.3, "below"),
+        ("uf_cauliflower_button", "S", 0.8, "sufficient"),
+        ("uf_cauliflower_heading", "S", 0.8, "noReference"),
+        ("uf_spinach_30d", "K", 3.8, "sufficient"),
+        ("uf_spinach_harvest", "K", 3.8, "above"),
+        ("uf_pumpkin_5w", "N", 5.0, "sufficient"),
+        ("uf_pumpkin_8w", "N", 5.0, "above"),
+        ("uf_cabbage_5w", "B", 500.0, "above"),
+    ],
+)
+def test_new_vegetable_stage_diagnosis(api_client, reference_id, element, value, expected):
+    response = api_client.post(
+        "/plant-tissue/diagnose",
+        json={
+            "reference_id": reference_id,
+            "composition": {element: value},
+            "sample_matches_reference": True,
+            "possible_spray_contamination": False,
+        },
+    )
+    assert response.status_code == 200, response.text
+    row = next(row for row in response.json()["rows"] if row["element"] == element)
+    assert row["status"] == expected
+    assert response.json()["automatic_actuator_commands"] == []

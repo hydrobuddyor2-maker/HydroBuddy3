@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "rule_fields": [
     "deficient_below",
     "sufficient_min",
@@ -3153,6 +3153,618 @@
           3,
           3,
           10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_cabbage_5w",
+      "label_key": "uf_cabbage_5w",
+      "scope_key": "ufVegetableScope",
+      "crop": "cabbage",
+      "cultivar": null,
+      "stage": "five_weeks_transplant",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3.2,
+          3.2,
+          6,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "K": [
+          2.8,
+          2.8,
+          5,
+          null
+        ],
+        "Ca": [
+          0.5,
+          1.1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.6,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          60,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Zn": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          3,
+          3,
+          7,
+          null
+        ],
+        "Mo": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_cabbage_8w",
+      "label_key": "uf_cabbage_8w",
+      "scope_key": "ufVegetableScope",
+      "crop": "cabbage",
+      "cultivar": null,
+      "stage": "eight_weeks_transplant",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          6,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ],
+        "K": [
+          2,
+          2,
+          4,
+          null
+        ],
+        "Ca": [
+          0.5,
+          1.5,
+          2,
+          null
+        ],
+        "Mg": [
+          0.2,
+          0.25,
+          0.6,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          60,
+          null
+        ],
+        "Mn": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Zn": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          3,
+          3,
+          7,
+          null
+        ],
+        "Mo": [
+          0.3,
+          0.3,
+          0.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_broccoli_heading",
+      "label_key": "uf_broccoli_heading",
+      "scope_key": "ufVegetableScope",
+      "crop": "broccoli",
+      "cultivar": null,
+      "stage": "head_formation",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          4.5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          1.1,
+          1.5,
+          4,
+          null
+        ],
+        "Ca": [
+          0.8,
+          1.2,
+          2.5,
+          null
+        ],
+        "Mg": [
+          0.23,
+          0.23,
+          0.4,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          300,
+          null
+        ],
+        "Mn": [
+          20,
+          25,
+          150,
+          null
+        ],
+        "Zn": [
+          25,
+          45,
+          95,
+          null
+        ],
+        "B": [
+          20,
+          30,
+          50,
+          null
+        ],
+        "Cu": [
+          3,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_cauliflower_button",
+      "label_key": "uf_cauliflower_button",
+      "scope_key": "ufVegetableScope",
+      "crop": "cauliflower",
+      "cultivar": null,
+      "stage": "buttoning",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          5,
+          null
+        ],
+        "P": [
+          0.4,
+          0.4,
+          0.7,
+          null
+        ],
+        "K": [
+          2,
+          2,
+          4,
+          null
+        ],
+        "Ca": [
+          0.8,
+          0.8,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.6,
+          null
+        ],
+        "S": [
+          0.6,
+          0.6,
+          1,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          60,
+          null
+        ],
+        "Mn": [
+          30,
+          30,
+          80,
+          null
+        ],
+        "Zn": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "B": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_cauliflower_heading",
+      "label_key": "uf_cauliflower_heading",
+      "scope_key": "ufVegetableScope",
+      "crop": "cauliflower",
+      "cultivar": null,
+      "stage": "head_formation",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          2.2,
+          2.2,
+          4,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.7,
+          null
+        ],
+        "K": [
+          1.5,
+          1.5,
+          3,
+          null
+        ],
+        "Ca": [
+          1,
+          1,
+          2,
+          null
+        ],
+        "Mg": [
+          0.25,
+          0.25,
+          0.6,
+          null
+        ],
+        "Fe": [
+          30,
+          30,
+          60,
+          null
+        ],
+        "Mn": [
+          50,
+          50,
+          80,
+          null
+        ],
+        "Zn": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "B": [
+          30,
+          30,
+          50,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_spinach_30d",
+      "label_key": "uf_spinach_30d",
+      "scope_key": "ufVegetableScope",
+      "crop": "spinach",
+      "cultivar": null,
+      "stage": "thirty_days_seeding",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          4.5,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          3,
+          3,
+          4,
+          null
+        ],
+        "Ca": [
+          0.6,
+          0.6,
+          1,
+          null
+        ],
+        "Mg": [
+          1,
+          1,
+          1.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_spinach_harvest",
+      "label_key": "uf_spinach_harvest",
+      "scope_key": "ufVegetableScope",
+      "crop": "spinach",
+      "cultivar": null,
+      "stage": "harvest",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          4,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2.5,
+          2.5,
+          3.5,
+          null
+        ],
+        "Ca": [
+          0.6,
+          0.6,
+          1,
+          null
+        ],
+        "Mg": [
+          1,
+          1,
+          1.6,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_pumpkin_5w",
+      "label_key": "uf_pumpkin_5w",
+      "scope_key": "ufVegetableScope",
+      "crop": "pumpkin",
+      "cultivar": null,
+      "stage": "five_weeks_seeding",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          6,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "K": [
+          2.3,
+          2.3,
+          4,
+          null
+        ],
+        "Ca": [
+          0.9,
+          0.9,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.35,
+          0.35,
+          0.6,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ]
+      }
+    },
+    {
+      "id": "uf_pumpkin_8w",
+      "label_key": "uf_pumpkin_8w",
+      "scope_key": "ufVegetableScope",
+      "crop": "pumpkin",
+      "cultivar": null,
+      "stage": "eight_weeks_seeding",
+      "organ": "mature_leaf_with_petiole",
+      "sample_basis": "dry_matter",
+      "source": "https://ask.ifas.ufl.edu/publication/EP081",
+      "evidence": "UF/IFAS EP081, published adequate ranges for the specified sampling stage (MRM whole leaf). Missing or ambiguous ranges omitted; no inferred toxicity. Florida vegetable reference, not greenhouse-specific local calibration.",
+      "rules": {
+        "N": [
+          3,
+          3,
+          4,
+          null
+        ],
+        "P": [
+          0.3,
+          0.3,
+          0.4,
+          null
+        ],
+        "K": [
+          2,
+          2,
+          3,
+          null
+        ],
+        "Ca": [
+          0.9,
+          0.9,
+          1.5,
+          null
+        ],
+        "Mg": [
+          0.3,
+          0.3,
+          0.5,
+          null
+        ],
+        "S": [
+          0.2,
+          0.2,
+          0.4,
+          null
+        ],
+        "Fe": [
+          40,
+          40,
+          100,
+          null
+        ],
+        "Mn": [
+          40,
+          40,
+          100,
+          null
+        ],
+        "Zn": [
+          20,
+          20,
+          50,
+          null
+        ],
+        "B": [
+          20,
+          20,
+          40,
+          null
+        ],
+        "Cu": [
+          5,
+          5,
+          10,
+          null
+        ],
+        "Mo": [
+          0.3,
+          0.3,
+          0.5,
           null
         ]
       }
