@@ -127,6 +127,70 @@ async function verifyTissue(page) {
   assert.equal(await page.locator("#tissueReportDownload").isDisabled(), true);
 }
 
+async function copyNutritionReport(page) {
+  await page.evaluate(() => globalThis.navigator.clipboard.writeText(""));
+  await page.locator("#copySolverResults").click();
+  await page.waitForFunction(async () => Boolean(await globalThis.navigator.clipboard.readText()));
+  return page.evaluate(() => globalThis.navigator.clipboard.readText());
+}
+
+async function verifyCombinedNutritionReport(page) {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.locator("#openSoilTest").click();
+  const phosphorus = page.locator('#soilMeasurements input[aria-label="P"]');
+  await phosphorus.waitFor();
+  await page.locator("#soilCrop").fill("pepper");
+  await page.locator("#soilStage").fill("fruiting");
+  await page.locator("#soilDepthStart").fill("0");
+  await page.locator("#soilDepthEnd").fill("30");
+  await phosphorus.fill("5");
+  await page.locator('#soilMeasurements tr:has(input[aria-label="P"]) select').selectOption("olsen");
+  await page.locator("#soilNutritionEnabled").check();
+  await page.locator("#soilCalculate").click();
+  await page.locator("#soilReportDownload:not([disabled])").waitFor();
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#tissueMode").selectOption("diagnosis");
+  await page.locator("#tissueDiagnosisReference").selectOption("pepper_veg");
+  await page.locator("#tissueSampleMatch").check();
+  await page.locator('[data-tissue-element="N"]').fill("2");
+  await page.locator("#tissueNutritionEnabled").check();
+  await page.locator("#tissueCalculate").click();
+  await page.locator("#tissueReportDownload:not([disabled])").waitFor();
+  await page.locator("[data-shell-view='solver']").click();
+  await page.locator("#solverSoilContext").waitFor();
+  await page.locator("#solverTissueContext").waitFor();
+  await page.locator("#solverAutoApply").uncheck();
+  await page.locator("#solverAutoRecommend").uncheck();
+  await page.locator('[data-target-key="K"]').fill("50");
+  await page.locator("#solverAllowedClear").click();
+  await page.locator('#solverAllowedFertilizers input[value="KNO₃"]').check();
+  const pending = page.waitForResponse(response => new URL(response.url()).pathname === "/solve" && response.request().method() === "POST");
+  await page.locator("#solveBtn").click();
+  const response = await pending;
+  assert.equal(response.status(), 200, await response.text());
+  await page.locator("#copySolverResults:not([disabled])").waitFor();
+  let report = await copyNutritionReport(page);
+  assert.match(report, /5 mg\/kg_dry_soil/);
+  assert.match(report, /pepper_veg/);
+  await page.locator("#openSoilTest").click();
+  await page.locator("#soilNutritionEnabled").uncheck();
+  assert.equal(await page.locator("#soilReportDownload").isEnabled(), true);
+  await page.locator("[data-shell-view='solver']").click();
+  report = await copyNutritionReport(page);
+  assert.doesNotMatch(report, /5 mg\/kg_dry_soil/);
+  assert.match(report, /pepper_veg/);
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#tissueNutritionEnabled").uncheck();
+  assert.equal(await page.locator("#tissueReportDownload").isEnabled(), true);
+  await page.locator("[data-shell-view='solver']").click();
+  report = await copyNutritionReport(page);
+  assert.doesNotMatch(report, /pepper_veg|5 mg\/kg_dry_soil/);
+  await page.locator("#openSoilTest").click();
+  await page.locator("#soilReset").click();
+  await page.locator("#openPlantTissue").click();
+  await page.locator("#tissueReset").click();
+}
+
 (async () => {
   if (!executablePath) throw new Error("Chrome or Chromium is required");
   const browser = await chromium.launch({ headless: true, executablePath });
@@ -141,6 +205,7 @@ async function verifyTissue(page) {
     await verifyTissue(page);
     await page.locator("[data-shell-view='solver']").click();
     assert.deepEqual(await targets(page), before);
+    await verifyCombinedNutritionReport(page);
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.locator("#openSoilTest").click();
