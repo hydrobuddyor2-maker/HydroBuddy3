@@ -54,8 +54,10 @@ def cloud_capabilities() -> dict:
 
 
 def _validate_choice(output, actions):
+    if not isinstance(output, dict) or set(output) != {"action_index"}:
+        raise ValueError("Invalid cloud selection")
     index = output["action_index"]
-    if type(index) is not int or set(output) != {"action_index"} or not 0 <= index < len(actions):
+    if type(index) is not int or not 0 <= index < len(actions):
         raise ValueError("Invalid cloud selection")
     if actions[index]["priority"] != min(a["priority"] for a in actions):
         raise ValueError("Cloud selection violated local priority")

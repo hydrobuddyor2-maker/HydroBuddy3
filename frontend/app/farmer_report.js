@@ -1,6 +1,19 @@
 // Shared output of actual rendered advisory, independent of opt-in nutrition context.
+function reportLines(node) {
+  if (node.dataset.reportExclude === "true") return [];
+  if (node.tagName === "TABLE") return [
+    node.caption?.textContent.trim() || "",
+    ...Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")),
+  ];
+  if (node.tagName === "CANVAS" || node.tagName === "METER") return [];
+  if (node.querySelector("table") || ["DIV","SECTION","ARTICLE","FIELDSET"].includes(node.tagName)) {
+    return Array.from(node.childNodes).flatMap(child => child.nodeType === 1 ? reportLines(child) : [child.textContent.trim()]);
+  }
+  return [node.textContent.trim()];
+}
+
 export function farmerReportText(root) {
-  return ["Agrinest NutriLab", ...Array.from(root.children, (node) => node.tagName === "TABLE" ? Array.from(node.rows, row => Array.from(row.cells, cell => cell.textContent.trim()).join(" | ")).join("\n") : node.textContent.trim()).filter(Boolean)].join("\n\n");
+  return ["Agrinest NutriLab", ...reportLines(root).filter(Boolean)].join("\n");
 }
 
 export function printFarmerReport(root, i18n) {

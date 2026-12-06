@@ -128,6 +128,7 @@ export function mountLightPlanner({ api, i18n, exportReport }) {
       output.append(node("p", row.start_minute + "–" + row.end_minute + " min: " + nf.format(row.canopy_ppfd) + " µmol/m²/s; " + nf.format(row.integrated_mol_m2) + " mol/m²"));
     }
     if (result.dli_mol_m2_day === null) output.append(node("p",t("lightIncomplete")));
+    if (result.within_available_lighting_hours === false) output.append(node("p",t("lightHoursInsufficient")));
     if (result.conversion_is_spectral_estimate) output.append(node("p",t("lightSpectralEstimate")));
     output.append(node("p", t("lightAdvisory")));
     // Sources remain in the structured export and reference bank.

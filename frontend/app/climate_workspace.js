@@ -210,6 +210,36 @@ export function mountClimateWorkspace({ api, i18n, exportReport }) {
     if (target) {
       root.append(element("p", `${t("conditionalRh")} · ${formatNumber(target.min_percent, 1)}–${formatNumber(target.max_percent, 1)} %`));
     }
+    renderVpdTable(data.vpd_chart, root);
+  }
+
+  function renderVpdTable(chart, root) {
+    const details = element("details");
+    details.dataset.reportExclude = "true";
+    details.append(element("summary", t("vpdMatrix")));
+    const wrapper = element("div");
+    wrapper.className = "climate-table-scroll";
+    const table = element("table");
+    table.createCaption().textContent = t(chart.metric) + " (kPa)";
+    const head = table.createTHead().insertRow();
+    head.append(element("th", "°C / RH %"));
+    for (const rh of chart.rh_percent) head.append(element("th", formatNumber(rh, 1)));
+    const body = table.createTBody();
+    for (const row of chart.rows) {
+      const tr = body.insertRow();
+      tr.append(element("th", formatNumber(row.air_temp_c, 1)));
+      for (const cell of row.cells) {
+        const td = tr.insertCell();
+        td.textContent = formatNumber(cell.vpd_kpa);
+        td.dataset.vpdState = cell.state;
+        td.title = t("vpdState_" + cell.state);
+        if (cell.state === "condensation") td.className = "climate-warning";
+        if (cell.state === "within_target") td.style.fontWeight = "bold";
+      }
+    }
+    wrapper.append(table);
+    details.append(wrapper);
+    root.append(details);
   }
 
   function renderExpert(expert, root) {

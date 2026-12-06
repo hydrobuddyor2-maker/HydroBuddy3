@@ -149,6 +149,13 @@ const resultNames = {
   fuel_units_per_hour:["Fuel units/hour","سوخت در ساعت"],
   fuel_cost_for_hours:["Fuel cost","هزینه سوخت"],
   co2_balance_supply_kg_h:["CO₂ mass balance (kg/h)","موازنه تأمین CO₂ (kg/h)"],
+  vent_linear_capacity_fraction_percent:["Linear vent capacity (%)","درصد ظرفیت خطی دریچه"],
+  background_ach:["Existing air changes/hour","تعویض هوای موجود در ساعت"],
+  background_net_moisture_removal_kg_h:["Net moisture removed (kg/h)","خروج خالص رطوبت (kg/h)"],
+  extra_drying_ach:["Additional air changes/hour","تعویض هوای اضافی در ساعت"],
+  conduction_heat_loss_kw:["Envelope heat loss (kW)","تلفات پوسته (kW)"],
+  background_vent_sensible_heat_loss_kw:["Vent heat loss (kW)","تلفات محسوس تهویه (kW)"],
+  co2_background_exchange_kg_h:["CO₂ exchange (kg/h)","تبادل CO₂ (kg/h)"],
 };
 
 function values(group) {
@@ -242,6 +249,9 @@ function createPanel({root,api,i18n,exportReport,spec,endpoint,mode}) {
       }
       if (report.termination) output.append(el("p",t("eng_"+report.termination.reason)+" · "+report.termination.minute+" min"));
     }
+    if (mode==="vent") output.append(el("p",t(report.feasible ? "ventFeasible" : "ventInfeasible")));
+    if (mode==="engineering" && report.extra_drying_airflow_m3_h === null) output.append(el("p",t("ventDryingUnavailable")));
+    if (mode==="engineering" && report.within_declared_opening_limit === false) output.append(el("p",t("ventInfeasible")));
     if (mode==="thermal") output.append(el("p",t("thermal_"+report.capacity_status)));
     output.append(el("p",t("engNoControl")));
   }
