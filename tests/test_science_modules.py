@@ -230,7 +230,7 @@ def test_iran_laboratory_report_real_samples(api_client, values, expected):
     data = {
         "profile": "iran_lab_general",
         "sample_depth_cm": [0, 30],
-        "measurements": {k: measurement(v, m, u) for k, v, m, u in zip(keys, values, methods, units)},
+        "measurements": {k: measurement(v, m, u) for k, v, m, u in zip(keys, values, methods, units, strict=True)},
     }
     response = api_client.post("/soil-test/diagnose", json={"data": data})
     assert response.status_code == 200, response.text

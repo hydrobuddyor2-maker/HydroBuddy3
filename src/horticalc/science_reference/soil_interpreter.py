@@ -102,6 +102,7 @@ def metal_reference(key, rows, profile):
         return (rule["limit_mg_kg_dry_soil"],rule["source"],"غربالگری آلودگی خاک کشاورزی") if rule else (None,IRAN_METALS["source"],"حد ثبت نشده")
     rule = IRAN_METALS["rules"].get(key)
     ph = rows.get("pH",{})
+    if rule and rule["acidic"] is not None and rule["acidic"]==rule["nonacidic"]:return rule["acidic"],IRAN_METALS["source"],"حد آلودگی خاک کشاورزی ایران"
     if not rule or ph.get("method")!="saturated_paste_extract":return None,IRAN_METALS["source"],"pH و روش عصاره اشباع لازم است"
     v = ph["value"]
     limit = rule["acidic"] if v<7 else rule["nonacidic"] if v>7 else min(rule["acidic"],rule["nonacidic"]) if rule["acidic"] is not None and rule["nonacidic"] is not None else None
